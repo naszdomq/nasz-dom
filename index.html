@@ -1170,7 +1170,8 @@
   <button class="btn soft" id="testBtn" style="margin-top:12px">Sprawdź zabezpieczenia teraz</button>
   <div id="testRes"></div>
   <div class="switch-row" id="gRow" style="margin-top:14px"><div><b>Odcisk palca lub Face ID</b><small>Pyta przy otwarciu i po 5 minutach przerwy. Tylko na tym telefonie.</small></div><div class="switch" id="gSw"></div></div>
-  <div class="section-h" style="margin:20px 2px 8px">Próby logowania</div>
+  <div class="switch-row" id="vRow" style="margin-top:10px"><div><b>Ostrzegaj o samych wejściach</b><small>Gdy ktoś obcy otworzy stronę, nawet bez próby logowania.</small></div><div class="switch" id="vSw"></div></div>
+  <div class="section-h" style="margin:20px 2px 8px">Próby logowania i wejścia</div>
   <div id="secLog"></div>
   <div class="section-h" style="margin:20px 2px 8px">Wasze telefony</div>
   <div id="secDev"></div>
@@ -1350,8 +1351,8 @@ onAuthStateChanged(auth, user => {
   const k = candKey || getKey();
   if (user && (!k || user.email !== emailOf(k))) { signOut(auth); return; }   // sesja starego albo cudzego konta
   if (!user && localStorage.getItem("hadSession")) { wipe(); return; }        // wylogowano: czyścimy dane z telefonu
-  if (!user) { stopSync(); pin = ""; candKey = ""; show("scrLogin"); gate(); primeWelcome(); return; }
-  if (localStorage.getItem("needRules")) { setupStep("rules"); return; }
+  if (!user) { stopSync(); pin = ""; candKey = ""; show("scrLogin"); gate(); primeWelcome(); if (location.hash === "#nowy-dom") openSetup(); else logVisit(); return; }
+  if (localStorage.getItem("needRules")) { resumeSetup(user); return; }
   startProfiles();
   enter();
 });
@@ -1413,8 +1414,8 @@ function gate(mode){
   $("#pinBlock").classList.toggle("hidden", v !== "pin"); $("#lockBlock").classList.toggle("hidden", v !== "lock");
   $("#keyForm").classList.toggle("hidden", v !== "key");
   $("#loginLead").textContent = { pin:"Wpisz kod dostępu", lock:"Logowanie zablokowane",
-    key: "Wpisz kod połączenia z drugiego telefonu: Ustawienia → Bezpieczeństwo → Połącz nowy telefon" }[v];
-  const link = v === "lock" ? (getKey() ? "Mam kod połączenia, odblokuj" : "") : gateMode === "unlock" || gateMode === "rekey" ? "Wróć" : v === "key" ? "Pierwsza konfiguracja" : "Połącz ten telefon od nowa";
+    key: gateMode ? "Wpisz kod połączenia z drugiego telefonu" : "Ten telefon nie należy do tego domu. Wpisz kod połączenia" }[v];
+  const link = v === "lock" ? (getKey() ? "Mam kod połączenia, odblokuj" : "") : gateMode === "unlock" || gateMode === "rekey" ? "Wróć" : v === "key" ? "" : "Połącz ten telefon od nowa";
   $("#gateLink").textContent = link; $("#gateLink").classList.toggle("hidden", !link);
   $("#keyErr").textContent = "";
   if (v === "pin") drawPin(); if (v === "lock") drawLock();
@@ -1422,7 +1423,6 @@ function gate(mode){
 $("#gateLink").addEventListener("click", () => {
   const t = $("#gateLink").textContent;
   if (t === "Połącz ten telefon od nowa") { candKey = ""; pin = ""; gate("rekey"); }
-  else if (t === "Pierwsza konfiguracja") setupStep("pin");
   else gate(t.startsWith("Mam") ? "unlock" : "");
 });
 $("#keyForm").addEventListener("submit", async e => {
@@ -1430,7 +1430,7 @@ $("#keyForm").addEventListener("submit", async e => {
   let k = normKey($("#keyIn").value), viaPair = k.length === 8, msg = "Kod połączenia ma 8 znaków, a klucz awaryjny 24. Sprawdź, czy wpisałeś całość.";
   if (k.length === 8) { try { k = await pairGet(k); } catch (x) { k = ""; msg = x.code === "unavailable" ? "Brak internetu." : "Ten kod jest błędny albo wygasł. Utwórz nowy na drugim telefonie."; } }
   $("#keyBtn").disabled = false;
-  if (!validKey(k)) { $("#keyErr").textContent = msg; return; }
+  if (!validKey(k)) { $("#keyErr").textContent = msg; if (msg !== "Brak internetu.") logFail(); return; }   // obcy zatrzymuje się właśnie tutaj, więc to musi włączać alarm
   if (gateMode === "unlock") {
     if (k !== getKey()) { if (!viaPair) { $("#keyErr").textContent = "Ten klucz jest nieaktualny."; return; } candKey = k; }   // klucz mógł zostać wymieniony na drugim telefonie
     localStorage.removeItem("lock");
@@ -1519,6 +1519,39 @@ $("#keypad").addEventListener("click", e => {
   }
 });
 syncClock().then(() => { if (!$("#scrLogin").classList.contains("hidden") && !gateMode) gate(); });
+
+/* --- czy ten dom ma już właścicieli? ---
+   Dopisać próbę do dziennika da się tylko wtedy, gdy działają nasze reguły. Jeden zapis robi więc dwie rzeczy:
+   rozpoznaje zamknięty dom i włącza alarm na telefonach właścicieli. */
+async function houseProbe(){
+  await syncClock(); const min = Math.floor(nowS() / 6e4);
+  for (const o of [0,-1,1]) for (let i = 0; i < 3; i++) {
+    try {
+      await Promise.race([setDoc(doc(db,"loginLog",`${min + o}-${i}`), { ok:false, dev:devId, ua:uaRaw, at:serverTimestamp() }), new Promise((_,n) => setTimeout(() => n({ code:"timeout" }), 8000))]);
+      return "taken";
+    } catch (x) { if (x.code !== "permission-denied") return "offline"; }
+  }
+  return "free";
+}
+function houseTaken(){ show("scrLogin"); gate(); $("#keyErr").textContent = "Ten dom ma już właścicieli. Próba została zapisana."; }
+async function openSetup(){
+  history.replaceState(null, "", location.pathname);
+  show("scrBoot"); const r = await houseProbe();
+  if (r === "free") { setupStep("pin"); return; }
+  if (r === "taken") { houseTaken(); return; }
+  show("scrLogin"); gate(); $("#keyErr").textContent = "Brak połączenia. Spróbuj ponownie.";
+}
+/* Przerwana konfiguracja: jeśli baza należy już do kogoś innego, kasujemy to konto */
+async function resumeSetup(user){
+  let mine = true;
+  try { await getDocFromServer(doc(db,"info","wedding")); } catch (x) { mine = x.code !== "permission-denied"; }
+  if (!mine && await houseProbe() === "taken") {
+    localStorage.removeItem("needRules"); localStorage.removeItem("homeKey");
+    try { await deleteUser(user); } catch {} try { await signOut(auth); } catch {}
+    houseTaken(); return;
+  }
+  setupStep("rules");
+}
 
 /* --- pierwsza konfiguracja: kod → reguły → kontrola → klucz awaryjny --- */
 function setupStep(st){
@@ -1646,7 +1679,7 @@ async function fullTest(step){
   } catch (x) { acc = ["auth/operation-not-allowed","auth/admin-restricted-operation"].includes(x.code) ? { s:"ok", t:"Obcy nie może nawet założyć konta" } : { s:"q", t:"Włamywacz z własnym kontem: nie udało się sprawdzić" }; }
   base.push(acc); step();
 
-  const me2 = [], n = Object.keys(devices).length, fr = foreign().filter(l => Date.now() - secMs(l) < 30 * 864e5).length;
+  const me2 = [], n = Object.keys(devices).length, fr = tries().filter(l => Date.now() - secMs(l) < 30 * 864e5).length;
   me2.push(isSecureContext && location.protocol === "https:" ? { s:"ok", t:"Połączenie jest szyfrowane" } : { s:"bad", t:"Strona otwarta bez szyfrowania" });
   me2.push(getKey() ? { s:"ok", t:"Ten telefon ma prawidłowy klucz domu" } : { s:"bad", t:"Brak klucza domu na tym telefonie. Wyloguj się i połącz go od nowa" });
   me2.push(guardId() ? { s:"ok", t:"Odcisk palca lub Face ID jest włączony" } : { s:"tip", t:"Włącz odcisk palca lub Face ID. Teraz każdy, kto weźmie odblokowany telefon, wejdzie do aplikacji" });
@@ -1689,6 +1722,14 @@ function uaName(u){
   const br = /SamsungBrowser/.test(u) ? "Samsung Internet" : /Edg/.test(u) ? "Edge" : /OPR/.test(u) ? "Opera" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari|AppleWebKit/.test(u) ? "Safari" : "";
   return os + (br ? " · " + br : "");
 }
+/* Samo otwarcie strony na urządzeniu bez klucza domu. Zajmuje tylko pierwsze z trzech miejsc na minutę, reszta czeka na prawdziwe próby. */
+const VIS = "wejscie|", isVisit = l => String(l.ua || "").startsWith(VIS);
+let visitSent = false;
+function logVisit(){
+  if (visitSent || getKey() || candKey) return; visitSent = true;
+  setTimeout(async () => { await syncClock(); setDoc(doc(db,"loginLog",`${Math.floor(nowS() / 6e4)}-0`), { ok:false, dev:devId, ua:(VIS + uaRaw).slice(0,200), at:serverTimestamp() }).catch(() => {}); }, 400);
+}
+const visitOn = () => localStorage.getItem("visitWarn") !== "0";
 async function logFail(){
   const rec = { ok:false, dev:devId, ua:uaRaw }, min = Math.floor(nowS() / 6e4), when = nowS();
   for (let i = 0; i < 3; i++) { try { await setDoc(doc(db,"loginLog",`${min}-${i}`), { ...rec, at: serverTimestamp() }); return; } catch {} }
@@ -1711,11 +1752,12 @@ function startSecurity(){
     const m = Object.create(null); s.forEach(d => m[d.id] = d.data({ serverTimestamps:"estimate" })); devices = m; devLoaded = !s.metadata.fromCache || devLoaded; paintSec(); }, () => {});
 }
 const foreign = () => devLoaded ? secLog.filter(l => !l.ok && !devices[l.dev]) : [];
+const tries = () => foreign().filter(l => !isVisit(l));
 const secMs = l => toDate(l.at)?.getTime() || 0;
 function paintSec(){
-  const f = foreign(), fresh = f.filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0)).length;
+  const f = foreign().filter(l => visitOn() || !isVisit(l)), fresh = f.filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0)).length;
   const b = $("#secBadge"); b.textContent = "!"; b.classList.toggle("hidden", !fresh);
-  $("#secSub").textContent = fresh ? "Ktoś próbował się zalogować. Sprawdź" : f.length ? "Kod, klucz i próby logowania" : "Nikt obcy nie próbował się zalogować";
+  $("#secSub").textContent = fresh ? "Ktoś obcy był przy drzwiach. Sprawdź" : tries().length ? "Kod, klucz i próby logowania" : "Nikt obcy nie próbował się zalogować";
   if ($("#secSheet").classList.contains("show")) drawSec();
   clearTimeout(saT); saT = setTimeout(secWarn, 1200);
 }
@@ -1727,7 +1769,7 @@ function secWarn(){
   if (!me || !devLoaded || $("#scrApp").classList.contains("hidden") || $("#secAlert").classList.contains("show")) return;
   let kn = knownDev(); if (!kn) { kn = Object.keys(devices); localStorage.setItem("devKnown", JSON.stringify(kn)); }   // pierwsze uruchomienie: punkt odniesienia
   const nd = Object.keys(devices).find(id => id !== devId && !kn.includes(id));
-  const fr = foreign().filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0));
+  const fr = foreign().filter(l => visitOn() || !isVisit(l)).filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0));
   if (!nd && !fr.length) return;
   if (document.querySelector(".sheet.show,.dialog.show,.viewer.show,#pkAlert.show")) { saT = setTimeout(secWarn, 600); return; }
   if (nd) {
@@ -1737,8 +1779,9 @@ function secWarn(){
     $("#saA").textContent = "To nie my"; $("#saB").textContent = "To my";
   } else {
     saWhat = { fr:true };
-    $("#saTitle").textContent = "Ktoś próbował się zalogować";
-    $("#saBody").innerHTML = `<b>${fr.length === 1 ? "1 nieudana próba" : fr.length < 5 ? `${fr.length} nieudane próby` : `${fr.length} nieudanych prób`}</b>Ostatnia ${fmtWhen(toDate(fr[0].at))}, ${esc(uaName(fr[0].ua || ""))}.<small>Nie wszedł do środka. Nie musisz nic robić.</small>`;
+    const tr = fr.filter(l => !isVisit(l)), vi = fr.length - tr.length, x = tr[0] || fr[0], f = (n,a,b,c) => `${n} ${n === 1 ? a : n%10>=2&&n%10<=4&&(n%100<12||n%100>14) ? b : c}`;
+    $("#saTitle").textContent = tr.length ? "Ktoś próbował się zalogować" : "Ktoś otworzył waszą stronę";
+    $("#saBody").innerHTML = `<b>${tr.length ? f(tr.length,"nieudana próba","nieudane próby","nieudanych prób") : f(vi,"wejście","wejścia","wejść")}</b>Ostatnio ${fmtWhen(toDate(x.at))}, ${esc(uaName(x.ua || ""))}.${tr.length && vi ? ` Do tego ${f(vi,"wejście","wejścia","wejść")} na stronę.` : ""}<small>${tr.length ? "Nie wszedł do środka." : "Zobaczył tylko pole na kod połączenia."} Nie musisz nic robić.</small>`;
     $("#saA").textContent = "Zobacz"; $("#saB").textContent = "OK";
   }
   $("#secAlert").classList.add("show"); $("#secAlert").setAttribute("aria-hidden","false");
@@ -1797,6 +1840,7 @@ $("#gPin").addEventListener("input", async () => {
   catch (x) { await failed(x, undo, "#gErr", "Nieprawidłowy kod"); if (lockLeft()) $("#gErr").textContent = "Za dużo błędów. Kod jest zablokowany, użyj odcisku lub Face ID."; }
   $("#gPin").disabled = false; $("#gPin").value = "";
 });
+$("#vRow").addEventListener("click", () => { localStorage.setItem("visitWarn", visitOn() ? "0" : "1"); drawSec(); paintSec(); });
 $("#gRow").addEventListener("click", () => { if (guardId()) { localStorage.removeItem("guardId"); drawSec(); toast("Wyłączono"); } else guardOn(); });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { guardHid = Date.now(); return; }
@@ -1806,12 +1850,12 @@ document.addEventListener("visibilitychange", () => {
 let keyShown = false;
 function drawSec(){
   $("#gSw").classList.toggle("on", !!guardId());
-  const f = foreign(), last = f[0];
+  const f = tries(), last = f[0], vis = foreign().length - f.length; $("#vSw").classList.toggle("on", visitOn());
   $("#secState").innerHTML = f.length ? `<div class="sec-state bad"><i>⚠️</i><div><b>Nieudane próby z obcych urządzeń: ${f.length}</b><small>Ostatnia: ${fmtWhen(toDate(last.at))}. Bez waszego telefonu nikt nie wejdzie, nawet znając kod.</small></div></div>`
-    : `<div class="sec-state"><i>✅</i><div><b>Nikt obcy nie próbował się zalogować</b><small>Widać tu próby na ekranie logowania aplikacji.</small></div></div>`;
+    : `<div class="sec-state"><i>✅</i><div><b>Nikt obcy nie próbował się zalogować</b><small>${vis ? `Samych wejść na stronę z obcych urządzeń: ${vis}.` : "Nie widać też obcych wejść na stronę."}</small></div></div>`;
   $("#secLog").innerHTML = secLog.length ? secLog.slice(0,20).map(l => { const d = devices[l.dev];
-    return `<div class="sec-row"><div><b>${l.ok ? esc(l.who || d?.who || "") : d ? `Telefon: ${esc(d.who)}` : "Obce urządzenie"}</b><small>${fmtWhen(toDate(l.at))} · ${esc(uaName(l.ua || ""))}</small></div>
-      <em class="${l.ok ? "" : d ? "f" : "x"}">${l.ok ? "Zalogowano" : "Błędny kod"}</em></div>`; }).join("") : '<p class="desc">Jeszcze nic tu nie ma.</p>';
+    return `<div class="sec-row"><div><b>${l.ok ? esc(l.who || d?.who || "") : d ? `Telefon: ${esc(d.who)}` : isVisit(l) ? "Obcy na stronie" : "Obce urządzenie"}</b><small>${fmtWhen(toDate(l.at))} · ${esc(uaName(l.ua || ""))}</small></div>
+      <em class="${l.ok ? "" : d || isVisit(l) ? "f" : "x"}">${l.ok ? "Zalogowano" : isVisit(l) ? "Tylko wejście" : "Nieudana próba"}</em></div>`; }).join("") : '<p class="desc">Jeszcze nic tu nie ma.</p>';
   $("#secDev").innerHTML = Object.entries(devices).sort((a,b) => (toDate(b[1].last)||0) - (toDate(a[1].last)||0)).map(([id,d]) =>
     `<div class="sec-row"><div><b>${esc(d.who)}${id === devId ? " (ten telefon)" : ""}</b><small>${esc(uaName(d.ua || ""))} · otwarto ${fmtWhen(toDate(d.last))}</small></div></div>`).join("");
   const k = getKey(); $("#secKey").textContent = !k ? "Brak klucza. Wyloguj się i połącz telefon ponownie." : keyShown ? showKey(k) : "••••-••••-••••-••••-••••-••••";
@@ -3382,8 +3426,16 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "4.1";
+const APP_VERSION = "4.4";
 const CHANGELOG = [
+  { v:"4.4", d:"21.12.2026", t:"Ostrzeżenie o każdym obcym na stronie", p:[
+    "Aplikacja ostrzega też wtedy, gdy ktoś obcy tylko otworzy stronę. Wyłączysz to w Ustawienia → Bezpieczeństwo",
+    "Lista prób pokazuje osobno wejścia i nieudane logowania" ] },
+  { v:"4.3", d:"21.12.2026", t:"Obcy widzi tylko zamknięte drzwi", p:[
+    "Z ekranu logowania zniknęła pierwsza konfiguracja. Obcy nie założy hasła i nie zobaczy reguł",
+    "Próba uruchomienia konfiguracji w zamkniętym domu jest odrzucana i włącza alarm" ] },
+  { v:"4.2", d:"21.12.2026", t:"Alarm działa już przy pierwszym ekranie", p:[
+    "Ostrzeżenie pojawia się też wtedy, gdy ktoś obcy wpisze błędny kod połączenia. Wcześniej wykrywany był dopiero błędny 4-cyfrowy kod" ] },
   { v:"4.1", d:"21.12.2026", t:"Godzina odbioru i pełna kontrola zabezpieczeń", p:[
     "Paczki: godzina odbioru oprócz dnia i szybkie przyciski: za 24, 48 i 72 godziny",
     "Paczki: stuknij termin na liście, żeby go zmienić. Przy podanej godzinie widać, ile czasu zostało",
