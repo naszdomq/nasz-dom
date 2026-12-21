@@ -494,7 +494,10 @@
   .wed-txt{min-width:0}
   .wed-txt b{font-size:30px;font-weight:800;line-height:1;background:linear-gradient(90deg,#DB2777,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:6px}
   .wed-txt span{font-weight:700;color:#5B4B8A;font-size:15px}
-  .wed-txt small{display:block;color:#8B80A8;font-size:12.5px;margin-top:4px;text-transform:capitalize}
+  .wed-txt small{display:block;color:#8B80A8;font-size:12.5px;margin-top:4px}
+  .wed-txt small::first-letter{text-transform:uppercase}
+  .sheet .desc{color:var(--muted);font-size:14px}
+  body[data-tab="ustawienia"] header:not(.compact) h2{font-size:min(25px,6.3vw)}
   /* Płynne przejście między zakładkami */
   main.fadein{animation:fadeUp .22s ease}
   main.slide-l{animation:slideL .26s cubic-bezier(.2,.8,.2,1)}
@@ -526,6 +529,62 @@
   .sug{display:flex;flex-wrap:wrap;gap:8px}
   .sug button{padding:8px 12px;border-radius:999px;background:#E0F5F2;color:#0F766E;font-weight:600;font-size:14px}
   .shop-clear{font-size:12px;font-weight:700;color:#0F766E;text-transform:none;letter-spacing:0}
+
+  .keypad button.k-ok{background:var(--ok);color:#fff;transition:opacity .15s,transform .08s}
+  .keypad button.k-ok:disabled{opacity:0;pointer-events:none}
+  .code-in{font-size:22px;letter-spacing:.35em;text-align:center}
+  /* ========== Motyw świąteczny ========== */
+  #xBack,#garland,.x-hat,.x-cap{display:none}
+  body.xmas{--bg:#12294A;background:var(--bg)}
+  .xmas #xBack{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
+  .xmas #snow{position:absolute;inset:0;width:100%;height:100%}
+  .xmas .x-trees{position:absolute;left:0;bottom:calc(var(--nav-h) + var(--safe-b) - 6px);width:100%;height:150px}
+  .xmas:not(.inapp) .x-trees{bottom:0}
+  .xmas main,.xmas .screen-center{position:relative;z-index:1}
+  .xmas header h2,.xmas .screen-center h1{color:#fff}
+  .xmas header .sub,.xmas .screen-center p{color:#C3D3E8}
+  .xmas #hSub.greet{color:#FFD88A}
+  .xmas header.compact{box-shadow:0 1px 0 rgba(255,255,255,.1)}
+  .xmas main .section-h,.xmas .done-toggle,.xmas .past-toggle,.xmas .version,.xmas .empty{color:#C3D3E8}
+  .xmas .bk-items,.xmas .sheet .section-h,.xmas .sheet .past-toggle{color:var(--muted)}
+  .xmas .sheet .bk-items{color:var(--text)}
+  .xmas .empty b{color:#fff}
+  .xmas .cl-month{color:#FFD88A}
+  .xmas .cl-month::after{background:rgba(255,255,255,.16)}
+  .xmas .cl-empty{color:#C3D3E8}
+  .xmas .cl-empty b{color:#fff}
+  .xmas .item.done{opacity:1;background:#DCE5F0;border-color:transparent}
+  .xmas .screen-center .error{color:#FFB4B4}
+  .xmas .pin-dots i.on{background:#FFD88A;border-color:#FFD88A}
+  .xmas .cbadge,.xmas .pkg-badge,.xmas .shop-n{border-color:var(--bg)}
+  .xmas .pkg-btn:not(.has){background:#223F66;color:#C3D3E8}
+  .xmas .sheet,.xmas .dialog{--bg:#F4F5F9}
+  .xmas #garland{display:block;position:absolute;left:0;right:0;top:var(--safe-t);height:44px;overflow:hidden;pointer-events:none}
+  .xmas .topbar{position:relative}
+  #garland i{position:absolute;width:8px;height:11px;border-radius:50% 50% 55% 55%;animation:twinkle 2.8s ease-in-out infinite}
+  #garland svg{position:absolute;inset:0}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+  .xmas #meBtn,.xmas .logo{position:relative}
+  .xmas .x-hat{display:block;position:absolute;top:-13px;right:-9px;width:32px;height:26px;transform:rotate(18deg);pointer-events:none}
+  .xmas .logo .x-hat{top:-24px;right:-17px;width:56px;height:46px}
+  .xmas .x-cap{display:block;position:absolute;left:-2px;right:-2px;top:-7px;width:calc(100% + 4px);height:21px;pointer-events:none}
+  .xmas .fab{animation:none}
+  .x-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:2px 0 14px;padding:13px 14px;border-radius:20px;color:#fff;
+          background:linear-gradient(135deg,#C62A3A,#8E1628);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .x-card:active{transform:scale(.985)}
+  .x-num{min-width:52px;height:52px;padding:0 8px;border-radius:15px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:28px;font-weight:800;flex-shrink:0}
+  .x-txt{flex:1;min-width:0}
+  .x-txt b{display:block;font-size:16px;line-height:1.25}
+  .x-txt small{display:block;font-size:13px;color:#FFE1E1;margin-top:2px}
+  .x-gift{font-size:32px;flex-shrink:0;transform-origin:50% 90%}
+  .x-gift.new{animation:giftWag 2.6s ease-in-out infinite}
+  @keyframes giftWag{0%,72%,100%{transform:none}78%{transform:rotate(-11deg)}84%{transform:rotate(11deg)}90%{transform:rotate(-7deg)}95%{transform:rotate(4deg)}}
+  .gf-wrap{text-align:center;padding:6px 4px 4px;clear:both}
+  .gf-box{font-size:92px;line-height:1.1;display:block;margin:4px auto 10px;transform-origin:50% 90%;animation:giftWag 1.8s ease-in-out infinite}
+  .gf-box.open{animation:giftOpen .5s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes giftOpen{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+  .gf-wrap h4{font-size:22px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+  .gf-wrap p{color:var(--muted);font-size:16px;margin:0 auto 4px;max-width:32ch}
 
   /* Przeciągnij, aby odświeżyć */
   #ptr{position:fixed;left:50%;top:calc(var(--safe-t) + 6px);z-index:40;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff;
@@ -635,11 +694,17 @@
 <body data-tab="diego">
 
 <!-- ========== ŁADOWANIE ========== -->
+<div id="xBack" aria-hidden="true"><svg class="x-trees" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice">
+  <path d="M0 96 Q70 66 150 90 T300 82 T400 92 V130 H0z" fill="#1F4166"/>
+  <g fill="#17344F"><path d="M34 112l15-22h-8l12-18h-7L58 54l12 18h-7l12 18h-8l15 22z"/><path d="M262 108l12-18h-6l10-15h-6l11-16 11 16h-6l10 15h-6l12 18z"/><path d="M346 114l16-23h-8l12-19h-7l13-19 13 19h-7l12 19h-8l16 23z"/></g>
+  <g><path d="M160 84l26-20 26 20v26h-52z" fill="#2B5078"/><path d="M154 86l32-26 32 26-5 3-27-21-27 21z" fill="#EAF3FC"/><rect x="198" y="62" width="7" height="14" fill="#2B5078"/><rect x="170" y="90" width="11" height="11" rx="1.5" fill="#FFD27A"/><rect x="191" y="90" width="11" height="20" rx="1.5" fill="#FFB84D"/></g>
+  <path d="M0 112 Q90 98 190 110 T400 106 V130 H0z" fill="#4A6C94"/></svg><canvas id="snow"></canvas></div>
+
 <section id="scrBoot" class="screen-center"><div class="loader"></div></section>
 
 <!-- ========== LOGOWANIE KODEM ========== -->
 <section id="scrLogin" class="screen-center hidden">
-  <div class="logo"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.5" cy="10.5" rx="2" ry="2.5"/><ellipse cx="9.3" cy="6.5" rx="2" ry="2.6"/><ellipse cx="14.7" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/></svg></div>
+  <div class="logo"><svg class="x-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C10 18 26 4 44 8c8 2 13 9 14 18-6-5-10-5-13-2 3 5 5 10 6 16z" fill="#D62839"/><path d="M44 24c3 5 5 10 6 16h-9c0-6-1-11-3-15z" fill="#B01E2E"/><rect x="3" y="36" width="54" height="13" rx="6.5" fill="#fff"/><circle cx="57" cy="29" r="6.5" fill="#fff"/></svg><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.5" cy="10.5" rx="2" ry="2.5"/><ellipse cx="9.3" cy="6.5" rx="2" ry="2.6"/><ellipse cx="14.7" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/></svg></div>
   <h1>Nasz Dom</h1>
   <p>Wpisz kod dostępu</p>
   <div class="pin-dots" id="pinDots"></div>
@@ -648,7 +713,7 @@
     <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
     <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
     <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-    <span></span><button data-k="0">0</button>
+    <button data-k="ok" class="k-ok" id="pinOk" aria-label="Zatwierdź kod" disabled><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button data-k="0">0</button>
     <button data-k="del" class="k-del" aria-label="Usuń cyfrę"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button>
   </div>
 </section>
@@ -666,6 +731,7 @@
 <!-- ========== APLIKACJA ========== -->
 <section id="scrApp" class="hidden">
   <header>
+    <div id="garland" aria-hidden="true"></div>
     <div class="topbar">
       <div class="radio-pill" id="radioPill">
         <button class="radio-toggle" id="radioToggle" aria-label="Włącz / wyłącz radio"></button>
@@ -746,6 +812,13 @@
       <input type="file" id="gfFile" accept="image/*,application/pdf,.pdf,.doc,.docx,.xls,.xlsx" class="hidden">
     </div>
 
+    <div class="card" id="xCard">
+      <h4>Motyw świąteczny 🎄</h4>
+      <p class="desc">Włącza się sam od 1 grudnia do 6 stycznia. Ustawienie dotyczy tylko tego telefonu.</p>
+      <div class="switch-row" id="xRow"><div><b>Świąteczny wygląd</b><small>Zimowa noc, lampki, prezent dnia</small></div><div class="switch" id="xSw"></div></div>
+      <div class="switch-row" id="xSnowRow" style="margin:0"><div><b>Padający śnieg</b><small>Wyłącz, jeśli telefon zwalnia</small></div><div class="switch" id="xSnowSw"></div></div>
+    </div>
+
     <button class="card set-link" id="bkOpen">
       <span class="sl-ico">💾</span>
       <span class="sl-txt"><b>Kopie zapasowe</b><small id="bkLinkSub">Automatyczne i ręczne kopie całej bazy</small></span>
@@ -762,6 +835,7 @@
       <p class="desc">Zalogowano jako <b id="setWho"></b></p>
       <div class="stack">
         <button class="btn soft" id="setRefresh">Odśwież aplikację</button>
+        <button class="btn soft" id="codeOpen">🔒 Zmień kod dostępu</button>
         <button class="btn soft" id="switchWho">Zmień osobę</button>
         <button class="btn danger" id="logoutBtn">Wyloguj z tego telefonu</button>
       </div>
@@ -774,7 +848,7 @@
     <div class="version" id="verLabel"></div>
   </main>
 
-  <button class="fab" id="fab" aria-label="Dodaj">
+  <button class="fab" id="fab" aria-label="Dodaj"><svg class="x-cap" viewBox="0 0 64 21" preserveAspectRatio="none" aria-hidden="true"><path d="M2 17C0 6 12 1 22 2c8-3 17-2 22 0 11-1 20 5 18 14-2 5-7 4-9 0-3 6-8 6-11 0-4 5-9 4-11 0-4 6-10 5-12 0-3 5-14 7-17 1z" fill="#fff"/></svg>
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
@@ -935,6 +1009,25 @@
   </form>
   <div id="shopList"></div>
 </div>
+<!-- ========== ARKUSZ: ZMIANA KODU ========== -->
+<div class="sheet" id="codeSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h3>Zmień kod dostępu</h3>
+  <p class="desc" style="margin:-8px 0 4px">Nowy kod ma 6 cyfr i jest wspólny dla was obojga. Drugi telefon wkrótce poprosi o nowy kod.</p>
+  <form id="codeForm">
+    <label class="lbl" for="cOld">Obecny kod</label><input class="field code-in" id="cOld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
+    <label class="lbl" for="cNew">Nowy kod (6 cyfr)</label><input class="field code-in" id="cNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
+    <label class="lbl" for="cNew2">Powtórz nowy kod</label><input class="field code-in" id="cNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
+    <div class="error" id="cErr" style="margin-top:10px"></div>
+    <div class="sheet-actions" style="margin-top:8px"><button class="btn" id="cSave" type="submit">Zapisz nowy kod</button></div>
+  </form>
+</div>
+<!-- ========== ARKUSZ: PREZENT DNIA ========== -->
+<div class="sheet" id="giftSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div id="giftBody"></div>
+</div>
+
 <!-- ========== ARKUSZ: AKTUALIZACJE ========== -->
 <div class="sheet" id="updSheet" role="dialog" aria-modal="true">
   <div class="grab"></div>
@@ -996,11 +1089,11 @@ import firebaseConfig from "./config.js";
 
 // Ustawienia logowania (nie zmieniaj, chyba że zmienisz też konto w Firebase)
 const SHARED_EMAIL = "dom@naszdom.pl";
-const PIN_LENGTH   = 4;
+const PIN_MIN = 4, PIN_MAX = 6;
 const PIN_PREFIX   = "naszdom-";   // Firebase wymaga min. 6 znaków, więc do kodu doklejany jest ten przedrostek
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot,
          addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, getDocs, writeBatch, serverTimestamp, Timestamp,
          query, orderBy, limit, Bytes
@@ -1026,6 +1119,7 @@ const ICON = {
 
 let items = [], profiles = {}, unsub = null, unsubProf = null, unsubPres = null, unsubFile = null;
 let infoStarted = false;
+const HAT_SVG = '<svg class="x-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C10 18 26 4 44 8c8 2 13 9 14 18-6-5-10-5-13-2 3 5 5 10 6 16z" fill="#D62839"/><path d="M44 24c3 5 5 10 6 16h-9c0-6-1-11-3-15z" fill="#B01E2E"/><rect x="3" y="36" width="54" height="13" rx="6.5" fill="#fff"/><circle cx="57" cy="29" r="6.5" fill="#fff"/></svg>';
 const PKG_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg>';
 const DOG_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 6.4C6.6 5.3 4.2 5.9 3.7 8.3c-.5 2.3.5 4.6 2.2 5.3l1.7-2.1"/><path d="M15.7 6.4c1.7-1.1 4.1-.5 4.6 1.9.5 2.3-.5 4.6-2.2 5.3l-1.7-2.1"/><path d="M7.6 10.6c0-3 2-5 4.4-5s4.4 2 4.4 5v3.4c0 3.3-2 5.9-4.4 5.9s-4.4-2.6-4.4-5.9z"/><circle cx="10.1" cy="11.2" r=".9" fill="currentColor" stroke="none"/><circle cx="13.9" cy="11.2" r=".9" fill="currentColor" stroke="none"/><path d="M10.9 14.6h2.2L12 15.9z" fill="currentColor"/></svg>';
 let profilesResolve; const profilesReady = new Promise(r => profilesResolve = r);
@@ -1038,9 +1132,11 @@ function nextDate(str, rep){
   if (rep === "day") b.setDate(b.getDate()+1);
   else if (rep === "week") b.setDate(b.getDate()+7);
   else if (rep === "2week") b.setDate(b.getDate()+14);
-  else if (rep === "month") b.setMonth(b.getMonth()+1);
-  else if (rep === "3month") b.setMonth(b.getMonth()+3);
-  else if (rep === "year") b.setFullYear(b.getFullYear()+1);
+  else {
+    const n = { month:1, "3month":3, year:12 }[rep] || 0, d0 = b.getDate();
+    b.setDate(1); b.setMonth(b.getMonth() + n);
+    b.setDate(Math.min(d0, new Date(b.getFullYear(), b.getMonth()+1, 0).getDate()));
+  }
   return `${b.getFullYear()}-${String(b.getMonth()+1).padStart(2,"0")}-${String(b.getDate()).padStart(2,"0")}`;
 }
 /* „Nowe” = dodane przez drugą osobę od Twojej ostatniej wizyty w zakładce */
@@ -1049,8 +1145,14 @@ function markSeen(t){ if (TABS[t]?.cats || t === "kalendarz") localStorage.setIt
 let seenAtEnter = 0;
 let me = localStorage.getItem("who");
 let backupChecked = false, welcomeTried = false;
+/* Automatyczna kopia rusza dopiero, gdy z serwera przyszły WSZYSTKIE dane — inaczej mogłaby zapisać pusty kalendarz */
+let loaded = {};
+function maybeBackup(){
+  if (backupChecked || !["items","events","shop","packages"].every(k => loaded[k])) return;
+  backupChecked = true; autoBackup();
+}
 
-function show(id){ ["scrBoot","scrLogin","scrWho","scrApp"].forEach(s => $("#"+s).classList.toggle("hidden", s!==id)); }
+function show(id){ document.body.classList.toggle("inapp", id === "scrApp"); ["scrBoot","scrLogin","scrWho","scrApp"].forEach(s => $("#"+s).classList.toggle("hidden", s!==id)); }
 
 if (firebaseConfig.apiKey === "WKLEJ_TUTAJ") {
   show("scrLogin");
@@ -1073,7 +1175,7 @@ onAuthStateChanged(auth, user => {
 
 /* =================== LOGOWANIE KODEM =================== */
 let pin = "";
-function drawPin(){ $("#pinDots").innerHTML = Array.from({ length:PIN_LENGTH }, (_,i) => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); }
+function drawPin(){ $("#pinDots").innerHTML = Array.from({ length:Math.max(PIN_MIN, pin.length) }, (_,i) => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); $("#pinOk").disabled = pin.length < PIN_MIN; }
 drawPin();
 async function tryPin(){
   const kp = $("#keypad"), dots = $("#pinDots");
@@ -1093,9 +1195,9 @@ $("#keypad").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (navigator.vibrate) navigator.vibrate(8);
   if (b.dataset.k === "del") pin = pin.slice(0,-1);
-  else if (pin.length < PIN_LENGTH) pin += b.dataset.k;
+  else if (b.dataset.k !== "ok" && pin.length < PIN_MAX) pin += b.dataset.k;
   $("#loginErr").textContent = ""; drawPin();
-  if (pin.length === PIN_LENGTH) {
+  if (pin.length === PIN_MAX || (b.dataset.k === "ok" && pin.length >= PIN_MIN)) {
     // Piosenkę startujemy już w momencie dotknięcia (telefony wymagają dotyku, by zagrać dźwięk)
     if (primed && !playing) { playSource("song", "♪ Piosenka powitalna", primed).catch(() => {}); welcomeTried = true; }
     setTimeout(tryPin, 120);
@@ -1134,7 +1236,8 @@ function startApp(){
     items = snap.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) }));
     $("#syncDot").classList.toggle("off", snap.metadata.fromCache || snap.metadata.hasPendingWrites);
     render();
-    if (!snap.metadata.fromCache && !backupChecked) { backupChecked = true; autoBackup(); }
+    if (!snap.metadata.fromCache) loaded.items = true;
+    maybeBackup();
   }, err => { console.error(err); toast("Błąd połączenia z bazą"); });
 }
 function stopSync(){
@@ -1144,7 +1247,7 @@ function stopSync(){
   if (unsubShop){ unsubShop(); unsubShop = null; }
   if (unsubEv){ unsubEv(); unsubEv = null; } events = [];
   clearInterval(hbTimer);
-  items = []; backupChecked = false;
+  items = []; backupChecked = false; loaded = {};
 }
 
 /* =================== ZAKŁADKI =================== */
@@ -1209,7 +1312,7 @@ function avatarHTML(name, size){
 }
 function paintAvatars(){
   document.querySelectorAll("[data-av]").forEach(el => el.innerHTML = avatarHTML(el.dataset.av, el.dataset.size));
-  if (me) { $("#meBtn").className = "me-av"; $("#meBtn").innerHTML = avatarHTML(me, "av-md"); $("#setAvatar").innerHTML = avatarHTML(me, "av-xl"); }
+  if (me) { $("#meBtn").className = "me-av"; $("#meBtn").innerHTML = avatarHTML(me, "av-md") + HAT_SVG; $("#setAvatar").innerHTML = avatarHTML(me, "av-xl"); }
 }
 
 /* =================== LISTA =================== */
@@ -1235,7 +1338,7 @@ function render(){
 
   setSub(open.length ? `${open.length} do zrobienia` : "Wszystko zrobione");
 
-  let h = tab === "maciek" ? grafikBar() : tab === "wspolne" ? weddingCard() + shopCard() : "";
+  let h = tab === "maciek" ? grafikBar() : tab === "wspolne" ? xmasCard() + weddingCard() + shopCard() : "";
   h += `<section class="pinned">
       <div class="pinned-h"><span>${ICON.starOn.replace('width="24" height="24"','width="18" height="18"')} NAJWAŻNIEJSZE</span>${pinned.length ? `<b>${pinned.length}</b>` : ""}</div>
       ${pinned.length ? `<div class="list">${pinned.map(card).join("")}</div>`
@@ -1281,6 +1384,7 @@ function card(i){
   </div>`;
 }
 $("#tasksView").addEventListener("click", e => {
+  if (e.target.closest("[data-gift]")) { openGift(); return; }
   if (e.target.closest("[data-shop]")) { openShop(); return; }
   if (e.target.closest("[data-grafik]")) { fileMeta ? openViewer() : (setTab("ustawienia"), toast("Wgraj grafik w sekcji „Grafik Maćka”")); return; }
   const t = e.target.closest("[data-act]"); if (!t) return;
@@ -1328,7 +1432,7 @@ function openSheet(it){
   if (!it) setTimeout(() => $("#fTitle").focus(), 280);
 }
 function openLayer(sel){ const el = $(sel); el.scrollTop = 0; el.style.transform = ""; $("#overlay").style.opacity = ""; $("#overlay").classList.add("show"); el.classList.add("show"); }
-function closeSheets(){ ["#overlay","#sheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); document.activeElement?.blur(); }
+function closeSheets(){ ["#overlay","#sheet","#codeSheet","#giftSheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); document.activeElement?.blur(); }
 $("#fab").addEventListener("click", () => tab === "kalendarz" ? openEvSheet(null, today()) : openSheet(null));
 $("#overlay").addEventListener("click", () => { pkgDraft = null; closeSheets(); });
 $("#fCat").addEventListener("click", e => {
@@ -1550,7 +1654,7 @@ async function renderSettings(){
   $("#songName").textContent = meta ? `${meta.name} (${(meta.size/1048576).toFixed(1)} MB)` : "Nie wybrano piosenki";
   $("#songOn").classList.toggle("on", songOn(me));
   $("#songTest").disabled = $("#songDel").disabled = !meta;
-  loadBackups(); loadTrash(); gfInfo(); weddingSettings();
+  loadBackups(); loadTrash(); gfInfo(); weddingSettings(); xmasSettings();
 }
 /* --- awatar: zdjęcie zmniejszane na telefonie do 256×256 i zapisywane w bazie --- */
 $("#avPick").addEventListener("click", () => $("#avFile").click());
@@ -1634,7 +1738,14 @@ $("#trashList").addEventListener("click", async e => {
 async function writeBackup(id){
   const data = items.map(plain);
   await setDoc(doc(db,"backups",id), { createdAt: serverTimestamp(), by: me, count: data.length, data: JSON.stringify(data),
-                                       events: JSON.stringify(events.map(plain)) });
+                                       events: JSON.stringify(events.map(plain)), extra: JSON.stringify(extraData()) });
+}
+/* Zakupy i paczki (paczki bez zdjęć — zdjęcia nie zmieściłyby się w kopii) */
+const EXTRA_TS = ["at","doneAt","createdAt","pickedAt"];
+const flat = o => { const r = { ...o }; EXTRA_TS.forEach(k => { if (k in r) r[k] = toDate(r[k])?.getTime() ?? null; }); return r; };
+const unflat = o => { const { id, ...r } = o; EXTRA_TS.forEach(k => { if (typeof r[k] === "number") r[k] = Timestamp.fromMillis(r[k]); }); return r; };
+function extraData(){
+  return { shop: shop.map(flat), packages: packages.map(({ img, file, ...p }) => flat({ ...p, img:null, file:null })) };
 }
 async function autoBackup(){
   try {
@@ -1665,7 +1776,7 @@ async function loadBackups(){
       : '<p class="desc">Pierwsza kopia utworzy się automatycznie dziś.</p>';
   } catch { $("#bkList").innerHTML = '<p class="desc">Nie udało się wczytać listy kopii.</p>'; }
 }
-async function restore(list, label, evList){
+async function restore(list, label, evList, extra){
   if (!await confirmDlg("Przywrócić kopię?", `Obecne wpisy zostaną zastąpione kopią „${label}” (${list.length} wpisów). Przed tym zrobimy kopię bezpieczeństwa.`, "Przywróć")) return;
   toast("Przywracanie…");
   try {
@@ -1673,10 +1784,16 @@ async function restore(list, label, evList){
     const ops = [];
     (await getDocs(col)).forEach(s => ops.push(b => b.delete(s.ref)));
     list.forEach(it => { if (it.id && it.tab) ops.push(b => b.set(doc(db,"items",it.id), revive(it))); });
-    if (Array.isArray(evList)) {
+    // Pusty kalendarz w kopii pomijamy: starsze kopie automatyczne mogły zapisać się bez wydarzeń
+    if (Array.isArray(evList) && evList.length) {
       (await getDocs(collection(db,"events"))).forEach(s => ops.push(b => b.delete(s.ref)));
       evList.forEach(ev => { if (ev.id && ev.date) ops.push(b => b.set(doc(db,"events",ev.id), revive(ev))); });
     }
+    // Zakupy i paczki: dokładamy tylko to, czego teraz brakuje
+    const have = async c => new Set((await getDocs(collection(db,c))).docs.map(d => d.id));
+    const hs = await have("shopping"), hp = await have("packages");
+    (extra?.shop || []).filter(x => x.id && !hs.has(x.id)).forEach(x => ops.push(b => b.set(doc(db,"shopping",x.id), unflat(x))));
+    (extra?.packages || []).filter(x => x.id && !hp.has(x.id)).forEach(x => ops.push(b => b.set(doc(db,"packages",x.id), unflat(x))));
     for (let i = 0; i < ops.length; i += 400) { const b = writeBatch(db); ops.slice(i, i+400).forEach(f => f(b)); await b.commit(); }
     toast("Przywrócono kopię ✓"); loadBackups();
   } catch (e) { console.error(e); toast("Nie udało się przywrócić"); }
@@ -1697,6 +1814,10 @@ async function previewBackup(id){
   });
   if (evs.length) h += `<div class="section-h" style="margin:16px 4px 8px">Kalendarz · ${evs.length}</div><div class="bk-items">${evs.sort((a,b) => a.date.localeCompare(b.date)).map(e =>
       `<div>📅 <span>${esc(e.title)}</span><em>${fmtD(e.date)}${e.time ? " " + esc(e.time) : ""}</em></div>`).join("")}</div>`;
+  const ex = s.data().extra ? JSON.parse(s.data().extra) : {};
+  const more = (t, l, ico, f) => { if (l?.length) h += `<div class="section-h" style="margin:16px 4px 8px">${t} · ${l.length}</div><div class="bk-items">${l.map(x => `<div>${ico} <span>${esc(f(x))}</span></div>`).join("")}</div>`; };
+  more("Lista zakupów", ex.shop?.filter(x => !x.done), "🛒", x => x.name);
+  more("Paczki do odbioru", ex.packages?.filter(x => !x.picked), "📦", x => x.desc || "Paczka");
   h += `<button class="btn accent" style="margin-top:18px" data-bkr="${esc(id)}">Przywróć tę kopię</button>`;
   $("#bkBody").innerHTML = h;
 }
@@ -1704,13 +1825,13 @@ $("#bkBody").addEventListener("click", async e => {
   const b = e.target.closest("[data-bkr]"); if (!b) return;
   closeSheets();
   const s = await getDoc(doc(db,"backups",b.dataset.bkr));
-  if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bkr), s.data().events ? JSON.parse(s.data().events) : null);
+  if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bkr), s.data().events ? JSON.parse(s.data().events) : null, s.data().extra ? JSON.parse(s.data().extra) : null);
 });
 $("#bkList").addEventListener("click", async e => {
   const v = e.target.closest("[data-bkv]"); if (v) { previewBackup(v.dataset.bkv); return; }
   const b = e.target.closest("[data-bk]"); if (!b) return;
   const s = await getDoc(doc(db,"backups",b.dataset.bk));
-  if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bk), s.data().events ? JSON.parse(s.data().events) : null);
+  if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bk), s.data().events ? JSON.parse(s.data().events) : null, s.data().extra ? JSON.parse(s.data().extra) : null);
 });
 $("#bkNow").addEventListener("click", async () => {
   const d = new Date();
@@ -1719,14 +1840,14 @@ $("#bkNow").addEventListener("click", async () => {
 });
 $("#bkExport").addEventListener("click", async () => {
   const name = `nasz-dom-kopia-${today()}.json`;
-  const file = new File([JSON.stringify({ app:"nasz-dom", date:new Date().toISOString(), items: items.map(plain), events: events.map(plain) }, null, 1)], name, { type:"application/json" });
+  const file = new File([JSON.stringify({ app:"nasz-dom", date:new Date().toISOString(), items: items.map(plain), events: events.map(plain), extra: extraData() }, null, 1)], name, { type:"application/json" });
   if (navigator.canShare?.({ files:[file] })) { try { await navigator.share({ files:[file], title:name }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; a.click();
 });
 $("#bkImport").addEventListener("click", () => $("#bkFile").click());
 $("#bkFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { const j = JSON.parse(await f.text()); if (!Array.isArray(j.items)) throw 0; restore(j.items, f.name, j.events); }
+  try { const j = JSON.parse(await f.text()); if (!Array.isArray(j.items)) throw 0; restore(j.items, f.name, j.events, j.extra); }
   catch { toast("To nie jest plik kopii Nasz Dom"); }
 });
 
@@ -1935,7 +2056,8 @@ window.addEventListener("popstate", () => closeViewer(true));
 let packages = [], unsubPkg = null, showPicked = false, pkgDraft = null;
 function startPackages(){
   if (unsubPkg) return;
-  unsubPkg = onSnapshot(collection(db,"packages"), s => {
+  unsubPkg = onSnapshot(collection(db,"packages"), { includeMetadataChanges:true }, s => {
+    if (!s.metadata.fromCache) { loaded.packages = true; queueMicrotask(maybeBackup); }
     packages = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) }));
     paintPkgBtn();
     if ($("#pkgSheet").classList.contains("show") && !pkgDraft) renderPkgList();
@@ -2088,7 +2210,8 @@ function viewPkg(p){
 let shop = [], unsubShop = null;
 function startShop(){
   if (unsubShop) return;
-  unsubShop = onSnapshot(collection(db,"shopping"), s => {
+  unsubShop = onSnapshot(collection(db,"shopping"), { includeMetadataChanges:true }, s => {
+    if (!s.metadata.fromCache) { loaded.shop = true; queueMicrotask(maybeBackup); }
     shop = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) }));
     if (tab === "wspolne") render();
     if ($("#shopSheet").classList.contains("show")) renderShop();
@@ -2156,7 +2279,8 @@ const WD3 = ["ND","PN","WT","ŚR","CZ","PT","SB"];
 
 function startEvents(){
   if (unsubEv) return;
-  unsubEv = onSnapshot(collection(db,"events"), snap => {
+  unsubEv = onSnapshot(collection(db,"events"), { includeMetadataChanges:true }, snap => {
+    if (!snap.metadata.fromCache) { loaded.events = true; queueMicrotask(maybeBackup); }
     events = snap.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) }));
     render();
   }, err => console.warn("Kalendarz:", err));
@@ -2198,8 +2322,9 @@ function startsOn(ev, day){
   const a = parseDs(ev.date), b = parseDs(day);
   if (ev.repeat === "day")   return true;
   if (ev.repeat === "week")  return Math.round((b - a) / 864e5) % 7 === 0;
-  if (ev.repeat === "month") return a.getDate() === b.getDate();
-  if (ev.repeat === "year")  return a.getDate() === b.getDate() && a.getMonth() === b.getMonth();
+  const last = new Date(b.getFullYear(), b.getMonth()+1, 0).getDate(), dayOk = b.getDate() === Math.min(a.getDate(), last);   // 31. → ostatni dzień krótszego miesiąca
+  if (ev.repeat === "month") return dayOk;
+  if (ev.repeat === "year")  return dayOk && a.getMonth() === b.getMonth();
   return false;
 }
 function dayEntries(day){
@@ -2561,8 +2686,16 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "3.5";
+const APP_VERSION = "3.6";
 const CHANGELOG = [
+  { v:"3.6", d:"21.12.2026", t:"Święta i bezpieczniejsze dane", p:[
+    "Motyw świąteczny: zimowa noc, śnieg, lampki i czapka Mikołaja. Włącza się sam od 1 grudnia do 6 stycznia, wyłączysz go w Ustawieniach",
+    "Odliczanie do Wigilii i Sylwestra w zakładce N+M oraz codzienny prezent z pomysłem dla was dwojga",
+    "Zmiana kodu dostępu w Ustawieniach (6 cyfr)",
+    "Na klawiaturze logowania jest zielony przycisk zatwierdzania",
+    "Kopie zapasowe obejmują też listę zakupów i paczki (bez zdjęć)",
+    "Naprawiono: automatyczna kopia mogła zapisać się bez wydarzeń z kalendarza",
+    "Naprawiono: wydarzenia powtarzane co miesiąc 29., 30. i 31. dnia nie znikają w krótszych miesiącach" ] },
   { v:"3.5", d:"18.11.2026", t:"Zakres dat i wygodne zamykanie okienek", p:[
     "Kalendarz: wydarzenia na kilka dni — przełącznik „Kilka dni”, data końca i szybkie przyciski (+1 dzień, +2 dni, do niedzieli, tydzień)",
     "Wydarzenie z zakresem widać w każdym jego dniu w kalendarzyku, a na liście z oznaczeniem np. „27 maj – 30 maj · 4 dni” i „Trwa teraz”",
@@ -2641,7 +2774,7 @@ const CHANGELOG = [
   { v:"2.0", d:"17.11.2026", t:"Duża aktualizacja", p:[
     "Zakładka N+M, sekcja NAJWAŻNIEJSZE, radio online, Ustawienia",
     "Zdjęcie profilowe, piosenka powitalna, automatyczne kopie zapasowe" ] },
-  { v:"1.1", d:"17.11.2026", t:"Logowanie kodem", p:[ "Klawiatura numeryczna jak w domofonie (kod 1997)" ] },
+  { v:"1.1", d:"17.11.2026", t:"Logowanie kodem", p:[ "Klawiatura numeryczna jak w domofonie" ] },
   { v:"1.0", d:"17.11.2026", t:"Pierwsza wersja", p:[ "Zakładki Diego, Natalka, Maciek, synchronizacja na żywo między telefonami" ] }
 ];
 function renderChangelog(){
@@ -2686,6 +2819,162 @@ function confetti(){
   if (navigator.vibrate) navigator.vibrate([20,40,20,40,60]);
 }
 
+/* =================== MOTYW ŚWIĄTECZNY (sam: 1 grudnia – 6 stycznia) =================== */
+const GIFTS = {
+  "12-21":["Wieczór przy świeczkach","Dziś najdłuższa noc w roku. Zgaście światło, zróbcie coś ciepłego do picia i odłóżcie telefony na godzinę."],
+  "12-22":["Spacer po światełkach","Weźcie Diego i poszukajcie najładniej oświetlonego okna w okolicy."],
+  "12-23":["Pakowanie na czas","Jedno pakuje, drugie wiąże kokardę. Najgorzej zapakowany prezent robi herbatę."],
+  "12-24":["Zdjęcie w trójkę","Zróbcie dziś jedno wspólne zdjęcie z Diego przy choince. Za rok zrobicie takie samo."],
+  "12-25":["Leniwe śniadanie","Dziś nikt się nigdzie nie spieszy. Śniadanie w piżamach obowiązkowe."],
+  "12-26":["Film z dzieciństwa","Każde wybiera jeden film, który oglądało jako dziecko. O kolejności decyduje rzut monetą."],
+  "12-27":["Długi spacer","Diego też jadł w święta. Zabierzcie go tam, gdzie jeszcze razem nie byliście."],
+  "12-28":["Najlepsze z tego roku","Wybierzcie po pięć zdjęć z telefonu i pokażcie je sobie nawzajem."],
+  "12-29":["Kolacja z resztek","Zróbcie coś dobrego wyłącznie z tego, co już jest w lodówce."],
+  "12-30":["Trzy plany","Zapiszcie trzy rzeczy, które chcecie zrobić razem w nowym roku."],
+  "12-31":["Toast za was","Powiedzcie sobie, za co jesteście wdzięczni w mijającym roku. Pamiętajcie, że Diego może bać się fajerwerków."],
+  "01-01":["Pierwszy spacer w roku","Krótki czy długi, ważne że we troje."],
+  "01-02":["Kawa na mieście","Znajdźcie kawiarnię, w której żadne z was jeszcze nie było."],
+  "01-03":["Wieczór gier","Planszówka, karty albo konsola. Przegrany wybiera jutrzejszy obiad."],
+  "01-04":["Przepis z internetu","Ugotujcie razem coś, czego nigdy wcześniej nie robiliście."],
+  "01-05":["Godzina dla ślubu","Wybierzcie jedną rzecz do załatwienia i skreślcie ją z listy."],
+  "01-06":["Pożegnanie choinki","Włączcie lampki ostatni raz i zróbcie z tego mały wieczór."]
+};
+const xReduced = matchMedia("(prefers-reduced-motion: reduce)");
+const xKey = () => today().slice(5);
+const inSeason = () => { const k = xKey(); return k >= "12-01" || k <= "01-06"; };
+const xmasOn = () => inSeason() && localStorage.getItem("xmas") !== "0";
+const giftSeen = () => localStorage.getItem("gift:" + today() + ":" + me) === "1";
+const dni = n => n === 1 ? "dzień" : "dni";
+function xmasInfo(){
+  const t = today(), k = xKey(), y = +t.slice(0,4), to = d => Math.round((parseDs(d) - parseDs(t)) / 864e5);
+  if (k <= "01-06") return { num:"🥂", title:"Szczęśliwego Nowego Roku!", sub:`Wszystkiego dobrego w ${y}` };
+  if (k < "12-24") { const n = to(`${y}-12-24`); return { num:n, title:`${dni(n)} do Wigilii`, sub:n === 1 ? "To już jutro" : "Coraz bliżej święta" }; }
+  if (k === "12-24") return { num:"🌟", title:"Dziś Wigilia", sub:"Spokojnego wieczoru we troje" };
+  if (k <= "12-26") return { num:"🎄", title:"Wesołych Świąt!", sub:"Odpoczywajcie" };
+  if (k === "12-31") return { num:"🎆", title:"Dziś Sylwester", sub:"Do zobaczenia w nowym roku" };
+  const n = to(`${y}-12-31`); return { num:n, title:`${dni(n)} do Sylwestra`, sub:"Ostatnie dni tego roku" };
+}
+function xmasGreet(){
+  if (!xmasOn()) return ""; const k = xKey();
+  return k >= "12-24" && k <= "12-26" ? `Wesołych Świąt, ${me} 🎄` : k === "01-01" ? `Szczęśliwego Nowego Roku, ${me} 🥂` : "";
+}
+function xmasCard(){
+  if (!xmasOn()) return "";
+  const i = xmasInfo(), g = GIFTS[xKey()], seen = giftSeen();
+  return `<button class="x-card" data-gift="1"><span class="x-num">${i.num}</span>
+    <span class="x-txt"><b>${i.title}</b><small>${g ? (seen ? `Dziś: ${esc(g[0].toLowerCase())}` : "Stuknij, czeka prezent dnia") : i.sub}</small></span>
+    ${g ? `<span class="x-gift ${seen ? "" : "new"}">${seen ? "✨" : "🎁"}</span>` : ""}</button>`;
+}
+function openGift(){
+  const g = GIFTS[xKey()]; if (!g) { snowBurst(); return; }
+  drawGift(giftSeen()); openLayer("#giftSheet");
+}
+function drawGift(open){
+  const g = GIFTS[xKey()]; if (!g) return;
+  $("#giftBody").innerHTML = open ? `<div class="gf-wrap"><span class="gf-box open">✨</span><h4>${esc(g[0])}</h4><p>${esc(g[1])}</p>
+      <div class="sheet-actions"><button class="btn" data-gadd style="background:#B5202F">Dodaj do N+M na dziś</button></div></div>`
+    : `<div class="gf-wrap"><span class="gf-box">🎁</span><h4>Prezent dnia</h4><p>Mały pomysł na dziś dla was dwojga. Jutro czeka następny.</p>
+      <div class="sheet-actions"><button class="btn" data-gopen style="background:#B5202F">Otwórz prezent</button></div></div>`;
+}
+$("#giftBody").addEventListener("click", e => {
+  if (e.target.closest("[data-gopen]")) {
+    localStorage.setItem("gift:" + today() + ":" + me, "1");
+    if (navigator.vibrate) navigator.vibrate([15,40,25]);
+    drawGift(true); confetti(); snowBurst(); render();
+  } else if (e.target.closest("[data-gadd]")) {
+    const g = GIFTS[xKey()]; closeSheets();
+    if (items.some(i => i.tab === "wspolne" && !i.done && i.title === g[0])) { toast("To już jest na liście"); return; }
+    addDoc(col, { tab:"wspolne", title:g[0], note:g[1], date:today(), category:"Wspólne", priority:"normal", repeat:"", done:false, doneAt:null, doneBy:null,
+                  createdAt:serverTimestamp(), createdBy:me, updatedAt:serverTimestamp(), updatedBy:null }).catch(() => toast("Nie udało się zapisać"));
+    toast("Dodano do N+M");
+  }
+});
+/* Lampki w nagłówku, za przyciskiem radia */
+function drawGarland(){
+  const w = Math.min(innerWidth, 1400), n = Math.max(2, Math.round(w / 98)), sw = w / n, cols = ["#FF6B6B","#FFD166","#5BE3A5","#6EC6FF","#FF9AD5"];
+  let path = `M0 5`, bulbs = "", c = 0;
+  for (let i = 0; i < n; i++) {
+    path += ` Q${(i+.5)*sw} 31 ${(i+1)*sw} 5`;
+    for (const t of [.14,.38,.62,.86]) {
+      const y = 5*(1-t)*(1-t) + 62*t*(1-t) + 5*t*t, col = cols[c % cols.length];
+      bulbs += `<i style="left:${((i+t)*sw-4).toFixed(1)}px;top:${(y+1).toFixed(1)}px;background:${col};box-shadow:0 0 9px 1px ${col}99;animation-delay:-${(c*.53 % 2.8).toFixed(2)}s"></i>`; c++;
+    }
+  }
+  $("#garland").innerHTML = `<svg width="${w}" height="44" fill="none" stroke="#5B7CA3" stroke-width="1.5"><path d="${path}"/></svg>${bulbs}`;
+}
+/* Śnieg: jedno płótno za kartami, 30 klatek/s, zatrzymane, gdy aplikacja jest w tle */
+let flakes = [], snowRaf = 0, snowLast = 0;
+const snowWanted = () => xmasOn() && localStorage.getItem("xmasSnow") !== "0" && !xReduced.matches && !document.hidden;
+const newFlake = y => ({ x:Math.random()*innerWidth, y: y ?? Math.random()*innerHeight, r:.9 + Math.random()*2.3, v:14 + Math.random()*26, p:Math.random()*6.28, a:.45 + Math.random()*.5 });
+function snowStart(){
+  const c = $("#snow"), x = c.getContext("2d");
+  if (!snowWanted()) { cancelAnimationFrame(snowRaf); snowRaf = 0; x.clearRect(0,0,c.width,c.height); return; }
+  if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight; }
+  const N = Math.min(80, Math.round(innerWidth * innerHeight / 6500));
+  if (flakes.length < N) flakes = Array.from({ length:N }, () => newFlake());
+  if (snowRaf) return;
+  snowLast = 0;
+  const f = t => {
+    if (!snowWanted()) { snowRaf = 0; return; }
+    snowRaf = requestAnimationFrame(f);
+    if (t - snowLast < 32) return;
+    const dt = Math.min(.06, (t - (snowLast || t)) / 1000); snowLast = t;
+    x.clearRect(0,0,c.width,c.height); x.fillStyle = "#fff";
+    const base = Math.min(80, Math.round(innerWidth * innerHeight / 6500));
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const q = flakes[i]; q.y += q.v*dt; q.p += dt; const px = q.x + Math.sin(q.p)*9;
+      if (q.y > c.height + 5) { if (flakes.length > base) { flakes.splice(i,1); continue; } Object.assign(q, newFlake(-5)); }
+      x.globalAlpha = q.a; x.beginPath(); x.arc(px, q.y, q.r, 0, 6.283); x.fill();
+    }
+  };
+  snowRaf = requestAnimationFrame(f);
+}
+function snowBurst(){ if (snowRaf) for (let i = 0; i < 90; i++) { const q = newFlake(-Math.random()*260); q.v = 90 + Math.random()*130; flakes.push(q); } }
+let xWas = null, nyDone = false;
+function applyXmas(){
+  const on = xmasOn();
+  if (on !== xWas) {
+    xWas = on; document.body.classList.toggle("xmas", on);
+    document.querySelector('meta[name="theme-color"]').content = on ? "#12294A" : "#F4F5F9";
+    if (on) drawGarland();
+  }
+  if (on && me && xKey() === "01-01" && !nyDone && !$("#scrApp").classList.contains("hidden") && localStorage.getItem("ny") !== today()) {
+    nyDone = true; localStorage.setItem("ny", today()); setTimeout(confetti, 600);
+  }
+  snowStart();
+}
+let xSize; window.addEventListener("resize", () => { clearTimeout(xSize); xSize = setTimeout(() => { if (xmasOn()) { drawGarland(); snowStart(); } }, 200); });
+document.addEventListener("visibilitychange", snowStart);
+function xmasSettings(){
+  $("#xSw").classList.toggle("on", localStorage.getItem("xmas") !== "0");
+  $("#xSnowSw").classList.toggle("on", localStorage.getItem("xmasSnow") !== "0");
+  $("#xCard").classList.toggle("hidden", !inSeason());
+}
+[["#xRow","xmas"],["#xSnowRow","xmasSnow"]].forEach(([id,k]) => $(id).addEventListener("click", () => {
+  localStorage.setItem(k, localStorage.getItem(k) === "0" ? "1" : "0"); xmasSettings(); applyXmas();
+}));
+applyXmas();
+
+/* =================== ZMIANA KODU DOSTĘPU =================== */
+$("#codeOpen").addEventListener("click", () => { $("#codeForm").reset(); $("#cErr").textContent = ""; openLayer("#codeSheet"); });
+$("#codeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const o = $("#cOld").value, n = $("#cNew").value, err = t => $("#cErr").textContent = t; err("");
+  if (!/^\d{6}$/.test(n)) return err("Nowy kod musi mieć dokładnie 6 cyfr.");
+  if (n !== $("#cNew2").value) return err("Nowe kody nie są takie same.");
+  if (/^(\d)\1+$/.test(n) || "01234567890".includes(n) || "09876543210".includes(n)) return err("Ten kod jest za łatwy do odgadnięcia.");
+  const b = $("#cSave"); b.disabled = true;
+  try {
+    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(SHARED_EMAIL, PIN_PREFIX + o));
+    await updatePassword(auth.currentUser, PIN_PREFIX + n);
+    closeSheets(); toast("Kod zmieniony ✓ Podaj go drugiej osobie", null, 3500);
+  } catch (x) {
+    err(x.code === "auth/network-request-failed" ? "Brak internetu." : x.code === "auth/too-many-requests" ? "Zbyt wiele prób. Odczekaj chwilę." :
+        ["auth/wrong-password","auth/invalid-credential","auth/missing-password"].includes(x.code) ? "Obecny kod jest nieprawidłowy." : "Nie udało się zmienić kodu.");
+  }
+  b.disabled = false;
+});
+
 /* =================== ODLICZANIE DO ŚLUBU (zakładka N+M) =================== */
 let wedding = { date:"2027-08-06", show:true };
 function startWedding(){
@@ -2719,7 +3008,7 @@ function greet(){
   const h = new Date().getHours();
   const [w, e] = h >= 5 && h < 11 ? ["Dzień dobry", "☀️"] : h < 18 && h >= 11 ? ["Cześć", "👋"] : h >= 18 && h < 23 ? ["Dobry wieczór", "🌙"] : ["Dobranoc", "✨"];
   const el = $("#hSub"); greetUntil = Date.now() + 3800;
-  el.textContent = `${w}, ${me} ${e}`; el.classList.add("greet");
+  el.textContent = xmasGreet() || `${w}, ${me} ${e}`; el.classList.add("greet");
   setTimeout(() => { greetUntil = 0; el.classList.remove("greet"); el.classList.add("subfade"); el.textContent = subLast; setTimeout(() => el.classList.remove("subfade"), 400); }, 3800);
 }
 
@@ -2797,11 +3086,11 @@ let tt; function toast(msg, action, ms){
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { if (me) { markSeen(tab); beat(false); } }
   else {
-    seenAtEnter = Number(localStorage.getItem(seenKey(tab)) || 0); render();
+    applyXmas(); seenAtEnter = Number(localStorage.getItem(seenKey(tab)) || 0); render();
     if (me && unsub) beat(true);
   }
 });
-setInterval(render, 60000);
+setInterval(() => { applyXmas(); render(); }, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
