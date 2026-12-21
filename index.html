@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Nasz Dom</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<script>if (self !== top) { document.documentElement.remove(); throw new Error("ramka"); }</script>
 <meta name="theme-color" content="#F4F5F9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -370,7 +373,7 @@
   #monthSheet .cd{height:58px}
   #monthSheet .cd .n{width:36px;height:36px;font-size:17px}
   #evSheet{z-index:61}
-  #bkSheet{z-index:62}
+  #bkSheet,#codeSheet{z-index:62}
   /* Mały dymek wiadomości */
   .msgpop{position:fixed;left:50%;top:calc(var(--safe-t) + 10px);z-index:95;transform:translate(-50%,-90px);max-width:calc(100% - 40px);
           background:rgba(20,22,31,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:999px;
@@ -530,9 +533,85 @@
   .sug button{padding:8px 12px;border-radius:999px;background:#E0F5F2;color:#0F766E;font-weight:600;font-size:14px}
   .shop-clear{font-size:12px;font-weight:700;color:#0F766E;text-transform:none;letter-spacing:0}
 
-  .keypad button.k-ok{background:var(--ok);color:#fff;transition:opacity .15s,transform .08s}
-  .keypad button.k-ok:disabled{opacity:0;pointer-events:none}
+  .gate{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+  .gate:not(.hidden) .error:empty{min-height:0;margin:0}
+  #keyIn{text-align:center;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-left:8px;padding-right:8px}
+  .gate-link{margin-top:22px;padding:10px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .xmas .gate-link,.xmas .lock-box span{color:#C3D3E8}
+  .lock-box{max-width:320px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .lock-ico{font-size:46px;line-height:1.2}
+  .lock-box b{font-size:40px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .lock-box span{color:var(--muted);font-size:15px}
+  .xmas .lock-box b{color:#fff}
+  .xmas .gate .btn:not(.ghost){background:#FFD88A;color:#14161F}
+  .s-steps{list-style:none;counter-reset:n;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:10px}
+  .s-steps li{counter-increment:n;background:#fff;color:#14161F;border-radius:18px;padding:14px}
+  .s-steps b{display:block;font-size:16px}
+  .s-steps b::before{content:counter(n) ". "}
+  .s-steps span{font-size:14.5px;color:#5B6070}
+  .s-steps .btn{margin-top:10px;padding:13px;text-decoration:none}
+  .xmas .s-steps .btn:not(.ghost){background:#14161F!important;color:#fff!important}
+  .t-row{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+  .t-row:last-child{border-bottom:0}
+  .t-row i{font-style:normal;flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#DCFCE7;color:#166534}
+  .t-row.x i{background:#FDECEC;color:#B91C1C}
+  .t-row.q i{background:#FEF3C7;color:#92400E}
+  #rRes:not(:empty){background:#fff;color:#14161F;border-radius:18px;padding:6px 14px}
+  .pair{margin-top:12px;border-radius:18px;background:#F4F5F9;padding:16px;text-align:center}
+  .pair b{display:block;font-size:34px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;line-height:1.2}
+  .pair span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px}
+  .key-show{background:#F4F5F9;color:#14161F;border-radius:14px;padding:15px 8px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+  .two-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .sec-state{display:flex;gap:12px;align-items:center;border-radius:16px;padding:14px;background:#E9F9EF;color:#14532D}
+  .sec-state.bad{background:#FDECEC;color:#991B1B}
+  .sec-state i{font-style:normal;font-size:26px}
+  .sec-state b{display:block;font-size:16px;line-height:1.3}
+  .sec-state small{display:block;font-size:13.5px;margin-top:2px}
+  .sec-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .sec-row b{display:block;font-size:15px}
+  .sec-row small{display:block;font-size:13px;color:var(--muted)}
+  .sec-row em{font-style:normal;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#E9F9EF;color:#166534;flex-shrink:0}
+  .sec-row em.f{background:#FEF3C7;color:#92400E}
+  .sec-row em.x{background:#FDECEC;color:#B91C1C}
   .code-in{font-size:22px;letter-spacing:.35em;text-align:center}
+  /* Przypomnienie o paczce na środku ekranu */
+  .pk-alert{position:fixed;inset:0;z-index:88;display:grid;place-items:center;padding:24px;background:rgba(15,17,26,.5);
+            opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  .pk-alert.show{opacity:1;visibility:visible;transition:opacity .2s}
+  .pa-card{--c:#B45309;--t:#FEF4E2;position:relative;width:100%;max-width:340px;background:#fff;color:#14161F;border-radius:26px;padding:18px;text-align:left;
+           box-shadow:0 24px 60px rgba(0,0,0,.35);transform:scale(.94) translateY(12px);transition:transform .32s cubic-bezier(.22,1.1,.4,1)}
+  .pk-alert.show .pa-card{transform:none}
+  .pa-card.last{--c:#B91C1C;--t:#FDECEC}
+  .pa-top{display:flex;align-items:center;gap:12px}
+  .pa-ico{width:48px;height:48px;border-radius:15px;background:var(--t);color:var(--c);display:grid;place-items:center;flex-shrink:0}
+  .pk-alert.show .pa-ico svg{animation:paDrop .5s cubic-bezier(.3,1.3,.5,1)}
+  @keyframes paDrop{0%{transform:translateY(-16px);opacity:0}100%{transform:none;opacity:1}}
+  .pa-top h3{flex:1;margin:0;font-size:18px;line-height:1.25;letter-spacing:-.01em;color:var(--c)}
+  .pa-x{position:relative;width:44px;height:44px;border-radius:50%;color:#4B5060;display:grid;place-items:center;flex-shrink:0}
+  .pa-x .ring{position:absolute;inset:0;transform:rotate(-90deg)}
+  .pa-x .ring circle{fill:#F4F5F9;stroke:#E1E3EA;stroke-width:3}
+  .pa-x .ring circle+circle{fill:none;stroke:var(--c);stroke-dasharray:126;stroke-linecap:round}
+  .pa-x .ic{position:relative}
+  .pk-alert.run .pa-x .ring circle+circle{animation:paRing 2s linear forwards}
+  .pk-alert.hold .pa-x .ring circle+circle{animation-play-state:paused}
+  @keyframes paRing{to{stroke-dashoffset:126}}
+  #paBody{margin:16px 0}
+  .pa-desc{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pa-code{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 16px;border-radius:16px;background:#F4F5F9}
+  .pa-code span{font-size:14px;color:var(--muted)}
+  .pa-code b{font-size:30px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .pa-li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .pa-li:last-child{border-bottom:0}
+  .pa-li span{font-size:16px;font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pa-li em{font-style:normal;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#FEF4E2;color:#92400E;flex-shrink:0}
+  .pa-li em.l{background:#FDECEC;color:#B91C1C}
+  .pa-acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+  .pa-acts .btn{padding:14px 8px}
+  .pa-acts .got{background:#DCFCE7;color:#166534}
+  .sa-body{margin:16px 0;font-size:16px;line-height:1.45}
+  .sa-body b{display:block;font-size:18px;margin-bottom:2px}
+  .sa-body small{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+  .pkg-btn.has.urgent{background:linear-gradient(140deg,#F87171,#C81E1E);box-shadow:0 4px 12px rgba(200,30,30,.4)}
   /* ========== Motyw świąteczny ========== */
   #xBack,#garland,.x-hat,.x-cap{display:none}
   body.xmas{--bg:#12294A;background:var(--bg)}
@@ -706,19 +785,60 @@
 <section id="scrLogin" class="screen-center hidden">
   <div class="logo"><svg class="x-hat" viewBox="0 0 64 52" aria-hidden="true"><path d="M8 40C10 18 26 4 44 8c8 2 13 9 14 18-6-5-10-5-13-2 3 5 5 10 6 16z" fill="#D62839"/><path d="M44 24c3 5 5 10 6 16h-9c0-6-1-11-3-15z" fill="#B01E2E"/><rect x="3" y="36" width="54" height="13" rx="6.5" fill="#fff"/><circle cx="57" cy="29" r="6.5" fill="#fff"/></svg><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.5" cy="10.5" rx="2" ry="2.5"/><ellipse cx="9.3" cy="6.5" rx="2" ry="2.6"/><ellipse cx="14.7" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.5" cy="10.5" rx="2" ry="2.5"/></svg></div>
   <h1>Nasz Dom</h1>
-  <p>Wpisz kod dostępu</p>
-  <div class="pin-dots" id="pinDots"></div>
-  <div class="error" id="loginErr"></div>
-  <div class="keypad" id="keypad">
-    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-    <button data-k="ok" class="k-ok" id="pinOk" aria-label="Zatwierdź kod" disabled><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button data-k="0">0</button>
-    <button data-k="del" class="k-del" aria-label="Usuń cyfrę"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button>
+  <p id="loginLead">Wpisz kod dostępu</p>
+  <div id="pinBlock">
+    <div class="pin-dots" id="pinDots"></div>
+    <div class="error" id="loginErr" role="status"></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <span></span><button data-k="0">0</button>
+      <button data-k="del" class="k-del" aria-label="Usuń cyfrę"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-5 6M12 9l5 6"/></svg></button>
+    </div>
+  </div>
+  <div id="lockBlock" class="hidden lock-box"><div class="lock-ico">🔒</div><b id="lockTime"></b><span id="lockInfo"></span></div>
+  <form id="keyForm" class="gate hidden"><input class="field" id="keyIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" aria-label="Kod połączenia albo klucz domu"><div class="error" id="keyErr"></div><button class="btn" type="submit" id="keyBtn">Dalej</button></form>
+  <button class="gate-link hidden" id="gateLink"></button>
+</section>
+
+<!-- ========== USTAWIANIE KODU I KLUCZA ========== -->
+<section id="scrSetup" class="screen-center hidden">
+  <form id="setupForm" class="gate">
+    <h1>Ustaw wasz kod</h1><p>4 cyfry, wspólne dla was obojga</p>
+    <input class="field code-in" id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Nowy kod">
+    <input class="field code-in" id="sPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Powtórz" aria-label="Powtórz kod">
+    <div class="error" id="sErr"></div><button class="btn" type="submit" id="sBtn">Dalej</button>
+    <button class="gate-link" type="button" id="sBack" style="margin-top:6px">Wróć</button>
+  </form>
+  <div id="setupRules" class="gate hidden">
+    <h1>Zamknij bazę na klucz</h1><p>Od teraz baza wpuści tylko was. Zrób to raz.</p>
+    <ol class="s-steps">
+      <li><b>Skopiuj reguły</b><button class="btn" type="button" id="rCopy">Kopiuj reguły</button></li>
+      <li><b>Otwórz Firebase</b><a class="btn ghost" id="rOpen" target="_blank" rel="noopener">Otwórz reguły w Firebase</a></li>
+      <li><b>Podmień i opublikuj</b><span>Usuń cały stary tekst, wklej nowy i kliknij Opublikuj (Publish).</span></li>
+    </ol>
+    <button class="btn" type="button" id="rCheck">Opublikowałem, sprawdź</button>
+    <div id="rRes"></div>
+    <button class="gate-link" type="button" id="rShare" style="margin-top:0">Wyślij reguły na komputer</button>
+  </div>
+  <div id="setupKey" class="gate hidden">
+    <h1>Gotowe, dom zamknięty</h1><p>Przepisz ten klucz na kartkę i schowaj w domu. Przyda się tylko wtedy, gdy stracicie oba telefony.</p>
+    <div class="key-show" id="sKey"></div>
+    <button class="btn" id="sDone" type="button">Zapisałem, wchodzę</button>
   </div>
 </section>
 
 <!-- ========== KIM JESTEŚ ========== -->
+<section id="scrGuard" class="screen-center hidden">
+  <div class="logo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.8"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+  <h1 id="gHello">Cześć</h1><p>Potwierdź, że to Ty</p>
+  <div class="gate"><button class="btn" id="gBio">Odcisk palca lub Face ID</button>
+    <form id="gForm" class="gate hidden"><input class="field code-in" id="gPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Kod"></form>
+    <div class="error" id="gErr"></div></div>
+  <button class="gate-link" id="gUsePin">Użyj kodu</button>
+</section>
+
 <section id="scrWho" class="screen-center hidden">
   <h1>Kim jesteś?</h1>
   <p>Tylko raz na tym telefonie — dzięki temu widać, kto co dodał</p>
@@ -819,6 +939,11 @@
       <div class="switch-row" id="xSnowRow" style="margin:0"><div><b>Padający śnieg</b><small>Wyłącz, jeśli telefon zwalnia</small></div><div class="switch" id="xSnowSw"></div></div>
     </div>
 
+    <button class="card set-link" id="secOpen">
+      <span class="sl-ico">🛡️</span>
+      <span class="sl-txt"><b>Bezpieczeństwo</b><small id="secSub">Kod, klucz i próby logowania</small></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <button class="card set-link" id="bkOpen">
       <span class="sl-ico">💾</span>
       <span class="sl-txt"><b>Kopie zapasowe</b><small id="bkLinkSub">Automatyczne i ręczne kopie całej bazy</small></span>
@@ -835,7 +960,6 @@
       <p class="desc">Zalogowano jako <b id="setWho"></b></p>
       <div class="stack">
         <button class="btn soft" id="setRefresh">Odśwież aplikację</button>
-        <button class="btn soft" id="codeOpen">🔒 Zmień kod dostępu</button>
         <button class="btn soft" id="switchWho">Zmień osobę</button>
         <button class="btn danger" id="logoutBtn">Wyloguj z tego telefonu</button>
       </div>
@@ -858,7 +982,7 @@
     <button data-tab="natalka"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.6"/><path d="M12 9.2c-1.9 0-2.9 1.1-3.3 2.4L6.6 18.2h10.8l-2.1-6.6c-.4-1.3-1.4-2.4-3.3-2.4z"/><path d="M10.3 18.2v3.3M13.7 18.2v3.3"/></svg></span>Natalka<span class="badge hidden"></span></button>
     <button data-tab="maciek"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="2.6"/><path d="M9 9.2h6a1.6 1.6 0 0 1 1.6 1.6v5.6h-2.1v5.1h-5v-5.1H7.4v-5.6A1.6 1.6 0 0 1 9 9.2z"/><path d="M12 16.4v5.1"/></svg></span>Maciek<span class="badge hidden"></span></button>
     <button data-tab="wspolne"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="9" r="2.8"/><path d="M2.5 20c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8"/><path d="M15 14.4c3.2-.4 6.5 1.3 6.5 5.1"/></svg></span>N+M<span class="badge hidden"></span></button>
-    <button data-tab="ustawienia"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ustawienia</button>
+    <button data-tab="ustawienia"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ustawienia<span class="badge hidden" id="secBadge"></span></button>
     <button data-tab="kalendarz"><span class="pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="7.2" y="13" width="3" height="3" rx=".8" fill="currentColor" stroke="none"/></svg></span>Kalendarz<span class="badge cal hidden"></span></button>
   </nav>
 </section>
@@ -1013,14 +1137,35 @@
 <div class="sheet" id="codeSheet" role="dialog" aria-modal="true">
   <div class="grab"></div>
   <h3>Zmień kod dostępu</h3>
-  <p class="desc" style="margin:-8px 0 4px">Nowy kod ma 6 cyfr i jest wspólny dla was obojga. Drugi telefon wkrótce poprosi o nowy kod.</p>
+  <p class="desc" style="margin:-8px 0 4px">4 cyfry, wspólne dla was obojga. Drugi telefon w ciągu około godziny poprosi o nowy kod.</p>
   <form id="codeForm">
-    <label class="lbl" for="cOld">Obecny kod</label><input class="field code-in" id="cOld" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
-    <label class="lbl" for="cNew">Nowy kod (6 cyfr)</label><input class="field code-in" id="cNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
-    <label class="lbl" for="cNew2">Powtórz nowy kod</label><input class="field code-in" id="cNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required>
+    <label class="lbl" for="cOld">Obecny kod</label><input class="field code-in" id="cOld" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+    <label class="lbl" for="cNew">Nowy kod</label><input class="field code-in" id="cNew" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+    <label class="lbl" for="cNew2">Powtórz nowy kod</label><input class="field code-in" id="cNew2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+    <div class="switch-row" id="cKeyRow"><div><b>Wymień też klucz domu</b><small>Gdy ktoś zgubił telefon. Drugi telefon trzeba będzie połączyć od nowa.</small></div><div class="switch" id="cKeySw"></div></div>
     <div class="error" id="cErr" style="margin-top:10px"></div>
-    <div class="sheet-actions" style="margin-top:8px"><button class="btn" id="cSave" type="submit">Zapisz nowy kod</button></div>
+    <div class="sheet-actions" style="margin-top:8px"><button class="btn" id="cSave" type="submit">Zapisz</button></div>
   </form>
+</div>
+<!-- ========== ARKUSZ: BEZPIECZEŃSTWO ========== -->
+<div class="sheet" id="secSheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h3>Bezpieczeństwo</h3>
+  <div id="secState"></div>
+  <button class="btn soft" id="testBtn" style="margin-top:12px">Sprawdź zabezpieczenia teraz</button>
+  <div id="testRes"></div>
+  <div class="switch-row" id="gRow" style="margin-top:14px"><div><b>Odcisk palca lub Face ID</b><small>Pyta przy otwarciu i po 5 minutach przerwy. Tylko na tym telefonie.</small></div><div class="switch" id="gSw"></div></div>
+  <div class="section-h" style="margin:20px 2px 8px">Próby logowania</div>
+  <div id="secLog"></div>
+  <div class="section-h" style="margin:20px 2px 8px">Wasze telefony</div>
+  <div id="secDev"></div>
+  <button class="btn" id="pairBtn" style="margin-top:14px">Połącz nowy telefon</button>
+  <div id="pairBox" class="hidden"></div>
+  <div class="section-h" style="margin:22px 2px 8px">Klucz awaryjny</div>
+  <p class="desc" style="margin:0 0 10px">Trzymaj go na kartce w domu, nie w wiadomościach. Do łączenia telefonu służy przycisk wyżej.</p>
+  <div class="key-show" id="secKey"></div>
+  <button class="btn soft" id="secReveal" style="margin-top:10px">Pokaż</button>
+  <button class="btn" id="codeOpen" style="margin-top:18px">Zmień kod dostępu</button>
 </div>
 <!-- ========== ARKUSZ: PREZENT DNIA ========== -->
 <div class="sheet" id="giftSheet" role="dialog" aria-modal="true">
@@ -1071,6 +1216,28 @@
   </div>
 </div>
 
+<!-- ========== PRZYPOMNIENIE O PACZCE ========== -->
+<div class="pk-alert" id="pkAlert" role="alertdialog" aria-labelledby="paTitle" aria-hidden="true">
+  <div class="pa-card">
+    <div class="pa-top">
+      <div class="pa-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></div>
+      <h3 id="paTitle"></h3>
+      <button class="pa-x" id="paClose" aria-label="Zamknij"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="20"/></svg><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="paBody"></div>
+    <div class="pa-acts"><button class="btn" id="paShow"></button><button class="btn got" id="paGot">✓ Odebrana</button></div>
+  </div>
+</div>
+
+<!-- ========== OSTRZEŻENIE BEZPIECZEŃSTWA (zostaje, aż ktoś zareaguje) ========== -->
+<div class="pk-alert" id="secAlert" role="alertdialog" aria-labelledby="saTitle" aria-hidden="true">
+  <div class="pa-card last">
+    <div class="pa-top"><div class="pa-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6z"/><path d="M12 8.5v4M12 15.8v.1"/></svg></div><h3 id="saTitle"></h3></div>
+    <div id="saBody" class="sa-body"></div>
+    <div class="pa-acts"><button class="btn" id="saA"></button><button class="btn soft" id="saB"></button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
   // Jeśli po 10 s aplikacja nadal się ładuje, najczęściej winny jest źle wklejony plik config.js
@@ -1087,14 +1254,12 @@
 // Klucze do bazy są w osobnym pliku config.js — przy aktualizacjach podmieniasz tylko index.html
 import firebaseConfig from "./config.js";
 
-// Ustawienia logowania (nie zmieniaj, chyba że zmienisz też konto w Firebase)
-const SHARED_EMAIL = "dom@naszdom.pl";
-const PIN_MIN = 4, PIN_MAX = 6;
-const PIN_PREFIX   = "naszdom-";   // Firebase wymaga min. 6 znaków, więc do kodu doklejany jest ten przedrostek
+// W tym pliku NIE MA kodu, klucza ani nawet adresu konta. Wszystko powstaje w telefonie z klucza domu.
+const PIN_LEN = 4;
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot,
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, getFirestore, getDocFromServer, getDocsFromServer, terminate, clearIndexedDbPersistence, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot,
          addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, getDocs, writeBatch, serverTimestamp, Timestamp,
          query, orderBy, limit, Bytes
        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1152,7 +1317,7 @@ function maybeBackup(){
   backupChecked = true; autoBackup();
 }
 
-function show(id){ document.body.classList.toggle("inapp", id === "scrApp"); ["scrBoot","scrLogin","scrWho","scrApp"].forEach(s => $("#"+s).classList.toggle("hidden", s!==id)); }
+function show(id){ document.body.classList.toggle("inapp", id === "scrApp"); ["scrBoot","scrLogin","scrSetup","scrGuard","scrWho","scrApp"].forEach(s => $("#"+s).classList.toggle("hidden", s!==id)); }
 
 if (firebaseConfig.apiKey === "WKLEJ_TUTAJ") {
   show("scrLogin");
@@ -1162,47 +1327,428 @@ if (firebaseConfig.apiKey === "WKLEJ_TUTAJ") {
 }
 
 const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence:[indexedDBLocalPersistence, browserLocalPersistence] });   // bez okienek Google/Facebook: mniej cudzego kodu na stronie
 const db   = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 const col  = collection(db, "items");
 
 onAuthStateChanged(auth, user => {
-  if (!user) { stopSync(); pin = ""; drawPin(); show("scrLogin"); primeWelcome(); return; }
+  const k = candKey || getKey();
+  if (user && (!k || user.email !== emailOf(k))) { signOut(auth); return; }   // sesja starego albo cudzego konta
+  if (!user && localStorage.getItem("hadSession")) { wipe(); return; }        // wylogowano: czyścimy dane z telefonu
+  if (!user) { stopSync(); pin = ""; candKey = ""; show("scrLogin"); gate(); primeWelcome(); return; }
+  if (localStorage.getItem("needRules")) { setupStep("rules"); return; }
   startProfiles();
-  if (!me) { show("scrWho"); return; }
-  startApp();
+  enter();
 });
+async function wipe(){
+  stopSync(); localStorage.removeItem("hadSession");
+  await songPut("file:grafik", null).catch(() => {});
+  try { await terminate(db); await clearIndexedDbPersistence(db); } catch {}
+  location.reload();
+}
+function enter(){
+  if (!me) { show("scrWho"); return; }
+  if (guardId() && !guardOpen) { showGuard(); return; }
+  startApp();
+}
 
 /* =================== LOGOWANIE KODEM =================== */
-let pin = "";
-function drawPin(){ $("#pinDots").innerHTML = Array.from({ length:Math.max(PIN_MIN, pin.length) }, (_,i) => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); $("#pinOk").disabled = pin.length < PIN_MIN; }
-drawPin();
+/* Hasło do bazy = skrót z (klucz domu + kod). Pierwsze 8 znaków klucza to ukryty adres konta, kolejne 15 (75 bitów) to tajny składnik hasła.
+   Obcy nie wie nawet, które konto miałby zgadywać, a bez klucza zgadywanie 4 cyfr nic nie daje, także z pominięciem tej strony. Sam kod nie jest nigdzie zapisywany. */
+const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const keySum = k => ABC[[...k].reduce((a,c,i) => a + ABC.indexOf(c) * (i + 3), 0) % 32];
+const rndABC = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => ABC[b & 31]).join("");
+function genKey(addr){ const k = (addr || rndABC(8)) + rndABC(15); return k + keySum(k); }
+const emailOf = k => `dom-${k.slice(0,8).toLowerCase()}@example.com`;   // example.com nie przyjmuje poczty, więc nikt nie odbierze resetu hasła
+const normKey = t => t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const validKey = k => k.length === 24 && [...k].every(c => ABC.includes(c)) && keySum(k.slice(0,23)) === k[23];
+const showKey = k => k.match(/.{4}/g).join("-");
+const getKey = () => { const k = localStorage.getItem("homeKey") || ""; return validKey(k) ? k : ""; };
+async function derive(key, code){
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`nasz-dom|${key}|${code}`));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,"0")).join("");
+}
+function weakPin(n){
+  return !/^\d{4}$/.test(n) ? "Kod musi mieć 4 cyfry." : /^(\d)\1+$/.test(n) || "01234567890".includes(n) || "09876543210".includes(n) ? "Ten kod jest za łatwy do odgadnięcia."
+       : /^(19|20)\d\d$/.test(n) ? "Nie używaj roku, to pierwsza rzecz, którą ktoś sprawdzi." : "";
+}
+
+/* --- blokada: po każdych 2 błędach 10 min → 24 h → 48 h → 72 h --- */
+const LOCKS = [10*6e4, 24*36e5, 48*36e5, 72*36e5];
+let clockOff = 0, lockT = 0;
+const nowS = () => Date.now() + clockOff;            // czas serwera: przestawienie zegara w telefonie nic nie da
+async function syncClock(){ try { const r = await fetch("manifest.webmanifest?t=" + Math.random(), { method:"HEAD", cache:"no-store" }); const d = Date.parse(r.headers.get("date")); if (d) clockOff = d - Date.now(); } catch {} }
+const getLock = () => { try { return JSON.parse(localStorage.getItem("lock")) || {}; } catch { return {}; } };
+const setLock = l => localStorage.setItem("lock", JSON.stringify(l));
+const lockLeft = () => { const l = getLock(); if (!l.until) return 0; return nowS() < l.at - 6e4 ? l.until - l.at : Math.max(0, l.until - nowS()); };
+function drawLock(){
+  clearTimeout(lockT); const ms = lockLeft(); if (!ms) { gate(); return; }
+  const m = Math.ceil(ms / 6e4), h = Math.floor(ms / 36e5);
+  $("#lockTime").textContent = h ? `${h} godz. ${Math.floor(ms % 36e5 / 6e4)} min` : ms > 6e4 ? `${m} min` : `${Math.ceil(ms/1000)} s`;
+  $("#lockInfo").textContent = "Za dużo błędnych prób. Logowanie na tym telefonie jest zablokowane.";
+  lockT = setTimeout(drawLock, ms > 6e4 ? 5000 : 1000);
+}
+
+/* --- co pokazać na ekranie logowania --- */
+let pin = "", candKey = "", gateMode = "";
+function gate(mode){
+  gateMode = mode || "";
+  const locked = lockLeft() > 0, key = candKey || getKey();
+  const v = gateMode === "unlock" || (gateMode === "rekey" && !locked) ? "key" : locked ? "lock" : key ? "pin" : "key";
+  $("#pinBlock").classList.toggle("hidden", v !== "pin"); $("#lockBlock").classList.toggle("hidden", v !== "lock");
+  $("#keyForm").classList.toggle("hidden", v !== "key");
+  $("#loginLead").textContent = { pin:"Wpisz kod dostępu", lock:"Logowanie zablokowane",
+    key: "Wpisz kod połączenia z drugiego telefonu: Ustawienia → Bezpieczeństwo → Połącz nowy telefon" }[v];
+  const link = v === "lock" ? (getKey() ? "Mam kod połączenia, odblokuj" : "") : gateMode === "unlock" || gateMode === "rekey" ? "Wróć" : v === "key" ? "Pierwsza konfiguracja" : "Połącz ten telefon od nowa";
+  $("#gateLink").textContent = link; $("#gateLink").classList.toggle("hidden", !link);
+  $("#keyErr").textContent = "";
+  if (v === "pin") drawPin(); if (v === "lock") drawLock();
+}
+$("#gateLink").addEventListener("click", () => {
+  const t = $("#gateLink").textContent;
+  if (t === "Połącz ten telefon od nowa") { candKey = ""; pin = ""; gate("rekey"); }
+  else if (t === "Pierwsza konfiguracja") setupStep("pin");
+  else gate(t.startsWith("Mam") ? "unlock" : "");
+});
+$("#keyForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("#keyErr").textContent = ""; $("#keyBtn").disabled = true;
+  let k = normKey($("#keyIn").value), viaPair = k.length === 8, msg = "Kod połączenia ma 8 znaków, a klucz awaryjny 24. Sprawdź, czy wpisałeś całość.";
+  if (k.length === 8) { try { k = await pairGet(k); } catch (x) { k = ""; msg = x.code === "unavailable" ? "Brak internetu." : "Ten kod jest błędny albo wygasł. Utwórz nowy na drugim telefonie."; } }
+  $("#keyBtn").disabled = false;
+  if (!validKey(k)) { $("#keyErr").textContent = msg; return; }
+  if (gateMode === "unlock") {
+    if (k !== getKey()) { if (!viaPair) { $("#keyErr").textContent = "Ten klucz jest nieaktualny."; return; } candKey = k; }   // klucz mógł zostać wymieniony na drugim telefonie
+    localStorage.removeItem("lock");
+  } else candKey = k;
+  $("#keyIn").value = ""; $("#keyIn").blur(); gate();
+});
+
+/* --- łączenie telefonu: 8 znaków ważnych 5 minut zamiast przepisywania klucza ---
+   Klucz leży w bazie zaszyfrowany (AES-GCM) hasłem zrobionym z tych 8 znaków, pod adresem, którego bez nich nie da się poznać. */
+async function pairKeys(code){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveBits"]);
+  const b = new Uint8Array(await crypto.subtle.deriveBits({ name:"PBKDF2", hash:"SHA-256", salt:new TextEncoder().encode("nasz-dom-pair"), iterations:200000 }, base, 512));
+  return { id:[...b.slice(0,20)].map(x => x.toString(16).padStart(2,"0")).join(""), aes: await crypto.subtle.importKey("raw", b.slice(32), "AES-GCM", false, ["encrypt","decrypt"]) };
+}
+async function pairGet(code){
+  const { id, aes } = await pairKeys(code), s = await getDocFromServer(doc(db,"pair",id));
+  if (!s.exists()) throw { code:"missing" };
+  const d = s.data(); return new TextDecoder().decode(await crypto.subtle.decrypt({ name:"AES-GCM", iv:unb64(d.iv) }, aes, unb64(d.ct)));
+}
+let pairNow = null, pairT = 0;
+async function pairStart(){
+  $("#pairBtn").disabled = true;
+  try {
+    pairStop(); const code = rndABC(8), { id, aes } = await pairKeys(code), iv = rnd(12);
+    const ct = await crypto.subtle.encrypt({ name:"AES-GCM", iv }, aes, new TextEncoder().encode(getKey()));
+    (await getDocs(collection(db,"pair"))).forEach(d => deleteDoc(d.ref).catch(() => {}));
+    await syncClock(); const exp = nowS() + 5 * 6e4;
+    await setDoc(doc(db,"pair",id), { ct:b64(ct), iv:b64(iv), exp:Timestamp.fromMillis(exp) });
+    pairNow = { id, code, exp, had:Object.keys(devices) }; drawPair();
+  } catch (x) { console.error(x); toast("Nie udało się utworzyć kodu"); }
+  $("#pairBtn").disabled = false;
+}
+function pairStop(){ clearTimeout(pairT); if (pairNow) deleteDoc(doc(db,"pair",pairNow.id)).catch(() => {}); pairNow = null; $("#pairBox").classList.add("hidden"); $("#pairBtn").classList.remove("hidden"); }
+function drawPair(){
+  clearTimeout(pairT); if (!pairNow) return;
+  if (Object.keys(devices).some(id => !pairNow.had.includes(id))) { pairStop(); toast("Telefon połączony ✓"); return; }
+  const left = Math.ceil((pairNow.exp - nowS()) / 1000);
+  if (left <= 0 || !$("#secSheet").classList.contains("show")) { pairStop(); return; }
+  $("#pairBtn").classList.add("hidden"); $("#pairBox").classList.remove("hidden");
+  $("#pairBox").innerHTML = `<div class="pair"><b>${pairNow.code.slice(0,4)}-${pairNow.code.slice(4)}</b><span>Wpisz to na nowym telefonie, a potem wasz 4-cyfrowy kod.</span><span>Ważne jeszcze ${Math.floor(left/60)}:${pad(left%60)}</span></div>`;
+  pairT = setTimeout(drawPair, 1000);
+}
+$("#pairBtn").addEventListener("click", pairStart);
+function drawPin(){ $("#pinDots").innerHTML = Array.from({ length:PIN_LEN }, (_,i) => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); }
+/* Próbę liczymy, zanim pójdzie do serwera, żeby zamknięcie aplikacji nie kasowało licznika */
+function countTry(){
+  const prev = localStorage.getItem("lock"), l = getLock(), n = (l.n || 0) + 1, at = nowS();
+  setLock(n % 2 ? { n, at } : { n, at, until: at + LOCKS[Math.min(n / 2, LOCKS.length) - 1] });
+  return () => prev ? localStorage.setItem("lock", prev) : localStorage.removeItem("lock");
+}
+async function failed(x, undo, el, msg){
+  const net = x.code === "auth/network-request-failed", many = x.code === "auth/too-many-requests";
+  if (net || many || !String(x.code).startsWith("auth/")) { undo(); $(el).textContent = net ? "Brak internetu." : many ? "Firebase wstrzymał logowanie. Spróbuj później." : "Coś poszło nie tak. Spróbuj ponownie."; return; }
+  logFail();
+  if (lockLeft()) { setTimeout(() => gate(), 500); return; }
+  $(el).textContent = `${msg}. Została 1 próba.`;
+}
 async function tryPin(){
-  const kp = $("#keypad"), dots = $("#pinDots");
+  const kp = $("#keypad"), dots = $("#pinDots"), key = candKey || getKey();
+  if (lockLeft()) { gate(); return; }
   kp.classList.add("busy"); $("#loginErr").textContent = "";
-  try { await signInWithEmailAndPassword(auth, SHARED_EMAIL, PIN_PREFIX + pin); dots.classList.add("ok"); }
-  catch(err){
+  const undo = countTry();
+  try {
+    await signInWithEmailAndPassword(auth, emailOf(key), await derive(key, pin));
+    localStorage.setItem("homeKey", key); localStorage.removeItem("lock"); dots.classList.add("ok"); loginOk = true; if (me) logOk();
+  } catch (err) {
     if (playing?.kind === "song") stopAudio();
-    $("#loginErr").textContent = err.code === "auth/too-many-requests" ? "Zbyt wiele prób. Odczekaj chwilę." :
-                                 err.code === "auth/network-request-failed" ? "Brak internetu." : "Nieprawidłowy kod";
     if (navigator.vibrate) navigator.vibrate([60,40,60]);
     dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake");
-    setTimeout(() => { pin = ""; drawPin(); }, 350);
+    await failed(err, undo, "#loginErr", "Nieprawidłowy kod");
   }
+  setTimeout(() => { pin = ""; dots.classList.remove("ok"); drawPin(); }, 350);
   kp.classList.remove("busy");
 }
 $("#keypad").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (navigator.vibrate) navigator.vibrate(8);
   if (b.dataset.k === "del") pin = pin.slice(0,-1);
-  else if (b.dataset.k !== "ok" && pin.length < PIN_MAX) pin += b.dataset.k;
+  else if (pin.length < PIN_LEN) pin += b.dataset.k; else return;
   $("#loginErr").textContent = ""; drawPin();
-  if (pin.length === PIN_MAX || (b.dataset.k === "ok" && pin.length >= PIN_MIN)) {
+  if (pin.length === PIN_LEN) {
+    $("#keypad").classList.add("busy");
     // Piosenkę startujemy już w momencie dotknięcia (telefony wymagają dotyku, by zagrać dźwięk)
     if (primed && !playing) { playSource("song", "♪ Piosenka powitalna", primed).catch(() => {}); welcomeTried = true; }
     setTimeout(tryPin, 120);
   }
 });
+syncClock().then(() => { if (!$("#scrLogin").classList.contains("hidden") && !gateMode) gate(); });
+
+/* --- pierwsza konfiguracja: kod → reguły → kontrola → klucz awaryjny --- */
+function setupStep(st){
+  show("scrSetup");
+  $("#setupForm").classList.toggle("hidden", st !== "pin"); $("#setupRules").classList.toggle("hidden", st !== "rules"); $("#setupKey").classList.toggle("hidden", st !== "key");
+  if (st === "rules") { $("#rOpen").href = `https://console.firebase.google.com/project/${encodeURIComponent(firebaseConfig.projectId)}/firestore/rules`; $("#rRes").innerHTML = ""; }
+  if (st === "key") $("#sKey").textContent = showKey(getKey());
+  window.scrollTo(0,0);
+}
+/* Reguły wpuszczają JEDNO konto, po jego niezmiennym identyfikatorze, a nie po adresie, który ktoś mógłby zająć */
+const rulesText = uid => `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Wszystkie dane: tylko wasze konto.
+    match /{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == "${uid}";
+    }
+
+    // Kod polaczenia nowego telefonu: do odczytu tylko pod dokladnym adresem i przed uplywem waznosci.
+    match /pair/{id} {
+      allow get: if resource != null && resource.data.exp > request.time;
+    }
+
+    // Dziennik nieudanych logowan: obcy moze tylko dopisac probe, najwyzej 3 na minute.
+    match /loginLog/{id} {
+      function minute() { return int(request.time.toMillis() / 60000); }
+      function d() { return request.resource.data; }
+      allow create: if id.matches('^[0-9]+-[0-2]$')
+                    && int(id.split('-')[0]) >= minute() - 1
+                    && int(id.split('-')[0]) <= minute() + 1
+                    && d().keys().hasOnly(['at', 'ok', 'dev', 'ua'])
+                    && d().keys().hasAll(['at', 'ok', 'dev', 'ua'])
+                    && d().at == request.time
+                    && d().ok == false
+                    && d().dev is string && d().dev.size() <= 40
+                    && d().ua is string && d().ua.size() <= 200;
+    }
+  }
+}
+`;
+$("#sBack").addEventListener("click", () => { show("scrLogin"); gate(); });
+$("#setupForm").addEventListener("submit", async e => {
+  e.preventDefault(); const n = $("#sPin").value, w = weakPin(n); $("#sErr").textContent = "";
+  if (w) { $("#sErr").textContent = w; return; }
+  if (n !== $("#sPin2").value) { $("#sErr").textContent = "Kody nie są takie same."; return; }
+  $("#sBtn").disabled = true; const key = genKey(), prev = localStorage.getItem("homeKey");
+  localStorage.setItem("homeKey", key); localStorage.setItem("needRules","1"); candKey = "";
+  try {
+    await createUserWithEmailAndPassword(auth, emailOf(key), await derive(key, n));
+    localStorage.removeItem("lock"); loginOk = true; $("#sPin").value = $("#sPin2").value = ""; setupStep("rules");
+  } catch (x) {
+    console.error(x); localStorage.removeItem("needRules"); prev ? localStorage.setItem("homeKey", prev) : localStorage.removeItem("homeKey");
+    $("#sErr").textContent = x.code === "auth/network-request-failed" ? "Brak internetu." : x.code === "auth/operation-not-allowed" || x.code === "auth/admin-restricted-operation"
+      ? "Firebase nie pozwala zakładać kont. Włącz E-mail/hasło w Authentication → Metoda logowania." : `Nie udało się (${x.code || "błąd"}). Spróbuj ponownie.`;
+  }
+  $("#sBtn").disabled = false;
+});
+$("#rCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(rulesText(auth.currentUser.uid)); $("#rCopy").textContent = "Skopiowano ✓"; setTimeout(() => $("#rCopy").textContent = "Kopiuj reguły", 2500); }
+  catch { toast("Nie udało się skopiować. Użyj „Wyślij reguły na komputer”"); }
+});
+$("#rShare").addEventListener("click", async () => {
+  const t = rulesText(auth.currentUser.uid);   // reguły nie są tajne: identyfikator konta nie pozwala się zalogować
+  if (navigator.share) { try { await navigator.share({ title:"Reguły Nasz Dom", text:t }); } catch {} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type:"text/plain" })); a.download = "reguly.txt"; a.click();
+});
+$("#rCheck").addEventListener("click", async () => {
+  const b = $("#rCheck"); b.disabled = true; b.textContent = "Sprawdzam…";
+  const r = await selfTest(); $("#rRes").innerHTML = testHTML(r);
+  b.disabled = false; b.textContent = "Sprawdź ponownie";
+  if (r.every(x => x.s === "ok")) { localStorage.removeItem("needRules"); b.textContent = "Wszystko działa ✓"; setTimeout(() => setupStep("key"), 1600); }
+  else if (r[0].s !== "ok") $("#rRes").insertAdjacentHTML("beforeend", '<div class="t-row q"><i>i</i><span>Po opublikowaniu reguły działają zwykle do minuty. Odczekaj chwilę i sprawdź ponownie.</span></div>');
+});
+$("#sDone").addEventListener("click", () => { startProfiles(); enter(); });
+
+/* Prawdziwa kontrola: aplikacja łączy się z bazą drugi raz, jako ktoś obcy, i próbuje się włamać */
+let strangerDb = null; const selfIds = new Set();
+async function selfTest(){
+  strangerDb = strangerDb || getFirestore(initializeApp(firebaseConfig, "obcy"));
+  const T = p => Promise.race([p, new Promise((_,n) => setTimeout(() => n({ code:"timeout" }), 9000))]);
+  const denied = async (t, bad, f) => { try { await T(f()); return { s:"bad", t:bad }; } catch (x) { return x.code === "permission-denied" ? { s:"ok", t } : { s:"q", t:`${t}: nie udało się sprawdzić` }; } };
+  const read = c => () => getDocsFromServer(query(collection(strangerDb,c), limit(1)));
+  const out = [];
+  try { await T(getDocFromServer(doc(db,"info","wedding"))); out.push({ s:"ok", t:"Wasze telefony mają dostęp do danych" }); }
+  catch (x) { out.push(x.code === "permission-denied" ? { s:"bad", t:"Baza jeszcze was nie wpuszcza: nowe reguły nie działają" } : { s:"q", t:"Nie udało się połączyć z bazą" }); }
+  const all = ["items","events","packages","shopping","profiles","backups","info"];
+  const rs = await Promise.all(all.map(c => denied("", c, read(c)))), bad = rs.filter(r => r.s === "bad"), q = rs.some(r => r.s === "q");
+  out.push(bad.length ? { s:"bad", t:"Obcy może czytać wasze dane! Opublikuj nowe reguły" } : { s: q ? "q" : "ok", t: q ? "Odczyt przez obcego: nie udało się sprawdzić" : "Obcy nie odczyta zadań, kalendarza, paczek ani kopii" });
+  out.push(await denied("Obcy niczego nie zmieni ani nie skasuje", "Obcy może zmieniać wasze dane! Opublikuj nowe reguły", () => deleteDoc(doc(strangerDb,"items","kontrola-zabezpieczen"))));
+  out.push(await denied("Obcy nie zobaczy dziennika ani listy kodów połączenia", "Obcy widzi dziennik logowań! Opublikuj nowe reguły", async () => { try { await read("pair")(); } catch (x) { if (x.code !== "permission-denied") throw x; return read("loginLog")(); } }));
+  await syncClock(); let alarm = null;
+  for (let i = 0; i < 3 && !alarm; i++) {
+    const id = `${Math.floor(nowS() / 6e4)}-${i}`; selfIds.add(id);
+    try { await T(setDoc(doc(strangerDb,"loginLog",id), { ok:false, dev:"kontrola", ua:"", at:serverTimestamp() })); alarm = { s:"ok", t:"Alarm o obcej próbie logowania działa" }; deleteDoc(doc(db,"loginLog",id)).catch(() => {}); }
+    catch (x) { selfIds.delete(id); if (x.code !== "permission-denied") alarm = { s:"q", t:"Alarm: nie udało się sprawdzić" }; }
+  }
+  out.push(alarm || { s:"bad", t:"Alarm o obcych próbach nie działa: opublikuj nowe reguły" });
+  return out;
+}
+const testHTML = r => r.map(x => `<div class="t-row ${x.s === "ok" ? "" : x.s === "bad" ? "x" : "q"}"><i>${x.s === "ok" ? "✓" : x.s === "bad" ? "!" : "?"}</i><span>${esc(x.t)}</span></div>`).join("");
+$("#testBtn").addEventListener("click", async () => {
+  const b = $("#testBtn"); b.disabled = true; b.textContent = "Sprawdzam jako obcy…"; $("#testRes").innerHTML = "";
+  $("#testRes").innerHTML = testHTML(await selfTest()); b.disabled = false; b.textContent = "Sprawdź zabezpieczenia teraz";
+});
+
+/* --- dziennik logowań --- */
+const devId = localStorage.getItem("devId") || (() => { const d = rndABC(12); localStorage.setItem("devId", d); return d; })();
+const uaRaw = navigator.userAgent.slice(0,200);
+let devLoaded = false, loginOk = false, secLog = [], devices = Object.create(null), unsubLog = null, unsubDev = null;
+function uaName(u){
+  const m = /Android [\d.]+; ([^;)]+)/.exec(u), os = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? (m && m[1].trim() !== "K" ? m[1].trim() : "Telefon z Androidem") : /Windows/.test(u) ? "Komputer z Windows" : /Macintosh/.test(u) ? "Mac" : /Linux/.test(u) ? "Komputer z Linuksem" : "Nieznane urządzenie";
+  const br = /SamsungBrowser/.test(u) ? "Samsung Internet" : /Edg/.test(u) ? "Edge" : /OPR/.test(u) ? "Opera" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari|AppleWebKit/.test(u) ? "Safari" : "";
+  return os + (br ? " · " + br : "");
+}
+async function logFail(){
+  const rec = { ok:false, dev:devId, ua:uaRaw }, min = Math.floor(nowS() / 6e4), when = nowS();
+  for (let i = 0; i < 3; i++) { try { await setDoc(doc(db,"loginLog",`${min}-${i}`), { ...rec, at: serverTimestamp() }); return; } catch {} }
+  // Nie udało się dopisać od razu: wyślemy przy następnym poprawnym logowaniu
+  const q = JSON.parse(localStorage.getItem("failQ") || "[]"); q.push(when); localStorage.setItem("failQ", JSON.stringify(q.slice(-20)));
+}
+function logOk(){
+  if (!loginOk || !me || !auth.currentUser) return; loginOk = false;
+  addDoc(collection(db,"loginLog"), { ok:true, dev:devId, ua:uaRaw, who:me, at:serverTimestamp() }).catch(() => {});
+  const q = JSON.parse(localStorage.getItem("failQ") || "[]"); localStorage.removeItem("failQ");
+  q.forEach(t => addDoc(collection(db,"loginLog"), { ok:false, dev:devId, ua:uaRaw, at:Timestamp.fromMillis(t) }).catch(() => {}));
+}
+function startSecurity(){
+  if (!localStorage.getItem("secSeen")) localStorage.setItem("secSeen", String(Date.now()));
+  setDoc(doc(db,"devices",devId), { who:me, ua:uaRaw, last:serverTimestamp() }, { merge:true }).catch(() => {});
+  logOk();
+  if (unsubLog) return;
+  unsubLog = onSnapshot(query(collection(db,"loginLog"), orderBy("at","desc"), limit(80)), s => { secLog = s.docs.map(d => ({ ...d.data({ serverTimestamps:"estimate" }), id:d.id })).filter(l => !selfIds.has(l.id)); paintSec(); }, () => {});
+  unsubDev = onSnapshot(collection(db,"devices"), s => {
+    const m = Object.create(null); s.forEach(d => m[d.id] = d.data({ serverTimestamps:"estimate" })); devices = m; devLoaded = !s.metadata.fromCache || devLoaded; paintSec(); }, () => {});
+}
+const foreign = () => devLoaded ? secLog.filter(l => !l.ok && !devices[l.dev]) : [];
+const secMs = l => toDate(l.at)?.getTime() || 0;
+function paintSec(){
+  const f = foreign(), fresh = f.filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0)).length;
+  const b = $("#secBadge"); b.textContent = "!"; b.classList.toggle("hidden", !fresh);
+  $("#secSub").textContent = fresh ? "Ktoś próbował się zalogować. Sprawdź" : f.length ? "Kod, klucz i próby logowania" : "Nikt obcy nie próbował się zalogować";
+  if ($("#secSheet").classList.contains("show")) drawSec();
+  clearTimeout(saT); saT = setTimeout(secWarn, 1200);
+}
+/* --- ostrzeżenia na środku ekranu: nowe urządzenie w domu albo obca próba --- */
+let saWhat = null, saT = 0;
+const knownDev = () => { try { return JSON.parse(localStorage.getItem("devKnown")); } catch { return null; } };
+function secWarn(){
+  clearTimeout(saT);
+  if (!me || !devLoaded || $("#scrApp").classList.contains("hidden") || $("#secAlert").classList.contains("show")) return;
+  let kn = knownDev(); if (!kn) { kn = Object.keys(devices); localStorage.setItem("devKnown", JSON.stringify(kn)); }   // pierwsze uruchomienie: punkt odniesienia
+  const nd = Object.keys(devices).find(id => id !== devId && !kn.includes(id));
+  const fr = foreign().filter(l => secMs(l) > Number(localStorage.getItem("secSeen") || 0));
+  if (!nd && !fr.length) return;
+  if (document.querySelector(".sheet.show,.dialog.show,.viewer.show,#pkAlert.show")) { saT = setTimeout(secWarn, 600); return; }
+  if (nd) {
+    const d = devices[nd]; saWhat = { nd };
+    $("#saTitle").textContent = "Nowe urządzenie w waszym domu";
+    $("#saBody").innerHTML = `<b>${esc(d.who || "")} · ${esc(uaName(d.ua || ""))}</b>Połączyło się i podało poprawny kod, ${fmtWhen(toDate(d.last))}.<small>Jeśli to nie wy, zmień kod i klucz. Tamto urządzenie straci dostęp w ciągu około godziny.</small>`;
+    $("#saA").textContent = "To nie my"; $("#saB").textContent = "To my";
+  } else {
+    saWhat = { fr:true };
+    $("#saTitle").textContent = "Ktoś próbował się zalogować";
+    $("#saBody").innerHTML = `<b>${fr.length === 1 ? "1 nieudana próba" : fr.length < 5 ? `${fr.length} nieudane próby` : `${fr.length} nieudanych prób`}</b>Ostatnia ${fmtWhen(toDate(fr[0].at))}, ${esc(uaName(fr[0].ua || ""))}.<small>Nie wszedł do środka. Nie musisz nic robić.</small>`;
+    $("#saA").textContent = "Zobacz"; $("#saB").textContent = "OK";
+  }
+  $("#secAlert").classList.add("show"); $("#secAlert").setAttribute("aria-hidden","false");
+  if (navigator.vibrate) navigator.vibrate([80,60,80]);
+}
+const markSecSeen = () => localStorage.setItem("secSeen", String(Math.max(Date.now(), ...secLog.map(secMs))));
+function saClose(){
+  $("#secAlert").classList.remove("show"); $("#secAlert").setAttribute("aria-hidden","true");
+  if (saWhat?.nd) localStorage.setItem("devKnown", JSON.stringify([...(knownDev() || []), saWhat.nd])); else markSecSeen();
+  saWhat = null; paintSec();
+}
+$("#saB").addEventListener("click", saClose);
+$("#saA").addEventListener("click", () => {
+  const nd = saWhat?.nd; saClose(); keyShown = false; openLayer("#secSheet"); drawSec();
+  if (nd) { deleteDoc(doc(db,"devices",nd)).catch(() => {}); $("#codeOpen").click(); swapKey = true; $("#cKeySw").classList.add("on"); }
+});
+
+/* --- odcisk palca / Face ID przy otwieraniu (WebAuthn, tylko na tym telefonie) --- */
+let guardOpen = false, guardBusy = false, guardHid = 0;
+const guardId = () => localStorage.getItem("guardId") || "";
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function guardOn(){
+  if (!window.PublicKeyCredential || !await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()) { toast("Ten telefon nie ma ustawionego odcisku ani Face ID"); return; }
+  try {
+    const c = await navigator.credentials.create({ publicKey:{ challenge:rnd(32), rp:{ name:"Nasz Dom" }, user:{ id:rnd(16), name:me, displayName:me },
+      pubKeyCredParams:[{ type:"public-key", alg:-7 },{ type:"public-key", alg:-257 }], timeout:60000,
+      authenticatorSelection:{ authenticatorAttachment:"platform", userVerification:"required", residentKey:"discouraged" } } });
+    localStorage.setItem("guardId", b64(c.rawId)); guardOpen = true; toast("Włączono ✓");
+  } catch { toast("Nie udało się włączyć"); }
+  drawSec();
+}
+async function guardAsk(){
+  if (guardBusy) return; guardBusy = true; $("#gErr").textContent = "";
+  try {
+    await navigator.credentials.get({ publicKey:{ challenge:rnd(32), timeout:60000, userVerification:"required", allowCredentials:[{ type:"public-key", id:unb64(guardId()), transports:["internal"] }] } });
+    guardPass();
+  } catch { $("#gErr").textContent = "Nie potwierdzono. Spróbuj jeszcze raz albo użyj kodu."; }
+  guardBusy = false;
+}
+function showGuard(){
+  guardOpen = false; closeSheets(); closeUrgent(); $("#secAlert").classList.remove("show"); closeViewer();
+  if (playing?.kind === "song") stopAudio();
+  $("#gHello").textContent = `Cześć, ${me}`; $("#gPin").value = ""; $("#gErr").textContent = ""; $("#gForm").classList.add("hidden"); $("#gUsePin").classList.toggle("hidden", !getKey());
+  show("scrGuard"); setTimeout(() => { if (!document.hidden) guardAsk(); }, 350);
+}
+function guardPass(){ guardOpen = true; if (unsub) { show("scrApp"); render(); askUrgent(); setTimeout(secWarn, 900); } else startApp(); }
+$("#gBio").addEventListener("click", guardAsk);
+$("#gUsePin").addEventListener("click", () => { $("#gForm").classList.remove("hidden"); $("#gUsePin").classList.add("hidden"); $("#gPin").focus(); });
+$("#gForm").addEventListener("submit", e => e.preventDefault());
+$("#gPin").addEventListener("input", async () => {
+  const v = $("#gPin").value; if (v.length < PIN_LEN) return;
+  if (lockLeft()) { $("#gPin").value = ""; $("#gErr").textContent = `Kod zablokowany jeszcze ${Math.ceil(lockLeft() / 6e4)} min. Użyj odcisku lub Face ID.`; return; }
+  $("#gPin").disabled = true; const undo = countTry();
+  try { await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(emailOf(getKey()), await derive(getKey(), v))); localStorage.removeItem("lock"); guardPass(); }
+  catch (x) { await failed(x, undo, "#gErr", "Nieprawidłowy kod"); if (lockLeft()) $("#gErr").textContent = "Za dużo błędów. Kod jest zablokowany, użyj odcisku lub Face ID."; }
+  $("#gPin").disabled = false; $("#gPin").value = "";
+});
+$("#gRow").addEventListener("click", () => { if (guardId()) { localStorage.removeItem("guardId"); drawSec(); toast("Wyłączono"); } else guardOn(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { guardHid = Date.now(); return; }
+  if (guardId() && guardOpen && unsub && me && Date.now() - guardHid > 5 * 6e4) showGuard();
+});
+
+let keyShown = false;
+function drawSec(){
+  $("#gSw").classList.toggle("on", !!guardId());
+  const f = foreign(), last = f[0];
+  $("#secState").innerHTML = f.length ? `<div class="sec-state bad"><i>⚠️</i><div><b>Nieudane próby z obcych urządzeń: ${f.length}</b><small>Ostatnia: ${fmtWhen(toDate(last.at))}. Bez waszego telefonu nikt nie wejdzie, nawet znając kod.</small></div></div>`
+    : `<div class="sec-state"><i>✅</i><div><b>Nikt obcy nie próbował się zalogować</b><small>Widać tu próby na ekranie logowania aplikacji.</small></div></div>`;
+  $("#secLog").innerHTML = secLog.length ? secLog.slice(0,20).map(l => { const d = devices[l.dev];
+    return `<div class="sec-row"><div><b>${l.ok ? esc(l.who || d?.who || "") : d ? `Telefon: ${esc(d.who)}` : "Obce urządzenie"}</b><small>${fmtWhen(toDate(l.at))} · ${esc(uaName(l.ua || ""))}</small></div>
+      <em class="${l.ok ? "" : d ? "f" : "x"}">${l.ok ? "Zalogowano" : "Błędny kod"}</em></div>`; }).join("") : '<p class="desc">Jeszcze nic tu nie ma.</p>';
+  $("#secDev").innerHTML = Object.entries(devices).sort((a,b) => (toDate(b[1].last)||0) - (toDate(a[1].last)||0)).map(([id,d]) =>
+    `<div class="sec-row"><div><b>${esc(d.who)}${id === devId ? " (ten telefon)" : ""}</b><small>${esc(uaName(d.ua || ""))} · otwarto ${fmtWhen(toDate(d.last))}</small></div></div>`).join("");
+  const k = getKey(); $("#secKey").textContent = !k ? "Brak klucza. Wyloguj się i połącz telefon ponownie." : keyShown ? showKey(k) : "••••-••••-••••-••••-••••-••••";
+  $("#secReveal").textContent = keyShown ? "Ukryj" : "Pokaż"; $("#secReveal").disabled = $("#pairBtn").disabled = $("#codeOpen").disabled = !k;
+}
+$("#secOpen").addEventListener("click", () => { keyShown = false; $("#testRes").innerHTML = ""; openLayer("#secSheet"); drawSec(); markSecSeen(); paintSec(); });
+$("#secReveal").addEventListener("click", () => { keyShown = !keyShown; drawSec(); });
 
 document.querySelectorAll(".who-btn").forEach(b => b.addEventListener("click", () => {
   me = b.dataset.who; localStorage.setItem("who", me); welcomeTried = false;
@@ -1222,13 +1768,14 @@ function startProfiles(){
 }
 function startApp(){
   show("scrApp");
-  localStorage.setItem("lastWho", me);
+  localStorage.setItem("lastWho", me); localStorage.setItem("hadSession","1");
   whatsNew();
   if (!sessionStorage.getItem("greeted")) { sessionStorage.setItem("greeted", "1"); setTimeout(greet, 250); }
   ["diego","natalka","maciek","wspolne","kalendarz"].forEach(t => { if (!localStorage.getItem(seenKey(t))) markSeen(t); });
   setTab(tab);
   paintAvatars();
-  startPresence(); startEvents(); startFiles(); startPackages(); startShop(); if (!infoStarted) { infoStarted = true; startWedding(); }
+  startPresence(); startEvents(); startFiles(); startPackages(); startShop(); startSecurity(); if (!infoStarted) { infoStarted = true; startWedding(); }
+  askUrgent();
   if (!welcomeTried) { welcomeTried = true; welcomeSong(); }
   if (unsub) return;
   $("#tasksView").innerHTML = '<div class="loader"></div>'; $("#tasksView")._h = null;
@@ -1245,6 +1792,7 @@ function stopSync(){
   if (unsubPres){ unsubPres(); unsubPres = null; } if (unsubFile){ unsubFile(); unsubFile = null; }
   if (unsubPkg){ unsubPkg(); unsubPkg = null; } packages = []; paintPkgBtn();
   if (unsubShop){ unsubShop(); unsubShop = null; }
+  if (unsubLog){ unsubLog(); unsubLog = null; } if (unsubDev){ unsubDev(); unsubDev = null; }
   if (unsubEv){ unsubEv(); unsubEv = null; } events = [];
   clearInterval(hbTimer);
   items = []; backupChecked = false; loaded = {};
@@ -1319,7 +1867,7 @@ function paintAvatars(){
 function render(){
   if ($("#scrApp").classList.contains("hidden") || !unsub) return;
   document.querySelectorAll("nav button").forEach(b => {
-    const badge = b.querySelector(".badge"); if (!badge) return;
+    const badge = b.querySelector(".badge"); if (!badge || badge.id === "secBadge") return;
     // Liczba NOWYCH pozycji od drugiej osoby, których jeszcze nie widziałeś w tej zakładce
     const bt = b.dataset.tab, seen = Number(localStorage.getItem(seenKey(bt)) || Date.now());
     const src = bt === "kalendarz" ? events : items.filter(i => i.tab === bt && !i.done);
@@ -1432,7 +1980,7 @@ function openSheet(it){
   if (!it) setTimeout(() => $("#fTitle").focus(), 280);
 }
 function openLayer(sel){ const el = $(sel); el.scrollTop = 0; el.style.transform = ""; $("#overlay").style.opacity = ""; $("#overlay").classList.add("show"); el.classList.add("show"); }
-function closeSheets(){ ["#overlay","#sheet","#codeSheet","#giftSheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); document.activeElement?.blur(); }
+function closeSheets(){ ["#overlay","#sheet","#codeSheet","#secSheet","#giftSheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); document.activeElement?.blur(); }
 $("#fab").addEventListener("click", () => tab === "kalendarz" ? openEvSheet(null, today()) : openSheet(null));
 $("#overlay").addEventListener("click", () => { pkgDraft = null; closeSheets(); });
 $("#fCat").addEventListener("click", e => {
@@ -2067,8 +2615,66 @@ const openPk = () => packages.filter(p => !p.picked).sort((a,b) => (a.due || "99
 function paintPkgBtn(){
   const n = openPk().length, b = $("#pkgBtn"), badge = $("#pkgBadge");
   b.classList.toggle("has", n > 0); badge.textContent = n; badge.classList.toggle("hidden", !n);
+  b.classList.toggle("urgent", urgentPk().some(p => p.due === today()));
   b.setAttribute("aria-label", n ? `Paczki do odbioru: ${n}` : "Paczki — wszystkie odebrane");
 }
+/* --- przypomnienie na środku ekranu: paczki z terminem dziś albo jutro, przy każdym otwarciu aplikacji --- */
+const urgentPk = () => openPk().filter(p => p.due && p.due >= today() && p.due <= ds(new Date(Date.now() + 864e5)));
+let paWait = false, paSince = 0, paTimer = 0, paLeft = 0, paStart = 0, paOne = null, hiddenAt = 0;
+function askUrgent(){ paWait = true; paSince = performance.now(); clearTimeout(paTimer); paTimer = setTimeout(tryUrgent, 700); }
+function tryUrgent(){
+  if (!paWait) return;
+  const again = () => { clearTimeout(paTimer); paTimer = setTimeout(tryUrgent, 400); };
+  // Czekamy na świeże dane (offline: po 3 s wystarczą zapisane) i aż zamkniesz inne okienko
+  if (!me || document.hidden || $("#scrApp").classList.contains("hidden")) { paWait = false; return; }
+  if (!loaded.packages && performance.now() - paSince < 3000) return again();
+  if (document.querySelector(".sheet.show,.dialog.show,.viewer.show,#secAlert.show")) return again();
+  paWait = false;
+  const l = urgentPk(); if (l.length) showUrgent(l);
+}
+function showUrgent(l){
+  const t = today(), last = l.some(p => p.due === t), n = l.length, a = $("#pkAlert");
+  paOne = n === 1 ? l[0] : null;
+  $(".pa-card").classList.toggle("last", last);
+  $("#paTitle").textContent = n === 1 ? (last ? "Dziś ostatni dzień odbioru" : "Odbierz paczkę do jutra") : `${n} ${n < 5 ? "paczki" : "paczek"} do pilnego odbioru`;
+  if (paOne) {
+    const raw = (paOne.desc || "Paczka").trim(), m = raw.match(/[\s,;:–—-]*\bkod(?:\s+odbioru)?\s*[:\-–]?\s*(\d[\d ]{2,9}\d)\b/i);   // kod z opisu pokazujemy dużymi cyframi
+    const rest = m ? raw.replace(m[0], "").replace(/^[\s,;:–—-]+/, "").trim() : raw;
+    $("#paBody").innerHTML = `<div class="pa-desc">${esc(rest || "Paczka")}</div>${m ? `<div class="pa-code"><span>Kod odbioru</span><b>${esc(m[1])}</b></div>` : ""}`;
+  } else $("#paBody").innerHTML = l.slice(0,3).map(p => `<div class="pa-li"><span>${esc(p.desc || "Paczka")}</span><em class="${p.due === t ? "l" : ""}">${p.due === t ? "Dziś" : "Jutro"}</em></div>`).join("")
+    + (n > 3 ? `<div class="pa-li"><span>i jeszcze ${n - 3}</span></div>` : "");
+  $("#paShow").textContent = paOne?.img ? "Pokaż zdjęcie" : paOne?.file ? "Pokaż plik" : n === 1 ? "Szczegóły" : "Pokaż paczki";
+  $("#paGot").classList.toggle("hidden", !paOne);
+  a.classList.remove("run","hold"); void a.offsetWidth;
+  a.classList.add("show","run"); a.setAttribute("aria-hidden","false");
+  if (navigator.vibrate) navigator.vibrate([25,50,25]);
+  paLeft = 2000; paRun();
+}
+function paRun(){ paStart = performance.now(); clearTimeout(paTimer); paTimer = setTimeout(closeUrgent, paLeft); }
+function closeUrgent(){ clearTimeout(paTimer); const a = $("#pkAlert"); a.classList.remove("show"); a.setAttribute("aria-hidden","true"); }
+/* Przytrzymanie palcem zatrzymuje odliczanie */
+$("#pkAlert").addEventListener("pointerdown", () => {
+  const a = $("#pkAlert"); if (!a.classList.contains("show") || a.classList.contains("hold")) return;
+  clearTimeout(paTimer); paLeft = Math.max(0, paLeft - (performance.now() - paStart)); a.classList.add("hold");
+});
+["pointerup","pointercancel"].forEach(t => document.addEventListener(t, () => {
+  const a = $("#pkAlert"); if (!a.classList.contains("hold")) return;
+  a.classList.remove("hold"); if (a.classList.contains("show")) { paLeft = Math.max(paLeft, 350); paRun(); }
+}));
+$("#pkAlert").addEventListener("contextmenu", e => e.preventDefault());
+$("#pkAlert").addEventListener("click", e => {
+  if (e.target.closest("#paShow")) {
+    const p = paOne; closeUrgent();
+    if (p && (p.img || p.file)) viewPkg(p); else { renderPkgList(); openLayer("#pkgSheet"); }
+  } else if (e.target.closest("#paGot")) {
+    const p = paOne; closeUrgent();
+    if (p) updateDoc(doc(db,"packages",p.id), { picked:true, pickedBy:me, pickedAt:serverTimestamp() }).then(() => toast("Paczka odebrana ✓")).catch(() => toast("Nie udało się zapisać"));
+  } else if (e.target.closest("#paClose") || e.target === e.currentTarget) closeUrgent();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); closeUrgent(); }
+  else if (hiddenAt && Date.now() - hiddenAt > 60000 && unsub) askUrgent();   // powrót po ponad minucie = nowe otwarcie
+});
 function dueChip(p){
   if (!p.due) return `<span class="due none">Termin: nie wiem</span>`;
   const r = relDay(p.due), late = p.due < today();
@@ -2642,7 +3248,7 @@ async function pageHash(){
   const r = await fetch("index.html?v=" + Date.now(), { cache:"no-store" });
   const t = await r.text(); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h;
 }
-const busy = () => document.querySelector(".sheet.show, .dialog.show, .viewer.show") || document.activeElement?.matches?.("input,textarea");
+const busy = () => document.querySelector(".sheet.show, .dialog.show, .viewer.show, .pk-alert.show") || document.activeElement?.matches?.("input,textarea");
 async function checkUpdate(){
   try {
     const h = await pageHash();
@@ -2686,13 +3292,35 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "3.6";
+const APP_VERSION = "4.0";
 const CHANGELOG = [
+  { v:"4.0", d:"21.12.2026", t:"Łatwiejsze łączenie i kontrola zabezpieczeń", p:[
+    "Nowy telefon łączysz 8-znakowym kodem ważnym 5 minut, bez przepisywania długiego klucza",
+    "„Sprawdź zabezpieczenia teraz”: aplikacja próbuje wejść do bazy jako ktoś obcy i pokazuje wynik",
+    "Adres wspólnego konta jest losowy i nie ma go w kodzie strony, więc obcy nie wie, co atakować",
+    "Baza wpuszcza tylko jedno konto, po jego stałym identyfikatorze",
+    "Po wylogowaniu zapisane dane znikają z telefonu",
+    "Kreator pierwszej konfiguracji prowadzi krok po kroku" ] },
+  { v:"3.9", d:"21.12.2026", t:"Ostrzeżenia i odcisk palca", p:[
+    "Ostrzeżenie na środku ekranu, gdy obce urządzenie próbowało się zalogować. Zostaje, dopóki go nie zamkniesz",
+    "Gdy do domu dołączy nowe urządzenie, drugi telefon pyta: „To my” czy „To nie my”. Druga odpowiedź prowadzi do wymiany kodu i klucza",
+    "Odcisk palca lub Face ID przy otwieraniu aplikacji (Ustawienia → Bezpieczeństwo)",
+    "Strony nie da się osadzić w cudzej stronie ani znaleźć w Google" ] },
+  { v:"3.8", d:"21.12.2026", t:"Prywatność i nowy wygląd przypomnienia", p:[
+    "Kod ma 4 cyfry i działa tylko razem z kluczem domu, zapisanym w waszych telefonach. Bez klucza nikt nie wejdzie, nawet znając kod",
+    "Po 2 błędnych próbach blokada na 10 minut, po kolejnych na 24, 48 i 72 godziny",
+    "Ustawienia → Bezpieczeństwo: próby logowania, wasze telefony, klucz i zmiana kodu",
+    "Gdy obce urządzenie próbowało się zalogować, przy Ustawieniach pojawia się czerwony znak",
+    "Ładniejsze przypomnienie o paczce: duży kod odbioru i przycisk „Odebrana”" ] },
+  { v:"3.7", d:"21.12.2026", t:"Przypomnienie o paczce", p:[
+    "Gdy paczkę trzeba odebrać dziś albo jutro, przy każdym otwarciu aplikacji na środku ekranu pojawia się przypomnienie",
+    "Znika samo po 2 sekundach. Zamkniesz je krzyżykiem, a przytrzymanie palcem zatrzymuje odliczanie",
+    "Przycisk w przypomnieniu od razu otwiera zdjęcie paczki, np. z kodem odbioru",
+    "Ikonka paczki robi się czerwona w ostatnim dniu odbioru" ] },
   { v:"3.6", d:"21.12.2026", t:"Święta i bezpieczniejsze dane", p:[
     "Motyw świąteczny: zimowa noc, śnieg, lampki i czapka Mikołaja. Włącza się sam od 1 grudnia do 6 stycznia, wyłączysz go w Ustawieniach",
     "Odliczanie do Wigilii i Sylwestra w zakładce N+M oraz codzienny prezent z pomysłem dla was dwojga",
-    "Zmiana kodu dostępu w Ustawieniach (6 cyfr)",
-    "Na klawiaturze logowania jest zielony przycisk zatwierdzania",
+    "Zmiana kodu dostępu w Ustawieniach",
     "Kopie zapasowe obejmują też listę zakupów i paczki (bez zdjęć)",
     "Naprawiono: automatyczna kopia mogła zapisać się bez wydarzeń z kalendarza",
     "Naprawiono: wydarzenia powtarzane co miesiąc 29., 30. i 31. dnia nie znikają w krótszych miesiącach" ] },
@@ -2956,18 +3584,20 @@ function xmasSettings(){
 applyXmas();
 
 /* =================== ZMIANA KODU DOSTĘPU =================== */
-$("#codeOpen").addEventListener("click", () => { $("#codeForm").reset(); $("#cErr").textContent = ""; openLayer("#codeSheet"); });
+let swapKey = false;
+$("#codeOpen").addEventListener("click", () => { $("#codeForm").reset(); swapKey = false; $("#cKeySw").classList.remove("on"); $("#cErr").textContent = ""; openLayer("#codeSheet"); });
+$("#cKeyRow").addEventListener("click", () => { swapKey = !swapKey; $("#cKeySw").classList.toggle("on", swapKey); });
 $("#codeForm").addEventListener("submit", async e => {
   e.preventDefault();
   const o = $("#cOld").value, n = $("#cNew").value, err = t => $("#cErr").textContent = t; err("");
-  if (!/^\d{6}$/.test(n)) return err("Nowy kod musi mieć dokładnie 6 cyfr.");
+  const w = weakPin(n); if (w) return err(w);
   if (n !== $("#cNew2").value) return err("Nowe kody nie są takie same.");
-  if (/^(\d)\1+$/.test(n) || "01234567890".includes(n) || "09876543210".includes(n)) return err("Ten kod jest za łatwy do odgadnięcia.");
-  const b = $("#cSave"); b.disabled = true;
+  const b = $("#cSave"), old = getKey(), key = swapKey ? genKey(old.slice(0,8)) : old; b.disabled = true;
   try {
-    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(SHARED_EMAIL, PIN_PREFIX + o));
-    await updatePassword(auth.currentUser, PIN_PREFIX + n);
-    closeSheets(); toast("Kod zmieniony ✓ Podaj go drugiej osobie", null, 3500);
+    await reauthenticateWithCredential(auth.currentUser, EmailAuthProvider.credential(emailOf(old), await derive(old, o)));
+    await updatePassword(auth.currentUser, await derive(key, n));
+    localStorage.setItem("homeKey", key); keyShown = swapKey;
+    $("#codeSheet").classList.remove("show"); drawSec(); toast(swapKey ? "Zmieniono kod i klucz ✓" : "Kod zmieniony ✓", null, 2500);
   } catch (x) {
     err(x.code === "auth/network-request-failed" ? "Brak internetu." : x.code === "auth/too-many-requests" ? "Zbyt wiele prób. Odczekaj chwilę." :
         ["auth/wrong-password","auth/invalid-credential","auth/missing-password"].includes(x.code) ? "Obecny kod jest nieprawidłowy." : "Nie udało się zmienić kodu.");
