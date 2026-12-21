@@ -481,6 +481,12 @@
   .q-big{font-size:20px;font-weight:800;text-align:center;margin:8px 0 18px;letter-spacing:.01em}
   .due-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .due-opts button{height:64px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:17px}
+  .dt-row{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+  .dt-row label{font-size:14px;font-weight:600;color:var(--muted);min-width:0}
+  .dt-row .field{margin-top:6px;padding:15px 10px;font-size:17px;font-weight:600;text-align:center;min-width:0}
+  .pk-left{display:block;font-size:13.5px;font-weight:700;color:#92400E;margin-top:5px}
+  .pk-left.l{color:#B91C1C}
+  .pk-b button.due{text-align:left;min-height:28px}
   .due-opts button.on{border-color:#D97706;background:#FEF3E2;color:#B45309}
   /* Ustawienia: link do aktualizacji */
   .set-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--text)}
@@ -553,6 +559,14 @@
   .xmas .s-steps .btn:not(.ghost){background:#14161F!important;color:#fff!important}
   .t-row{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
   .t-row:last-child{border-bottom:0}
+  .t-row span{flex:1}
+  .t-row button{flex-shrink:0;padding:8px 12px;border-radius:999px;background:#F0F1F5;font-weight:700;font-size:13.5px}
+  .t-score{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:18px;background:#E9F9EF;color:#14532D}
+  .t-score.mid{background:#FEF4E2;color:#7C3F06}
+  .t-score.bad{background:#FDECEC;color:#991B1B}
+  .t-score b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .t-score b small{font-size:18px;font-weight:700;opacity:.75}
+  .t-score span{font-size:15.5px;font-weight:600;line-height:1.35}
   .t-row i{font-style:normal;flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#DCFCE7;color:#166534}
   .t-row.x i{background:#FDECEC;color:#B91C1C}
   .t-row.q i{background:#FEF3C7;color:#92400E}
@@ -597,6 +611,7 @@
   @keyframes paRing{to{stroke-dashoffset:126}}
   #paBody{margin:16px 0}
   .pa-desc{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pa-left{font-size:15px;font-weight:700;color:var(--c);margin-top:4px}
   .pa-code{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 16px;border-radius:16px;background:#F4F5F9}
   .pa-code span{font-size:14px;color:var(--muted)}
   .pa-code b{font-size:30px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
@@ -1258,7 +1273,7 @@ import firebaseConfig from "./config.js";
 const PIN_LEN = 4;
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, inMemoryPersistence, signOut, updatePassword, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { initializeFirestore, getFirestore, getDocFromServer, getDocsFromServer, terminate, clearIndexedDbPersistence, persistentLocalCache, persistentMultipleTabManager, collection, onSnapshot,
          addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, getDocs, writeBatch, serverTimestamp, Timestamp,
          query, orderBy, limit, Bytes
@@ -1604,10 +1619,65 @@ async function selfTest(){
   out.push(alarm || { s:"bad", t:"Alarm o obcych próbach nie działa: opublikuj nowe reguły" });
   return out;
 }
-const testHTML = r => r.map(x => `<div class="t-row ${x.s === "ok" ? "" : x.s === "bad" ? "x" : "q"}"><i>${x.s === "ok" ? "✓" : x.s === "bad" ? "!" : "?"}</i><span>${esc(x.t)}</span></div>`).join("");
+/* Pełna kontrola: ok = sprawdzone, bad = dziura, tip = zalecenie, q = nie dało się sprawdzić */
+let intruder = null;
+async function fullTest(step){
+  const core = await selfTest(); step();
+  const T = p => Promise.race([p, new Promise((_,n) => setTimeout(() => n({ code:"timeout" }), 9000))]);
+  const no = async (t, bad, fs) => { let q = false; for (const f of fs) { try { await T(f()); return { s:"bad", t:bad }; } catch (x) { if (x.code !== "permission-denied") q = true; } } return { s:q ? "q" : "ok", t:q ? t + ": nie udało się sprawdzić" : t }; };
+  const rd = (d, c) => () => getDocsFromServer(query(collection(d,c), limit(1)));
+  const fix = "! Opublikuj reguły ponownie", S = strangerDb;
+  const base = await Promise.all([
+    no("Zdjęcia kodów, grafik i piosenki są ukryte", "Obcy widzi wasze pliki" + fix, ["files","fileChunks","pkgChunks","songs"].map(c => rd(S,c))),
+    no("Obcy nie wie, kiedy jesteście online i z jakich telefonów", "Obcy widzi waszą aktywność" + fix, ["presence","devices","profiles"].map(c => rd(S,c))),
+    no("Kosz jest zamknięty dla obcych", "Obcy widzi kosz" + fix, [rd(S,"trash")]),
+    no("Obcy nie dopisze fałszywego telefonu", "Obcy może udawać wasz telefon" + fix, [() => setDoc(doc(S,"devices","kontrola"), { who:"kontrola" })]),
+    no("Obcy nie sfałszuje dziennika logowań", "Dziennik logowań da się sfałszować" + fix, [() => setDoc(doc(S,"loginLog","kontrola"), { ok:true, who:"Maciek", dev:"kontrola", ua:"", at:serverTimestamp() })])
+  ]);
+  if (base[3].s === "bad") deleteDoc(doc(db,"devices","kontrola")).catch(() => {}); if (base[4].s === "bad") deleteDoc(doc(db,"loginLog","kontrola")).catch(() => {});
+  step();
+  // Włamywacz z własnym, prawidłowo założonym kontem: zakładamy je na chwilę, próbujemy wejść i kasujemy
+  let acc;
+  try {
+    if (!intruder) { const a = initializeApp(firebaseConfig, "intruz"), au = initializeAuth(a, { persistence:inMemoryPersistence }); intruder = { au, db:getFirestore(a) }; }
+    const c = await T(createUserWithEmailAndPassword(intruder.au, `test-${rndABC(14).toLowerCase()}@example.com`, rndABC(24)));
+    try { acc = await no("Nawet ktoś z własnym kontem nie wejdzie", "Każdy, kto założy konto, wejdzie do bazy" + fix, [rd(intruder.db,"items"), rd(intruder.db,"backups"), () => deleteDoc(doc(intruder.db,"items","kontrola-zabezpieczen"))]); }
+    finally { await deleteUser(c.user).catch(() => {}); }
+  } catch (x) { acc = ["auth/operation-not-allowed","auth/admin-restricted-operation"].includes(x.code) ? { s:"ok", t:"Obcy nie może nawet założyć konta" } : { s:"q", t:"Włamywacz z własnym kontem: nie udało się sprawdzić" }; }
+  base.push(acc); step();
+
+  const me2 = [], n = Object.keys(devices).length, fr = foreign().filter(l => Date.now() - secMs(l) < 30 * 864e5).length;
+  me2.push(isSecureContext && location.protocol === "https:" ? { s:"ok", t:"Połączenie jest szyfrowane" } : { s:"bad", t:"Strona otwarta bez szyfrowania" });
+  me2.push(getKey() ? { s:"ok", t:"Ten telefon ma prawidłowy klucz domu" } : { s:"bad", t:"Brak klucza domu na tym telefonie. Wyloguj się i połącz go od nowa" });
+  me2.push(guardId() ? { s:"ok", t:"Odcisk palca lub Face ID jest włączony" } : { s:"tip", t:"Włącz odcisk palca lub Face ID. Teraz każdy, kto weźmie odblokowany telefon, wejdzie do aplikacji" });
+  me2.push(n <= 2 ? { s:"ok", t:n === 1 ? "Połączony jest tylko ten telefon" : "Połączone są dwa telefony" } : { s:"tip", t:`Połączonych urządzeń: ${n}. Sprawdź niżej, czy wszystkie są wasze` });
+  me2.push(fr ? { s:"tip", t:`Obce próby logowania w ostatnich 30 dniach: ${fr}. Żadna się nie udała` } : { s:"ok", t:"W ostatnich 30 dniach nie widać obcych prób logowania" });
+  try {
+    const bk = (await T(getDocsFromServer(collection(db,"backups")))).docs.map(d => toDate(d.data().createdAt)?.getTime() || 0), l = Math.max(0, ...bk);
+    me2.push(l && Date.now() - l < 3 * 864e5 ? { s:"ok", t:`Kopia zapasowa jest świeża (${fmtWhen(new Date(l))})` } : { s:"tip", t:"Brak świeżej kopii zapasowej. Zrób ją w Ustawienia → Kopie zapasowe" });
+  } catch { me2.push({ s:"q", t:"Kopia zapasowa: nie udało się sprawdzić" }); }
+  let c2 = {}; try { const d = await T(getDocFromServer(doc(db,"info","security"))); c2 = d.exists() ? d.data() : {}; } catch {}
+  const man = [["g2","Weryfikacja dwuetapowa na koncie Google"],["h2","Weryfikacja dwuetapowa na GitHubie"],["paper","Klucz awaryjny zapisany na kartce"]].map(([k,t]) => c2[k] ? { s:"ok", t:`${t} (potwierdzone przez was)` } : { s:"tip", t, k });
+  return [["Obcy kontra wasza baza", [...core, ...base]], ["Ten telefon i wasz dom", me2], ["Tego aplikacja nie sprawdzi sama", man]];
+}
+let lastTest = null;
+function drawTest(){
+  if (!lastTest) { $("#testRes").innerHTML = ""; return; }
+  const all = lastTest.flatMap(g => g[1]), ok = all.filter(x => x.s === "ok").length, bad = all.filter(x => x.s === "bad").length, tip = all.filter(x => x.s === "tip").length;
+  $("#testRes").innerHTML = `<div class="t-score ${bad ? "bad" : tip ? "mid" : ""}"><b>${ok}<small>/${all.length}</small></b><span>${bad ? "Znalazłem dziurę. Zajmij się nią od razu" : tip ? `Żadna próba włamania się nie udała. Do poprawy zostało: ${tip}` : ok === all.length ? "Żadna próba włamania się nie udała i nie ma nic do poprawy" : "Części nie udało się sprawdzić, spróbuj ponownie"}</span></div>`
+    + lastTest.map(([h, r]) => `<div class="section-h" style="margin:18px 2px 2px">${h}</div>${testHTML(r)}`).join("");
+}
+$("#testRes").addEventListener("click", async e => {
+  const b = e.target.closest("[data-man]"); if (!b) return;
+  try { await setDoc(doc(db,"info","security"), { [b.dataset.man]: Date.now() }, { merge:true }); const x = lastTest.flatMap(g => g[1]).find(y => y.k === b.dataset.man); x.s = "ok"; x.t += " (potwierdzone przez was)"; delete x.k; drawTest(); }
+  catch { toast("Nie udało się zapisać"); }
+});
+const testHTML = r => r.map(x => `<div class="t-row ${x.s === "ok" ? "" : x.s === "bad" ? "x" : "q"}"><i>${x.s === "ok" ? "✓" : x.s === "q" ? "?" : "!"}</i><span>${esc(x.t)}</span>${x.k ? `<button data-man="${x.k}">Zrobione</button>` : ""}</div>`).join("");
 $("#testBtn").addEventListener("click", async () => {
-  const b = $("#testBtn"); b.disabled = true; b.textContent = "Sprawdzam jako obcy…"; $("#testRes").innerHTML = "";
-  $("#testRes").innerHTML = testHTML(await selfTest()); b.disabled = false; b.textContent = "Sprawdź zabezpieczenia teraz";
+  const b = $("#testBtn"); let n = 0; const say = () => b.textContent = `Próbuję się włamać… ${++n}/4`;
+  b.disabled = true; lastTest = null; drawTest(); say();
+  try { lastTest = await fullTest(say); } catch (x) { console.error(x); toast("Kontrola się nie powiodła, spróbuj ponownie"); }
+  drawTest(); b.disabled = false; b.textContent = "Sprawdź zabezpieczenia teraz";
 });
 
 /* --- dziennik logowań --- */
@@ -1747,7 +1817,7 @@ function drawSec(){
   const k = getKey(); $("#secKey").textContent = !k ? "Brak klucza. Wyloguj się i połącz telefon ponownie." : keyShown ? showKey(k) : "••••-••••-••••-••••-••••-••••";
   $("#secReveal").textContent = keyShown ? "Ukryj" : "Pokaż"; $("#secReveal").disabled = $("#pairBtn").disabled = $("#codeOpen").disabled = !k;
 }
-$("#secOpen").addEventListener("click", () => { keyShown = false; $("#testRes").innerHTML = ""; openLayer("#secSheet"); drawSec(); markSecSeen(); paintSec(); });
+$("#secOpen").addEventListener("click", () => { keyShown = false; lastTest = null; drawTest(); openLayer("#secSheet"); drawSec(); markSecSeen(); paintSec(); });
 $("#secReveal").addEventListener("click", () => { keyShown = !keyShown; drawSec(); });
 
 document.querySelectorAll(".who-btn").forEach(b => b.addEventListener("click", () => {
@@ -2611,15 +2681,22 @@ function startPackages(){
     if ($("#pkgSheet").classList.contains("show") && !pkgDraft) renderPkgList();
   }, () => {});
 }
-const openPk = () => packages.filter(p => !p.picked).sort((a,b) => (a.due || "9999").localeCompare(b.due || "9999"));
+/* Chwila, w której mija termin: podana godzina, a bez niej koniec dnia */
+function dueAt(p){ if (!p.due) return Infinity; const d = parseDs(p.due), [h, m] = (p.dueTime || "23:59").split(":").map(Number); d.setHours(h, m, p.dueTime ? 0 : 59); return d.getTime(); }
+const isLate = p => dueAt(p) < Date.now();
+function leftTxt(p){
+  const m = Math.floor((dueAt(p) - Date.now()) / 6e4), h = Math.floor(m / 60);
+  return m < 1 ? "ostatnia minuta" : h < 1 ? `jeszcze ${m} min` : `jeszcze ${h} godz.${h < 6 && m % 60 ? ` ${m % 60} min` : ""}`;
+}
+const openPk = () => packages.filter(p => !p.picked).sort((a,b) => dueAt(a) === dueAt(b) ? 0 : dueAt(a) - dueAt(b));
 function paintPkgBtn(){
   const n = openPk().length, b = $("#pkgBtn"), badge = $("#pkgBadge");
   b.classList.toggle("has", n > 0); badge.textContent = n; badge.classList.toggle("hidden", !n);
-  b.classList.toggle("urgent", urgentPk().some(p => p.due === today()));
+  b.classList.toggle("urgent", openPk().some(p => p.due && p.due <= today()));
   b.setAttribute("aria-label", n ? `Paczki do odbioru: ${n}` : "Paczki — wszystkie odebrane");
 }
 /* --- przypomnienie na środku ekranu: paczki z terminem dziś albo jutro, przy każdym otwarciu aplikacji --- */
-const urgentPk = () => openPk().filter(p => p.due && p.due >= today() && p.due <= ds(new Date(Date.now() + 864e5)));
+const urgentPk = () => openPk().filter(p => p.due && !isLate(p) && (p.dueTime ? dueAt(p) - Date.now() <= 864e5 : p.due <= ds(new Date(Date.now() + 864e5))));
 let paWait = false, paSince = 0, paTimer = 0, paLeft = 0, paStart = 0, paOne = null, hiddenAt = 0;
 function askUrgent(){ paWait = true; paSince = performance.now(); clearTimeout(paTimer); paTimer = setTimeout(tryUrgent, 700); }
 function tryUrgent(){
@@ -2636,12 +2713,12 @@ function showUrgent(l){
   const t = today(), last = l.some(p => p.due === t), n = l.length, a = $("#pkAlert");
   paOne = n === 1 ? l[0] : null;
   $(".pa-card").classList.toggle("last", last);
-  $("#paTitle").textContent = n === 1 ? (last ? "Dziś ostatni dzień odbioru" : "Odbierz paczkę do jutra") : `${n} ${n < 5 ? "paczki" : "paczek"} do pilnego odbioru`;
+  $("#paTitle").textContent = n === 1 ? (paOne.dueTime ? `Odbierz ${last ? "dziś" : "jutro"} do ${paOne.dueTime}` : last ? "Dziś ostatni dzień odbioru" : "Odbierz paczkę do jutra") : `${n} ${n < 5 ? "paczki" : "paczek"} do pilnego odbioru`;
   if (paOne) {
     const raw = (paOne.desc || "Paczka").trim(), m = raw.match(/[\s,;:–—-]*\bkod(?:\s+odbioru)?\s*[:\-–]?\s*(\d[\d ]{2,9}\d)\b/i);   // kod z opisu pokazujemy dużymi cyframi
     const rest = m ? raw.replace(m[0], "").replace(/^[\s,;:–—-]+/, "").trim() : raw;
-    $("#paBody").innerHTML = `<div class="pa-desc">${esc(rest || "Paczka")}</div>${m ? `<div class="pa-code"><span>Kod odbioru</span><b>${esc(m[1])}</b></div>` : ""}`;
-  } else $("#paBody").innerHTML = l.slice(0,3).map(p => `<div class="pa-li"><span>${esc(p.desc || "Paczka")}</span><em class="${p.due === t ? "l" : ""}">${p.due === t ? "Dziś" : "Jutro"}</em></div>`).join("")
+    $("#paBody").innerHTML = `<div class="pa-desc">${esc(rest || "Paczka")}</div>${paOne.dueTime ? `<div class="pa-left">${leftTxt(paOne)}</div>` : ""}${m ? `<div class="pa-code"><span>Kod odbioru</span><b>${esc(m[1])}</b></div>` : ""}`;
+  } else $("#paBody").innerHTML = l.slice(0,3).map(p => `<div class="pa-li"><span>${esc(p.desc || "Paczka")}</span><em class="${p.due === t ? "l" : ""}">${p.due === t ? "Dziś" : "Jutro"}${p.dueTime ? " " + esc(p.dueTime) : ""}</em></div>`).join("")
     + (n > 3 ? `<div class="pa-li"><span>i jeszcze ${n - 3}</span></div>` : "");
   $("#paShow").textContent = paOne?.img ? "Pokaż zdjęcie" : paOne?.file ? "Pokaż plik" : n === 1 ? "Szczegóły" : "Pokaż paczki";
   $("#paGot").classList.toggle("hidden", !paOne);
@@ -2676,13 +2753,14 @@ document.addEventListener("visibilitychange", () => {
   else if (hiddenAt && Date.now() - hiddenAt > 60000 && unsub) askUrgent();   // powrót po ponad minucie = nowe otwarcie
 });
 function dueChip(p){
-  if (!p.due) return `<span class="due none">Termin: nie wiem</span>`;
-  const r = relDay(p.due), late = p.due < today();
-  return `<span class="due ${late ? "late" : ""}">Do ${fmtD(p.due)} · ${late ? "termin minął!" : r.toLowerCase()}</span>`;
+  const pen = ' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-1px"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>';
+  if (!p.due) return `<button class="due none" data-pke="${p.id}" aria-label="Zmień termin">Termin: nie wiem${pen}</button>`;
+  const late = isLate(p), soon = p.dueTime && dueAt(p) - Date.now() < 864e5;
+  return `<button class="due ${late ? "late" : ""}" data-pke="${p.id}" aria-label="Zmień termin">Do ${fmtD(p.due).replace("." + new Date().getFullYear(), "")}${p.dueTime ? ", " + esc(p.dueTime) : ""}${pen}</button><span class="pk-left ${late ? "l" : ""}">${late ? "termin minął" : soon ? leftTxt(p) : relDay(p.due).toLowerCase()}</span>`;
 }
 function pkgCard(p, done){
   const th = p.img ? `<img src="${p.img}" alt="">` : p.file ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>` : PKG_SVG;
-  return `<div class="pk ${!done && p.due && p.due < today() ? "late" : ""}">
+  return `<div class="pk ${!done && p.due && isLate(p) ? "late" : ""}">
     <button class="pk-th" data-pkv="${p.id}" aria-label="Pokaż zdjęcie">${th}</button>
     <div class="pk-b"><b>${esc(p.desc || "Paczka")}</b>${done ? "" : dueChip(p)}
       <small>${done ? `Odebrał(a): ${esc(p.pickedBy||"")}, ${fmtWhen(toDate(p.pickedAt))}` : `Dodał(a): ${esc(p.createdBy||"")}, ${fmtWhen(toDate(p.createdAt))}`}</small></div>
@@ -2717,13 +2795,16 @@ function pkgStep1(){
     <div class="sheet-actions"><button class="btn pk-add" data-pk="next">Dalej</button></div>`;
 }
 function pkgStep2(){
-  const d = pkgDraft; $("#pkgTitle").textContent = "Nowa paczka";
+  const d = pkgDraft; $("#pkgBack").classList.remove("hidden"); $("#pkgTitle").textContent = d.edit ? "Zmień termin" : "Nowa paczka";
   $("#pkgBody").innerHTML = `
     <div class="q-big">DO KIEDY PACZKA DO ODBIORU?</div>
     <div class="due-opts"><button data-pk="nowiem" class="${d.mode==="none"?"on":""}">NIE WIEM</button><button data-pk="do" class="${d.mode==="date"?"on":""}">DO:</button></div>
-    <div id="pkDateBox" class="${d.mode==="date" ? "" : "hidden"}" style="margin-top:14px">
-      <input class="field" type="date" id="pkDate" min="${today()}" value="${d.due || ""}" style="font-size:18px;text-align:center"></div>
-    <div class="sheet-actions"><button class="btn pk-add" data-pk="save" ${d.mode ? "" : "disabled"}>Zapisz paczkę</button></div>`;
+    <div id="pkDateBox" class="${d.mode==="date" ? "" : "hidden"}" style="margin-top:16px">
+      <div class="until-quick" style="margin:0 0 12px"><button type="button" data-pkq="24">Za 24 godz.</button><button type="button" data-pkq="48">Za 48 godz.</button><button type="button" data-pkq="72">Za 72 godz.</button></div>
+      <div class="dt-row"><label>Dzień<input class="field" type="date" id="pkDate" min="${today()}" value="${d.due || ""}"></label>
+        <label>Godzina<input class="field" type="time" id="pkTime" value="${d.dueTime || ""}"></label></div>
+      <p class="desc" style="margin:8px 2px 0">Bez godziny liczy się koniec dnia.</p></div>
+    <div class="sheet-actions"><button class="btn pk-add" data-pk="save" ${d.mode ? "" : "disabled"}>${d.edit ? "Zapisz termin" : "Zapisz paczkę"}</button></div>`;
 }
 async function compressImg(file){
   const url = URL.createObjectURL(file);
@@ -2738,7 +2819,7 @@ async function compressImg(file){
   URL.revokeObjectURL(url); throw new Error("za duże");
 }
 $("#pkgBtn").addEventListener("click", () => { renderPkgList(); openLayer("#pkgSheet"); });
-$("#pkgBack").addEventListener("click", () => { if ($("#pkDate")) pkgStep1(); else renderPkgList(); });
+$("#pkgBack").addEventListener("click", () => { if ($("#pkDate") && !pkgDraft?.edit) pkgStep1(); else renderPkgList(); });
 $("#pkgFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > 15 * 1048576) { toast("Plik jest za duży (maks. 15 MB)"); return; }
@@ -2750,6 +2831,10 @@ $("#pkgFile").addEventListener("change", async e => {
 $("#pkgBody").addEventListener("click", async e => {
   const v = e.target.closest("[data-pkv]");
   if (v) { const p = packages.find(x => x.id === v.dataset.pkv); if (p) viewPkg(p); return; }
+  const ed = e.target.closest("[data-pke]");
+  if (ed) { const p = packages.find(x => x.id === ed.dataset.pke); if (p) { pkgDraft = { edit:p.id, due:p.due || "", dueTime:p.dueTime || "", mode:p.due ? "date" : "" }; pkgStep2(); } return; }
+  const qk = e.target.closest("[data-pkq]");
+  if (qk) { const d = new Date(Date.now() + qk.dataset.pkq * 36e5); pkgDraft.due = ds(d); pkgDraft.dueTime = `${pad(d.getHours())}:${pad(d.getMinutes())}`; pkgStep2(); return; }
   const ok = e.target.closest("[data-pko]");
   if (ok) { if (navigator.vibrate) navigator.vibrate(12);
     updateDoc(doc(db,"packages",ok.dataset.pko), { picked:true, pickedBy:me, pickedAt:serverTimestamp() }).catch(() => toast("Nie udało się zapisać"));
@@ -2771,17 +2856,22 @@ $("#pkgBody").addEventListener("click", async e => {
     if (!pkgDraft.desc && !pkgDraft.file) { toast("Dodaj zdjęcie albo opis paczki"); return; }
     pkgStep2();
   }
-  else if (a === "nowiem") { pkgDraft.mode = "none"; pkgDraft.due = ""; pkgStep2(); }
+  else if (a === "nowiem") { pkgDraft.mode = "none"; pkgDraft.due = pkgDraft.dueTime = ""; pkgStep2(); }
   else if (a === "do") {
     pkgDraft.mode = "date"; pkgStep2();
-    const inp = $("#pkDate"); inp.focus(); try { inp.showPicker?.(); } catch {}
   }
   else if (a === "save") savePkg();
 });
-$("#pkgBody").addEventListener("change", e => { if (e.target.id === "pkDate") pkgDraft.due = e.target.value; });
+$("#pkgBody").addEventListener("change", e => { if (e.target.id === "pkDate") pkgDraft.due = e.target.value; if (e.target.id === "pkTime") pkgDraft.dueTime = e.target.value; });
 async function savePkg(){
   const d = pkgDraft;
-  if (d.mode === "date") { d.due = $("#pkDate").value; if (!d.due) { toast("Wybierz datę w kalendarzu"); return; } }
+  if (d.mode === "date") { d.due = $("#pkDate").value; d.dueTime = $("#pkTime").value; if (!d.due) { toast("Wybierz dzień"); return; }
+    if (isLate(d)) { toast("Ten termin już minął"); return; } }
+  else d.due = d.dueTime = "";
+  if (d.edit) {
+    updateDoc(doc(db,"packages",d.edit), { due:d.due, dueTime:d.dueTime || "" }).then(() => toast("Zapisano termin ✓")).catch(() => toast("Nie udało się zapisać"));
+    pkgDraft = null; renderPkgList(); return;
+  }
   const btn = $("#pkgBody [data-pk=save]"); btn.disabled = true; btn.textContent = "Zapisywanie…";
   try {
     const ref = doc(collection(db,"packages"));
@@ -2791,7 +2881,7 @@ async function savePkg(){
       for (let i = 0; i < n; i++) await setDoc(doc(db,"pkgChunks",`${id}_${i}`), { id, i, data: Bytes.fromUint8Array(buf.subarray(i*CHUNK, (i+1)*CHUNK)) });
       file = { name: d.file.name, type: d.file.type || "application/pdf", chunks: n, size: buf.length };
     }
-    await setDoc(ref, { desc: d.desc, img: d.preview || null, file, due: d.mode === "date" ? d.due : "", picked:false,
+    await setDoc(ref, { desc: d.desc, img: d.preview || null, file, due: d.due, dueTime: d.dueTime || "", picked:false,
                         createdBy: me, createdAt: serverTimestamp() });
     toast("Paczka dodana 📦"); pkgDraft = null; renderPkgList();
   } catch (err) { console.error(err); toast("Nie udało się zapisać paczki"); btn.disabled = false; btn.textContent = "Zapisz paczkę"; }
@@ -2802,7 +2892,7 @@ async function removePkg(p){
   toast("Usunięto paczkę");
 }
 function viewPkg(p){
-  const sub = (p.due ? `Odbiór do ${fmtD(p.due)}` : "Termin nieznany") + ` · ${p.createdBy || ""}`;
+  const sub = (p.due ? `Odbiór do ${fmtD(p.due)}${p.dueTime ? ", " + p.dueTime : ""}` : "Termin nieznany") + ` · ${p.createdBy || ""}`;
   if (p.img) showFile(p.desc || "Paczka", sub, "image/jpeg", async () => ({ blob: await (await fetch(p.img)).blob() }));
   else if (p.file) showFile(p.file.name, sub, p.file.type, async () => {
     const parts = [];
@@ -3292,8 +3382,13 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "4.0";
+const APP_VERSION = "4.1";
 const CHANGELOG = [
+  { v:"4.1", d:"21.12.2026", t:"Godzina odbioru i pełna kontrola zabezpieczeń", p:[
+    "Paczki: godzina odbioru oprócz dnia i szybkie przyciski: za 24, 48 i 72 godziny",
+    "Paczki: stuknij termin na liście, żeby go zmienić. Przy podanej godzinie widać, ile czasu zostało",
+    "Kontrola zabezpieczeń sprawdza 20 rzeczy, także włamywacza z własnym kontem, i pokazuje wynik",
+    "Podpowiada też, co jeszcze poprawić na telefonie i kontach" ] },
   { v:"4.0", d:"21.12.2026", t:"Łatwiejsze łączenie i kontrola zabezpieczeń", p:[
     "Nowy telefon łączysz 8-znakowym kodem ważnym 5 minut, bez przepisywania długiego klucza",
     "„Sprawdź zabezpieczenia teraz”: aplikacja próbuje wejść do bazy jako ktoś obcy i pokazuje wynik",
@@ -3720,7 +3815,7 @@ document.addEventListener("visibilitychange", () => {
     if (me && unsub) beat(true);
   }
 });
-setInterval(() => { applyXmas(); render(); }, 60000);
+setInterval(() => { applyXmas(); render(); paintPkgBtn(); if ($("#pkgSheet").classList.contains("show") && !pkgDraft) renderPkgList(); }, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
