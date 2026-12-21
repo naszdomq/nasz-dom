@@ -542,6 +542,9 @@
   .gate{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
   .gate:not(.hidden) .error:empty{min-height:0;margin:0}
   #keyIn{text-align:center;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-left:8px;padding-right:8px}
+  #privNote{position:relative;margin:26px 0 0;max-width:330px;font-size:13px;line-height:1.45}
+  .sec-map{display:block;width:fit-content;margin:6px 0 4px;padding:9px 13px;border-radius:12px;background:#E8F0FE;color:#1A56C4;font-weight:600;text-decoration:none}
+  .sec-det{margin-top:4px;font-size:13px;color:#4B5060;line-height:1.45;overflow-wrap:anywhere}
   .gate-link{margin-top:22px;padding:10px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   .xmas .gate-link,.xmas .lock-box span{color:#C3D3E8}
   .lock-box{max-width:320px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -815,6 +818,7 @@
   <div id="lockBlock" class="hidden lock-box"><div class="lock-ico">🔒</div><b id="lockTime"></b><span id="lockInfo"></span></div>
   <form id="keyForm" class="gate hidden"><input class="field" id="keyIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" aria-label="Kod połączenia albo klucz domu"><div class="error" id="keyErr"></div><button class="btn" type="submit" id="keyBtn">Dalej</button></form>
   <button class="gate-link hidden" id="gateLink"></button>
+  <p id="privNote" class="hidden">Prywatna strona. Zapisujemy wejścia i próby logowania: adres IP, przybliżoną okolicę i urządzenie. Przeglądarka zapyta też o dokładną lokalizację. Jeśli klikniesz „Zezwól”, zobaczą ją właściciele strony. Wpisy kasujemy po 30 dniach.</p>
 </section>
 
 <!-- ========== USTAWIANIE KODU I KLUCZA ========== -->
@@ -1390,7 +1394,8 @@ function weakPin(n){
 }
 
 /* --- blokada: po każdych 2 błędach 10 min → 24 h → 48 h → 72 h --- */
-const LOCKS = [10*6e4, 24*36e5, 48*36e5, 72*36e5];
+const LOCKS = [10*6e4, 24*36e5, 48*36e5, 72*36e5];                // wasz telefon (ma klucz domu)
+const LOCKS_X = [36e5, 24*36e5, 72*36e5, 168*36e5];               // obcy: 1 godz. → 24 godz. → 3 dni → 7 dni
 let clockOff = 0, lockT = 0;
 const nowS = () => Date.now() + clockOff;            // czas serwera: przestawienie zegara w telefonie nic nie da
 async function syncClock(){ try { const r = await fetch("manifest.webmanifest?t=" + Math.random(), { method:"HEAD", cache:"no-store" }); const d = Date.parse(r.headers.get("date")); if (d) clockOff = d - Date.now(); } catch {} }
@@ -1400,8 +1405,8 @@ const lockLeft = () => { const l = getLock(); if (!l.until) return 0; return now
 function drawLock(){
   clearTimeout(lockT); const ms = lockLeft(); if (!ms) { gate(); return; }
   const m = Math.ceil(ms / 6e4), h = Math.floor(ms / 36e5);
-  $("#lockTime").textContent = h ? `${h} godz. ${Math.floor(ms % 36e5 / 6e4)} min` : ms > 6e4 ? `${m} min` : `${Math.ceil(ms/1000)} s`;
-  $("#lockInfo").textContent = "Za dużo błędnych prób. Logowanie na tym telefonie jest zablokowane.";
+  $("#lockTime").textContent = h >= 48 ? `${Math.ceil(h / 24)} dni` : h ? `${h} godz. ${Math.floor(ms % 36e5 / 6e4)} min` : ms > 6e4 ? `${m} min` : `${Math.ceil(ms/1000)} s`;
+  $("#lockInfo").textContent = "Za dużo błędnych prób. To urządzenie jest zablokowane, a właściciele dostali ostrzeżenie.";
   lockT = setTimeout(drawLock, ms > 6e4 ? 5000 : 1000);
 }
 
@@ -1418,6 +1423,7 @@ function gate(mode){
   const link = v === "lock" ? (getKey() ? "Mam kod połączenia, odblokuj" : "") : gateMode === "unlock" || gateMode === "rekey" ? "Wróć" : v === "key" ? "" : "Połącz ten telefon od nowa";
   $("#gateLink").textContent = link; $("#gateLink").classList.toggle("hidden", !link);
   $("#keyErr").textContent = "";
+  $("#privNote").classList.toggle("hidden", !!getKey());
   if (v === "pin") drawPin(); if (v === "lock") drawLock();
 }
 $("#gateLink").addEventListener("click", () => {
@@ -1426,11 +1432,18 @@ $("#gateLink").addEventListener("click", () => {
   else gate(t.startsWith("Mam") ? "unlock" : "");
 });
 $("#keyForm").addEventListener("submit", async e => {
-  e.preventDefault(); $("#keyErr").textContent = ""; $("#keyBtn").disabled = true;
+  e.preventDefault(); $("#keyErr").textContent = ""; if (!$("#keyIn").value.trim()) return;
+  if (lockLeft() && gateMode !== "unlock") { gate(); return; }
+  $("#keyBtn").disabled = true; const undo = gateMode === "unlock" ? () => {} : countTry();
   let k = normKey($("#keyIn").value), viaPair = k.length === 8, msg = "Kod połączenia ma 8 znaków, a klucz awaryjny 24. Sprawdź, czy wpisałeś całość.";
   if (k.length === 8) { try { k = await pairGet(k); } catch (x) { k = ""; msg = x.code === "unavailable" ? "Brak internetu." : "Ten kod jest błędny albo wygasł. Utwórz nowy na drugim telefonie."; } }
   $("#keyBtn").disabled = false;
-  if (!validKey(k)) { $("#keyErr").textContent = msg; if (msg !== "Brak internetu.") logFail(); return; }   // obcy zatrzymuje się właśnie tutaj, więc to musi włączać alarm
+  if (!validKey(k)) {
+    if (msg === "Brak internetu.") { undo(); $("#keyErr").textContent = msg; return; }
+    logFail(); if (lockLeft() && gateMode !== "unlock") { gate(); return; }
+    $("#keyErr").textContent = msg + (lockLeft() ? "" : " Została 1 próba."); return;
+  }
+  undo();   // obcy zatrzymuje się właśnie tutaj, więc to musi włączać alarm
   if (gateMode === "unlock") {
     if (k !== getKey()) { if (!viaPair) { $("#keyErr").textContent = "Ten klucz jest nieaktualny."; return; } candKey = k; }   // klucz mógł zostać wymieniony na drugim telefonie
     localStorage.removeItem("lock");
@@ -1477,8 +1490,8 @@ $("#pairBtn").addEventListener("click", pairStart);
 function drawPin(){ $("#pinDots").innerHTML = Array.from({ length:PIN_LEN }, (_,i) => `<i class="${i < pin.length ? "on" : ""}"></i>`).join(""); }
 /* Próbę liczymy, zanim pójdzie do serwera, żeby zamknięcie aplikacji nie kasowało licznika */
 function countTry(){
-  const prev = localStorage.getItem("lock"), l = getLock(), n = (l.n || 0) + 1, at = nowS();
-  setLock(n % 2 ? { n, at } : { n, at, until: at + LOCKS[Math.min(n / 2, LOCKS.length) - 1] });
+  const LK = getKey() ? LOCKS : LOCKS_X, prev = localStorage.getItem("lock"), l = getLock(), n = (l.n || 0) + 1, at = nowS();
+  setLock(n % 2 ? { n, at } : { n, at, until: at + LK[Math.min(n / 2, LK.length) - 1] });
   return () => prev ? localStorage.setItem("lock", prev) : localStorage.removeItem("lock");
 }
 async function failed(x, undo, el, msg){
@@ -1524,10 +1537,10 @@ syncClock().then(() => { if (!$("#scrLogin").classList.contains("hidden") && !ga
    Dopisać próbę do dziennika da się tylko wtedy, gdy działają nasze reguły. Jeden zapis robi więc dwie rzeczy:
    rozpoznaje zamknięty dom i włącza alarm na telefonach właścicieli. */
 async function houseProbe(){
-  await syncClock(); const min = Math.floor(nowS() / 6e4);
+  await syncClock(); const min = Math.floor(nowS() / 6e4), ua = await whoami("p");
   for (const o of [0,-1,1]) for (let i = 0; i < 3; i++) {
     try {
-      await Promise.race([setDoc(doc(db,"loginLog",`${min + o}-${i}`), { ok:false, dev:devId, ua:uaRaw, at:serverTimestamp() }), new Promise((_,n) => setTimeout(() => n({ code:"timeout" }), 8000))]);
+      await Promise.race([setDoc(doc(db,"loginLog",`${min + o}-${i}`), { ok:false, dev:devId, ua, at:serverTimestamp() }), new Promise((_,n) => setTimeout(() => n({ code:"timeout" }), 8000))]);
       return "taken";
     } catch (x) { if (x.code !== "permission-denied") return "offline"; }
   }
@@ -1717,21 +1730,61 @@ $("#testBtn").addEventListener("click", async () => {
 const devId = localStorage.getItem("devId") || (() => { const d = rndABC(12); localStorage.setItem("devId", d); return d; })();
 const uaRaw = navigator.userAgent.slice(0,200);
 let devLoaded = false, loginOk = false, secLog = [], devices = Object.create(null), unsubLog = null, unsubDev = null;
+/* Dane o obcym mieszczą się w jednym polu, więc reguł w Firebase nie trzeba zmieniać:
+   #2|w (wejście) albo p (próba)|IP|miejsce|dostawca|urządzenie|strefa czasowa|język|ekran|1 = możliwy VPN */
+let geoP = null, gps = "";   // gps: "szer,dł,dokładność w m" po zgodzie, "x" po odmowie
+const GPS = /^-?\d{1,2}\.\d{1,5},-?\d{1,3}\.\d{1,5},\d{1,5}$/;
+function geo(){
+  const get = async u => { const c = new AbortController(), t = setTimeout(() => c.abort(), 3500); try { const r = await fetch(u, { signal:c.signal, cache:"no-store", referrerPolicy:"no-referrer" }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } };
+  return geoP = geoP || get("https://get.geojs.io/v1/ip/geo.json").catch(() => get("https://ipapi.co/json/"))
+    .then(g => ({ ip:g.ip, place:[g.city, g.region, g.country_name || g.country].filter((x,i,a) => x && a.indexOf(x) === i).join(", "), isp:g.organization_name || g.org || "", tz:g.timezone || "" })).catch(() => ({}));
+}
+async function whoami(kind){
+  const g = await geo(); let dev = uaName(uaRaw), tz = "";
+  try { const h = await navigator.userAgentData?.getHighEntropyValues(["model","platformVersion"]); if (h?.model) dev = `${h.model} (Android ${parseInt(h.platformVersion) || "?"}) · ${dev.split(" · ")[1] || ""}`; } catch {}
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+  const off = z => { try { return new Intl.DateTimeFormat("en", { timeZone:z, timeZoneName:"longOffset" }).formatToParts(new Date()).find(x => x.type === "timeZoneName").value; } catch { return ""; } };
+  const c = (v, n) => String(v || "").replace(/\|/g, " ").slice(0, n);
+  return ["#2", kind, c(g.ip,39), c(g.place, gps ? 28 : 44), c(g.isp, gps ? 24 : 32), c(dev,34), c(tz, gps ? 20 : 24), c(navigator.language,5), `${screen.width}x${screen.height}`, g.tz && tz && off(g.tz) !== off(tz) ? 1 : 0, ...(gps ? [gps] : [])].join("|").slice(0,200);
+}
+const who2 = l => { const p = String(l.ua || "").split("|"); return p[0] === "#2" ? { ip:p[2], place:p[3], isp:p[4], dev:p[5], tz:p[6], lang:p[7], scr:p[8], vpn:p[9] === "1", gps:GPS.test(p[10] || "") ? p[10].split(",") : null, no:p[10] === "x" } : null; };
+const gpsOf = l => who2(l)?.gps || secLog.filter(x => !x.ok && x.dev === l.dev).map(x => who2(x)?.gps).find(Boolean);
+function detail(l){
+  const w = who2(l); if (!w) return "";
+  const n = w.ip ? secLog.filter(x => who2(x)?.ip === w.ip).length : 0;
+  const g = gpsOf(l);
+  return `<div class="sec-det">${g ? `<a class="sec-map" href="https://www.google.com/maps?q=${g[0]},${g[1]}" target="_blank" rel="noopener noreferrer">🎯 Dokładne miejsce na mapie</a>${g[0]}, ${g[1]} (z dokładnością do ok. ${+g[2] >= 1000 ? `${Math.round(g[2] / 1000)} km` : `${g[2]} m`})<br>` : w.no ? "🎯 Odmówił podania dokładnego miejsca<br>" : ""}${w.place ? `📍 ${esc(w.place)} (okolica)` : "📍 miejsce nieznane"}<br>🌐 IP ${esc(w.ip || "nieznane")}${w.isp ? `, ${esc(w.isp)}` : ""}${w.vpn ? "<br>🕶️ Możliwy VPN: strefa czasowa nie pasuje do adresu" : ""}<br>🗣️ ${esc(w.lang)}, ${esc(w.tz)}, ekran ${esc(w.scr)}${n > 1 ? `<br>↻ Wpisy z tego adresu: ${n}` : ""}</div>`;
+}
 function uaName(u){
+  if (String(u).startsWith("#2|")) return u.split("|")[5] || "Nieznane urządzenie";
   const m = /Android [\d.]+; ([^;)]+)/.exec(u), os = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? (m && m[1].trim() !== "K" ? m[1].trim() : "Telefon z Androidem") : /Windows/.test(u) ? "Komputer z Windows" : /Macintosh/.test(u) ? "Mac" : /Linux/.test(u) ? "Komputer z Linuksem" : "Nieznane urządzenie";
   const br = /SamsungBrowser/.test(u) ? "Samsung Internet" : /Edg/.test(u) ? "Edge" : /OPR/.test(u) ? "Opera" : /Firefox|FxiOS/.test(u) ? "Firefox" : /Chrome|CriOS/.test(u) ? "Chrome" : /Safari|AppleWebKit/.test(u) ? "Safari" : "";
   return os + (br ? " · " + br : "");
 }
 /* Samo otwarcie strony na urządzeniu bez klucza domu. Zajmuje tylko pierwsze z trzech miejsc na minutę, reszta czeka na prawdziwe próby. */
-const VIS = "wejscie|", isVisit = l => String(l.ua || "").startsWith(VIS);
+const isVisit = l => /^(wejscie\||#2\|w\|)/.test(String(l.ua || ""));
 let visitSent = false;
 function logVisit(){
   if (visitSent || getKey() || candKey) return; visitSent = true;
-  setTimeout(async () => { await syncClock(); setDoc(doc(db,"loginLog",`${Math.floor(nowS() / 6e4)}-0`), { ok:false, dev:devId, ua:(VIS + uaRaw).slice(0,200), at:serverTimestamp() }).catch(() => {}); }, 400);
+  setTimeout(async () => { const ua = await whoami("w"); await syncClock(); setDoc(doc(db,"loginLog",`${Math.floor(nowS() / 6e4)}-0`), { ok:false, dev:devId, ua, at:serverTimestamp() }).catch(() => {}); askGps(); }, 400);
+}
+/* O dokładne miejsce pyta sama przeglądarka. Bez kliknięcia „Zezwól” nic nie dostajemy. */
+function askGps(){
+  if (!navigator.geolocation || getKey() || candKey) return;
+  navigator.geolocation.getCurrentPosition(async p => {
+    if (getKey() || candKey) return;
+    const c = p.coords; gps = `${c.latitude.toFixed(5)},${c.longitude.toFixed(5)},${Math.min(99999, Math.round(c.accuracy))}`;
+    const ua = await whoami("w");
+    for (let t = 0; t < 2; t++) {
+      const min = Math.floor(nowS() / 6e4);
+      for (const i of [1,2,0]) { try { await setDoc(doc(db,"loginLog",`${min}-${i}`), { ok:false, dev:devId, ua, at:serverTimestamp() }); return; } catch {} }
+      await new Promise(r => setTimeout(r, 61e3));
+    }
+  }, e => { if (e.code === 1) gps = "x"; }, { enableHighAccuracy:true, timeout:25000, maximumAge:0 });
 }
 const visitOn = () => localStorage.getItem("visitWarn") !== "0";
 async function logFail(){
-  const rec = { ok:false, dev:devId, ua:uaRaw }, min = Math.floor(nowS() / 6e4), when = nowS();
+  const rec = { ok:false, dev:devId, ua:await whoami("p") }, min = Math.floor(nowS() / 6e4), when = nowS();
   for (let i = 0; i < 3; i++) { try { await setDoc(doc(db,"loginLog",`${min}-${i}`), { ...rec, at: serverTimestamp() }); return; } catch {} }
   // Nie udało się dopisać od razu: wyślemy przy następnym poprawnym logowaniu
   const q = JSON.parse(localStorage.getItem("failQ") || "[]"); q.push(when); localStorage.setItem("failQ", JSON.stringify(q.slice(-20)));
@@ -1747,7 +1800,9 @@ function startSecurity(){
   setDoc(doc(db,"devices",devId), { who:me, ua:uaRaw, last:serverTimestamp() }, { merge:true }).catch(() => {});
   logOk();
   if (unsubLog) return;
-  unsubLog = onSnapshot(query(collection(db,"loginLog"), orderBy("at","desc"), limit(80)), s => { secLog = s.docs.map(d => ({ ...d.data({ serverTimestamps:"estimate" }), id:d.id })).filter(l => !selfIds.has(l.id)); paintSec(); }, () => {});
+  unsubLog = onSnapshot(query(collection(db,"loginLog"), orderBy("at","desc"), limit(80)), s => { secLog = s.docs.map(d => ({ ...d.data({ serverTimestamps:"estimate" }), id:d.id })).filter(l => !selfIds.has(l.id));
+    if (!s.metadata.fromCache) secLog.filter(l => secMs(l) && Date.now() - secMs(l) > 30 * 864e5).forEach(l => deleteDoc(doc(db,"loginLog",l.id)).catch(() => {}));
+    paintSec(); }, () => {});
   unsubDev = onSnapshot(collection(db,"devices"), s => {
     const m = Object.create(null); s.forEach(d => m[d.id] = d.data({ serverTimestamps:"estimate" })); devices = m; devLoaded = !s.metadata.fromCache || devLoaded; paintSec(); }, () => {});
 }
@@ -1779,9 +1834,9 @@ function secWarn(){
     $("#saA").textContent = "To nie my"; $("#saB").textContent = "To my";
   } else {
     saWhat = { fr:true };
-    const tr = fr.filter(l => !isVisit(l)), vi = fr.length - tr.length, x = tr[0] || fr[0], f = (n,a,b,c) => `${n} ${n === 1 ? a : n%10>=2&&n%10<=4&&(n%100<12||n%100>14) ? b : c}`;
+    const tr = fr.filter(l => !isVisit(l)), vis = fr.filter(isVisit), vi = vis.length && (vis.filter(l => !who2(l)?.gps).length || 1), x = tr[0] || fr[0], f = (n,a,b,c) => `${n} ${n === 1 ? a : n%10>=2&&n%10<=4&&(n%100<12||n%100>14) ? b : c}`;
     $("#saTitle").textContent = tr.length ? "Ktoś próbował się zalogować" : "Ktoś otworzył waszą stronę";
-    $("#saBody").innerHTML = `<b>${tr.length ? f(tr.length,"nieudana próba","nieudane próby","nieudanych prób") : f(vi,"wejście","wejścia","wejść")}</b>Ostatnio ${fmtWhen(toDate(x.at))}, ${esc(uaName(x.ua || ""))}.${tr.length && vi ? ` Do tego ${f(vi,"wejście","wejścia","wejść")} na stronę.` : ""}<small>${tr.length ? "Nie wszedł do środka." : "Zobaczył tylko pole na kod połączenia."} Nie musisz nic robić.</small>`;
+    $("#saBody").innerHTML = `<b>${tr.length ? f(tr.length,"nieudana próba","nieudane próby","nieudanych prób") : f(vi,"wejście","wejścia","wejść")}</b>Ostatnio ${fmtWhen(toDate(x.at))}, ${esc(uaName(x.ua || ""))}.${detail(x)}${tr.length && vi ? ` Do tego ${f(vi,"wejście","wejścia","wejść")} na stronę.` : ""}<small>${tr.length ? "Nie wszedł do środka." : "Zobaczył tylko pole na kod połączenia."} Nie musisz nic robić.</small>`;
     $("#saA").textContent = "Zobacz"; $("#saB").textContent = "OK";
   }
   $("#secAlert").classList.add("show"); $("#secAlert").setAttribute("aria-hidden","false");
@@ -1853,8 +1908,8 @@ function drawSec(){
   const f = tries(), last = f[0], vis = foreign().length - f.length; $("#vSw").classList.toggle("on", visitOn());
   $("#secState").innerHTML = f.length ? `<div class="sec-state bad"><i>⚠️</i><div><b>Nieudane próby z obcych urządzeń: ${f.length}</b><small>Ostatnia: ${fmtWhen(toDate(last.at))}. Bez waszego telefonu nikt nie wejdzie, nawet znając kod.</small></div></div>`
     : `<div class="sec-state"><i>✅</i><div><b>Nikt obcy nie próbował się zalogować</b><small>${vis ? `Samych wejść na stronę z obcych urządzeń: ${vis}.` : "Nie widać też obcych wejść na stronę."}</small></div></div>`;
-  $("#secLog").innerHTML = secLog.length ? secLog.slice(0,20).map(l => { const d = devices[l.dev];
-    return `<div class="sec-row"><div><b>${l.ok ? esc(l.who || d?.who || "") : d ? `Telefon: ${esc(d.who)}` : isVisit(l) ? "Obcy na stronie" : "Obce urządzenie"}</b><small>${fmtWhen(toDate(l.at))} · ${esc(uaName(l.ua || ""))}</small></div>
+  $("#secLog").innerHTML = secLog.length ? secLog.filter(l => !(isVisit(l) && !who2(l)?.gps && secLog.some(x => x.dev === l.dev && isVisit(x) && who2(x)?.gps && Math.abs(secMs(x) - secMs(l)) < 3e5))).slice(0,20).map(l => { const d = devices[l.dev];
+    return `<div class="sec-row"><div><b>${l.ok ? esc(l.who || d?.who || "") : d ? `Telefon: ${esc(d.who)}` : isVisit(l) ? "Obcy na stronie" : "Obce urządzenie"}</b><small>${fmtWhen(toDate(l.at))} · ${esc(uaName(l.ua || ""))}</small>${l.ok || d ? "" : detail(l)}</div>
       <em class="${l.ok ? "" : d || isVisit(l) ? "f" : "x"}">${l.ok ? "Zalogowano" : isVisit(l) ? "Tylko wejście" : "Nieudana próba"}</em></div>`; }).join("") : '<p class="desc">Jeszcze nic tu nie ma.</p>';
   $("#secDev").innerHTML = Object.entries(devices).sort((a,b) => (toDate(b[1].last)||0) - (toDate(a[1].last)||0)).map(([id,d]) =>
     `<div class="sec-row"><div><b>${esc(d.who)}${id === devId ? " (ten telefon)" : ""}</b><small>${esc(uaName(d.ua || ""))} · otwarto ${fmtWhen(toDate(d.last))}</small></div></div>`).join("");
@@ -3426,8 +3481,16 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "4.4";
+const APP_VERSION = "4.6";
 const CHANGELOG = [
+  { v:"4.6", d:"21.12.2026", t:"Dokładna lokalizacja obcego za jego zgodą", p:[
+    "Strona od razu po wejściu pyta obcego o dokładną lokalizację",
+    "Gdy kliknie „Zezwól”, w ostrzeżeniu i w Bezpieczeństwie jest przycisk z mapą",
+    "Gdy odmówi i spróbuje się zalogować, też to zobaczysz" ] },
+  { v:"4.5", d:"21.12.2026", t:"Blokada obcych i dane o odwiedzających", p:[
+    "Po 2 błędnych kodach połączenia obce urządzenie jest zablokowane na godzinę, potem na dobę, 3 i 7 dni",
+    "Przy wejściach i próbach obcych widać adres IP, przybliżone miejsce, dostawcę internetu, urządzenie, język i możliwy VPN",
+    "Obcy widzi informację, że wejścia są zapisywane. Wpisy kasują się po 30 dniach" ] },
   { v:"4.4", d:"21.12.2026", t:"Ostrzeżenie o każdym obcym na stronie", p:[
     "Aplikacja ostrzega też wtedy, gdy ktoś obcy tylko otworzy stronę. Wyłączysz to w Ustawienia → Bezpieczeństwo",
     "Lista prób pokazuje osobno wejścia i nieudane logowania" ] },
