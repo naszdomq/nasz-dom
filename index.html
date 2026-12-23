@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-58MV2LWv7NQqYFbc70iP6fAgUNF7rMRW8q/t5ZEESxU=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-PIexNUfb5qBjmwEIVTLapQuRghxxbnwqWTwRAgP7fIM=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://api.open-meteo.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-58MV2LWv7NQqYFbc70iP6fAgUNF7rMRW8q/t5ZEESxU=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-wk1Por9y1yUPTXEJ7B+ur1hqtBx0iDmWCxl9Pdi5gZQ=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://api.open-meteo.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Nasz Dom</title>
 <meta name="referrer" content="no-referrer">
@@ -221,8 +221,8 @@ fitScreen();</script>
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
   .card h4{margin:0 0 4px;font-size:17px}
   .card .desc{color:var(--muted);font-size:14px;margin:0 0 14px}
-  .card .stack{display:flex;flex-direction:column;gap:10px}
-  .card .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card .stack, .sheet .stack{display:flex;flex-direction:column;gap:10px}
+  .card .two, .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .profile-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
   .profile-row b{font-size:22px;display:block}
   .profile-row small{color:var(--muted)}
@@ -812,6 +812,8 @@ fitScreen();</script>
              color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700}
 
   /* ---------- Arkusze ---------- */
+  /* pod otwartym oknem strona stoi w miejscu */
+  html:has(.sheet.show, .dialog.show, .pk-alert.show, .viewer.show){overflow:hidden}
   .overlay{position:fixed;inset:0;background:rgba(15,17,26,.42);z-index:50;opacity:0;pointer-events:none;transition:opacity .22s}
   .overlay.show{opacity:1;pointer-events:auto}
   .sheet{will-change:transform;overscroll-behavior:contain;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-radius:24px 24px 0 0;max-width:640px;margin:0 auto;
@@ -1417,7 +1419,7 @@ fitScreen();</script>
     <button class="btn accent" id="aiGo">Sprawdź i włącz</button>
   </div>
   <div id="aiOn" class="hidden"><div class="file-pill" id="aiState" style="margin-bottom:12px"></div><button class="btn danger" id="aiDel">Wyłącz i usuń klucz</button></div>
-  <p class="desc ai-note"><b>Co wychodzi z telefonu:</b> treść wpisywanego zdania, wasze imiona i dzisiejsza data, do firmy Groq w USA. Paczki i kody odbioru nigdy. Groq podaje, że domyślnie nie przechowuje zapytań, a wyjątkiem są awarie i nadużycia (do 30 dni). Klucz leży w waszej prywatnej bazie, nie na GitHubie.</p>
+  <p class="desc ai-note"><b>Co wychodzi z telefonu:</b> treść wpisywanego zdania, wasze imiona i dzisiejsza data, a na iPhonie także nagranie z czerwonego mikrofonu, do firmy Groq w USA. Paczki i kody odbioru nigdy. Groq podaje, że domyślnie nie przechowuje zapytań, a wyjątkiem są awarie i nadużycia (do 30 dni). Klucz leży w waszej prywatnej bazie, nie na GitHubie.</p>
 </div>
 <!-- ========== PLAN DNIA ========== -->
 <div class="pk-alert" id="dayAlert" role="dialog" aria-labelledby="dyHi" aria-hidden="true">
@@ -2324,6 +2326,10 @@ function dueInfo(str, done){
   if (diff <= 7)  return { cls:"soon", text:`${label} · za ${diff} dni` };
   return { cls:"", text:label };
 }
+/* Zapis trafia od razu do telefonu, a na serwer wtedy, gdy jest sieć, więc potwierdzenia na serwer nie czekają.
+   To, co bez sieci się nie uda (kopie, duże pliki), mówi o tym od razu. */
+const needNet = () => { if (navigator.onLine !== false) return true; toast("Do tego potrzebny jest internet"); return false; };
+const byName = (name, m, f) => name === "Natalka" ? f : m;   // „Dodał” / „Dodała”
 function avatarHTML(name, size){
   const p = profiles[name], img = p?.avatar;
   if (img && img.startsWith("data:image/")) return `<span class="av ${size}"><img src="${esc(img)}" alt=""></span>`;
@@ -2384,7 +2390,7 @@ function card(i){
   let meta;
   if (i.done && i.doneBy) meta = `${avatarHTML(i.doneBy,"av-xs")} Wykonane: ${esc(i.doneBy)} · ${fmtWhen(toDate(i.doneAt))}`;
   else {
-    meta = `${i.createdBy === "Natalka" ? "Dodała" : "Dodał"} ${esc(i.createdBy||"?")} · ${fmtWhen(created)}`;
+    meta = `${byName(i.createdBy, "Dodał", "Dodała")} ${esc(i.createdBy||"?")} · ${fmtWhen(created)}`;
     if (updated && created && updated - created > 60000 && i.updatedBy) meta += ` · edyt. ${esc(i.updatedBy)}`;
   }
   const enter = !renderedIds.has(i.id); renderedIds.add(i.id);
@@ -2440,14 +2446,14 @@ $("#tasksView").addEventListener("click", e => {
 });
 
 /* =================== DODAWANIE / EDYCJA =================== */
-function openSheet(it){
+function openSheet(it, pre){
   editing = it || null;
-  const t = TABS[it?.tab] ? it.tab : tab;
+  const v = it || pre || {}, t = TABS[v.tab] ? v.tab : tab;
   $("#sheetTitle").textContent = it ? "Edytuj wpis" : `Nowy wpis · ${TABS[t].name}`;
-  $("#fTitle").value = it?.title || ""; $("#fNote").value = it?.note || ""; $("#fDate").value = it?.date || "";
+  $("#fTitle").value = v.title || ""; $("#fNote").value = v.note || ""; $("#fDate").value = v.date || "";
   form.cat  = it ? (it.category || null) : TABS[t].cats[0];
-  form.prio = it?.priority === "high";
-  form.rep  = it?.repeat || "";
+  form.prio = v.priority === "high";
+  form.rep  = REPEAT[v.repeat] ? v.repeat : "";
   $("#fRep").innerHTML = Object.entries(REPEAT).map(([k,v]) => `<button type="button" class="${k===form.rep?"on":""}" data-r="${k}">${v}</button>`).join("");
   $("#fCat").innerHTML = TABS[t].cats.map(c => `<button type="button" class="${c===form.cat?"on":""}" data-c="${c}">${c}</button>`).join("");
   $("#fPrio").classList.toggle("on", form.prio);
@@ -2482,7 +2488,7 @@ $("#itemForm").addEventListener("submit", e => {
                  category: form.cat || "", priority: form.prio ? "high" : "normal", repeat: form.rep, updatedAt: serverTimestamp(), updatedBy: me };
   if (!$("#fAskRow").classList.contains("hidden")) data.ask = form.ask ? (editing?.ask || { to:OTHER(), by:me, s:"wait" }) : null;
   closeSheets();
-  if (editing) updateDoc(doc(db,"items",editing.id), data).then(() => toast("Zapisano zmiany")).catch(() => toast("Nie udało się zapisać"));
+  if (editing) { updateDoc(doc(db,"items",editing.id), data).catch(() => toast("Nie udało się zapisać")); toast("Zapisano zmiany"); }
   else {
     addDoc(col, { ...data, tab, done:false, doneAt:null, doneBy:null, createdAt: serverTimestamp(), createdBy: me, updatedBy: null })
       .catch(() => toast("Nie udało się zapisać"));
@@ -2495,9 +2501,8 @@ $("#fDelete").addEventListener("click", async () => {
   if (!ok) return;
   const id = editing.id, copy = plain(editing); closeSheets();
   toTrash("items", copy);
-  deleteDoc(doc(db,"items",id))
-    .then(() => toast("Usunięto", { label:"Cofnij", fn: () => setDoc(doc(db,"items",id), revive(copy)).then(() => toast("Przywrócono")) }))
-    .catch(() => toast("Nie udało się usunąć"));
+  deleteDoc(doc(db,"items",id)).catch(() => toast("Nie udało się usunąć"));
+  toast("Usunięto", { label:"Cofnij", fn: () => undoDelete("items", copy) });
 });
 
 /* =================== SZYBKI START ===================
@@ -2554,12 +2559,13 @@ function takeWhen(s, now){
   else if (m = s.match(wx("(o|do|na)? ?(?:g(?:\\.|odz(?:\\.|in(?:ie|a|y)))?) ?(\\d{1,2})(?:[.:](\\d{2}))?"))) { cut(wx("(?:o|do|na)? ?(?:g(?:\\.|odz(?:\\.|in(?:ie|a|y)))?) ?(?:\\d{1,2})(?:[.:](?:\\d{2}))?")); r.dlT = /do/i.test(m[2] || ""); setT(m[3], m[4], true); }
   else if (m = cut(wx("o (\\d{1,2})(?:\\.(\\d{2}))?"))) setT(m[2], m[3], true);
   else if (cut(wx("w po(?:ł|l)udnie"))) r.time = "12:00";
+  else if (cut(wx("(?:o )?p(?:ó|o)(?:ł|l)nocy"))) { r.time = "00:00"; r.night = true; }   // „w sylwestra o północy” to już 1 stycznia
   if (!r.time && (m = cut(wx(`za (?:(p(?:ó|o)(?:ł|l)|\\d{1,3}|${Object.keys(NUMS).join("|")}) )?(godzin(?:ę|e|y)?|minut(?:ę|e|y)?)`)))) { const mi = /^p/i.test(m[2] || "") ? 30 : num(m[2]) * (/^g/i.test(m[3]) ? 60 : 1), x = new Date(now.getTime() + mi * 6e4); r.time = `${pad(x.getHours())}:${pad(x.getMinutes())}`; day = new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
   // dzień
   const P = "(?:(do|na|w|we|od|przed) )?", dlOf = x => { r.pre = (x || "").toLowerCase(); if (/^(do|przed)$/i.test(x || "")) r.dl = true; };
   const mon = x => MONS.findIndex(p => new RegExp(`^(?:${p})$`, "iu").test(x)), MA = MONS.join("|");
   const ymd = (d, mo, y) => { let x = new Date(y || t0.getFullYear(), mo, d); if (x.getDate() !== d) return null; if (!y && x < t0) x = new Date(t0.getFullYear() + 1, mo, d); return x; };
-  if (!day && (m = s.match(wx(`(?:od )?(\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(\\d{1,2}) (${MA})(?: (20\\d\\d))?`)))) { const a = ymd(+m[2], mon(m[4]), +m[5] || 0), b = ymd(+m[3], mon(m[4]), +m[5] || 0); if (a && b && b > a) { cut(wx(`(?:od )?(?:\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(?:\\d{1,2}) (?:${MA})(?: (?:20\\d\\d))?`)); day = a; r.end = ds(b); } }
+  if (!day && (m = s.match(wx(`(?:od )?(\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(\\d{1,2}) (${MA})(?: (20\\d\\d))?`)))) { const a = ymd(+m[2], mon(m[4]), +m[5] || 0), b = ymd(+m[3], mon(m[4]), +m[5] || 0); if (a && b && b > a) { cut(wx(`(?:(?:na|w|we) )?(?:od )?(?:\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(?:\\d{1,2}) (?:${MA})(?: (?:20\\d\\d))?`)); day = a; r.end = ds(b); } }
   if (!day && (m = cut(wx(`za (\\d{1,2}|${Object.keys(NUMS).join("|")}) (?:tygodnie|tygodni) (?:w|we) (${DAYS.join("|")})`)))) { const i = DAYS.findIndex(q => new RegExp(`^${q}$`, "iu").test(m[3])); day = plusDays(t0, 1 - (t0.getDay() || 7) + 7 * num(m[2]) + (i || 7) - 1); }
   if (!day && (m = cut(wx(P + "(dzi(?:ś|s)(?:iaj)?|jutra?o?|pojutrze)")))) { const w = m[3].toLowerCase(); day = plusDays(t0, w.startsWith("dz") ? 0 : w.startsWith("poj") ? 2 : 1); dlOf(m[2]); }
   if (!day && (m = cut(wx(`za (?:(\\d{1,3}|${Object.keys(NUMS).join("|")}) )?(dzie(?:ń|n)|dni|tydzie(?:ń|n)|tygodni(?:e)?|miesi(?:ą|a|ę|e)c(?:e|y)?|rok|lat(?:a)?)`)))) {
@@ -2580,6 +2586,7 @@ function takeWhen(s, now){
   if (!day) for (const [re, f] of FEAST) { m = new RegExp(`(^|\\s)(?:(w|we|na|do|przed)\\s+)?(${re})(?=\\s|$)`, "iu").exec(s); if (!m || (/^(?:ś|s)wi(?:ę|e)ta$/iu.test(m[3]) && !m[2])) continue;
     day = new Date(...f(t0.getFullYear())); if (day < t0) day = new Date(...f(t0.getFullYear() + 1)); if (/^(?:do|przed)$/i.test(m[2] || "")) r.dl = true; if (/^(?:w|we|do)$/i.test(m[2] || "") || (m[2] && !s.slice(0, m.index).trim() && !/^przed$/i.test(m[2]))) s = s.replace(m[0], m[1] + " "); break; }
   if (!day && !r.time && !r.rep && (m = /(?:^|\s)(rano|wieczorem|po po(?:ł|l)udniu|w nocy)(?=\s|$)/iu.exec(s))) day = plusDays(t0, /ran/i.test(m[1]) && now.getHours() >= 10 ? 1 : 0);
+  if (day && r.night) day = plusDays(day, 1);
   if (!day && r.time) { r.auto = true; const [h, mi] = r.time.split(":"); day = new Date(t0); if (h * 60 + +mi <= now.getHours() * 60 + now.getMinutes()) day = plusDays(t0, 1); }
   if (!day && r.rep) day = t0;
   if (r.dlT) r.dl = true;
@@ -2634,12 +2641,12 @@ const MODAL = /^(?:i|a|oraz|(?:ż|z)eby|aby|trzeba|musz(?:ę|e)|musi|musimy|ma|m
 const CMD = "dodaj|wpisz|zapisz|zanotuj|wrzu(?:ć|c)|ustaw|utw(?:ó|o)rz|stw(?:ó|o)rz|przypomnij|popro(?:ś|s)|powiedz";
 /* Dzielenie długiej wypowiedzi: nowa rzecz zaczyna się od polecenia, drugiego czasownika albo drugiej daty */
 function cutSpeech(p){
-  const marks = new Set(), dre = new RegExp(`(?:^| )${DATE_P()}(?= |$)| o \\d{1,2}(?::\\d{2})?(?= |$)`, "giu");
+  const marks = new Set(), dre = new RegExp(`(?:^| )${DATE_P()}(?= |$)| o \\d{1,2}(?::\\d{2})?(?= |$)| (?:o p(?:ó|o)(?:ł|l)nocy|w po(?:ł|l)udnie)(?= |$)`, "giu");
   const names = WHO.slice(0, 3).map(w => w[1]).join("|"), ws = [...p.matchAll(/\S+/gu)]; let has = false, start = 0;
   // „wizyta w piątek o 10 zabrać zdjęcia”: czasownik po terminie i nazwie to już osobna rzecz
   const dated = (i, to) => { const q = p.slice(ws[i].index, to), z = q.replace(dre, " "); return z.length < q.length && z.replace(new RegExp(`(?:^|\\s)(?:${names}|przypomnij|przypomnienie|powiedz|przeka(?:ż|z)|napisz|popro(?:ś|s)|nie zapomnij|pami(?:ę|e)taj|dodaj|mi|nam|mnie|o|w|na|do)(?=\\s|$)`, "giu"), " ").trim().length > 2; };
   ws.forEach((m, i) => {
-    const w = m[0], prev = i ? ws[i - 1][0] : "", rest = p.slice(m.index), cmd = new RegExp(`^(?:${CMD})(?= |$)`, "iu").test(rest), imp = new RegExp(`^(?:${IMP})(?= |$)`, "iu").test(rest), inf = isInf(w), who = new RegExp(`^(?:${names}),? (?:niech |ma |musi )?(?:${IMP}|\\p{L}{3,}ć)(?= |$)`, "iu").test(rest) || new RegExp(`^(?:natalka|natalia|maciek|maciej|diego|my|razem|oboje) (?:ma|musi|idzie|jedzie|leci|pracuje|wraca|wyje(?:ż|z)d(?:ż|z)a|zaczyna|ko(?:ń|n)czy|${Object.keys(FUT).filter(x => /[ey]$|i$/u.test(x)).join("|")})(?= |$)`, "iu").test(rest)
+    const w = m[0], prev = i ? ws[i - 1][0] : "", rest = p.slice(m.index), cmd = new RegExp(`^(?:${CMD})(?= |$)`, "iu").test(rest), imp = new RegExp(`^(?:${IMP})(?= |$)`, "iu").test(rest), inf = isInf(w), who = !/^(?:natalk(?:i|ę|e)|natali(?:i|ę|e)|ma(?:ć|c)ka|macieja)$/iu.test(w) && new RegExp(`^(?:${names}),? (?:niech |ma |musi )?(?:${IMP}|\\p{L}{3,}ć)(?= |$)`, "iu").test(rest) || new RegExp(`^(?:natalka|natalia|maciek|maciej|diego|my|razem|oboje) (?:ma|musi|idzie|jedzie|leci|pracuje|wraca|wyje(?:ż|z)d(?:ż|z)a|zaczyna|ko(?:ń|n)czy|${Object.keys(FUT).filter(x => /[ey]$|i$/u.test(x)).join("|")})(?= |$)`, "iu").test(rest)
       || (/^(?:natalka|natalia|maciek|maciej)$/iu.test(w) && new RegExp(`(?:^| )(?:${/^n/i.test(w) ? "maciek|maciej" : "natalka|natalia"}|mam)(?= |$)`, "iu").test(p.slice(ws[start].index, m.index)));
     const left = p.slice(ws[start].index, m.index).replace(dre, " ").replace(new RegExp(`(?:^|\\s)(?:(?:w|we|na|do|przed)\\s+)?(?:${FEAST.map(f => f[0]).join("|")}|po pracy|po po(?:ł|l)udniu|rano|wieczorem)(?=\\s|$)`, "giu"), " ").replace(/(?:^|\s)(?:co tydzie(?:ń|n)|codziennie|co miesi(?:ą|a)c|co roku?|co \d+ \S+|o|w|na|do|(?:ż|z)e|(?:ż|z)eby|aby|dla|kalendarz(?:a|u)|zadanie|wydarzenie|wpis|przypomnienie|mi|nam|dodaj|wpisz|zapisz|zanotuj|ustaw|pami(?:ę|e)taj|przypomnij|nie zapomnij|mam|mamy|ma|musi|musz(?:ę|e)|musimy|trzeba|chc(?:ę|e)|chce|natalka|natalce|natalki|maciek|ma(?:ć|c)kowi|ma(?:ć|c)ka)(?=\s|$)/giu, " ").trim();
     if (i > start && left.replace(new RegExp(`(?:^|\\s)(?:niech|czy|${names}),?(?=\\s|$)`, "giu"), "").trim() && !MODAL.test(prev) && !new RegExp(`^(?:${names}),?$`, "iu").test(prev) && (cmd || who || imp || (inf && (has || dated(start, m.index))))) { marks.add(m.index); has = false; start = i; }
@@ -2664,6 +2671,16 @@ const NOM = [["natalka","natalka|natalia"],["maciek","maciek|maciej"]], GEN = [[
 const ONE = wx("nie ma mnie|ja|mam|musz(?:ę|e)|chc(?:ę|e)|b(?:ę|e)d(?:ę|e)|jestem|id(?:ę|e)|p(?:ó|o)jd(?:ę|e)|jad(?:ę|e)|pojad(?:ę|e)|lec(?:ę|e)|pracuj(?:ę|e)|wracam|wyje(?:ż|z)d(?:ż|z)am|zaczynam|ko(?:ń|n)cz(?:ę|e)|spotykam|gram|zadzwoni(?:ę|e)|zrobi(?:ę|e)|odbior(?:ę|e)|zap(?:ł|l)ac(?:ę|e)|umyj(?:ę|e)|zawioz(?:ę|e)|m(?:ó|o)j|moj(?:a|e|ą|ego|ej)");
 const WE = wx("my|musimy|idziemy|p(?:ó|o)jdziemy|jedziemy|pojedziemy|lecimy|jeste(?:ś|s)my|b(?:ę|e)dziemy|robimy|wracamy|wyje(?:ż|z)d(?:ż|z)amy|spotykamy|gramy|nasz|nasz(?:a|e|ą|ego|ej)|razem|wsp(?:ó|o)lnie|oboje|ze mn(?:ą|a)|z natalk(?:ą|a)|z ma(?:ć|c)kiem");
 const WEV = /(?:^|\s)(?!(?:mamy|problemy|kremy|filmy|gramy|programy|reklamy|firmy|zimy)(?=\s|$))\p{L}{3,}(?:amy|emy|imy|ymy)(?=\s|$)/iu;
+const OWNS = /^(?:wizyt|spotkani|termin|urlop|woln|delegacj|zaj(?:ę|e)c|lekcj|obowi(?:ą|a)z|zadani|grafik|wyjazd|zebrani|rozmow|weterynarz|groomer|szczepieni)/iu, KIN = /^(?:rodzic|rodzin|mam(?:y|a)?$|tat|babc|dziad|siostr|brat|te(?:ś|s)ci|znajom|koleg|kole(?:ż|z)an|szef|cioc|wuj|kuzyn)/iu;
+/* „dentysta Maćka”, „wizyta kontrolna Diego”: imię zbędne, bo widać je przy wpisie. „Rodziców Natalki” czy „kąpiel psa” zostają w całości. */
+function ownVisit(rest, name){
+  const m = new RegExp(`(?:^|\\s)(?:${name})(?=\\s|$)`, "iu").exec(rest); if (!m) return false;
+  const before = rest.slice(0, m.index).trim().split(/\s+/).reverse().slice(0, 3);
+  if (KIN.test(before[0] || "")) return false;
+  for (const w of before) { if (/^(?:u|z|ze|do|na|dla|od|w|we|o|i)$/iu.test(w)) return false; if (HUMAN.test(w) || OWNS.test(w)) return true; }
+  return false;
+}
+const GIFT = /prezent|kwiat|bukiet|upomin|niespodz|pier(?:ś|s)cion/iu;
 const HUMAN = /stomatolog|logoped|lekarz|dentyst|ginekolog|ortoped|okulist|kardiolog|neurolog|dermatolog|fryzjer|kosmetycz|paznokc|si(?:ł|l)own|trening|jog(?:a|ę)|basen|s(?:ł|l)u(?:ż|z)b|prac(?:a|ę|y)(?=\s|$)|zmian|dy(?:ż|z)ur|szko(?:ł|l)|szkole|kurs|egzamin|badani|krwi|rehabilit|fizjoter|masa(?:ż|z)|wizyt|mechanik|warsztat|urz(?:ą|a)d|rozmow|przymiark|barber|tatua(?:ż|z)|psycholog|rozpraw|przes(?:ł|l)uchani|odpraw|strzelni/iu;
 const SHARED = /fotograf|kamerzyst|degustac|orkiestr|przyj(?:ę|e)cie|kolacj|obiad|(?:ś|s)niadan|wigili|sylwest|(?:ś|s)wi(?:ę|e)t|kino|teatr|koncert|imprez|wesel|(?:ś|s)lub|urodzin|imienin|rocznic|te(?:ś|s)ci|rodzic|znajom|go(?:ś|s)cie|wyjazd|wakacj|urlop|hotel|restaurac|ksi(?:ą|a)dz|ksi(?:ę|e)dz|rezerwac|sprz(?:ą|a)tanie/iu;
 const WITH = /(?:^|\s)z \p{Lu}\p{Ll}+(?:em|im|ą)(?=\s|$)/u;   // „narty z Kerbim”: ktoś spoza domu, więc wyjście piszącego
@@ -2896,7 +2913,7 @@ function parseSay(text, ctx){
       if (!explicit) {
         const n = NOM.find(x => wx(x[1]).test(rest));
         if (n) { who = n[0]; explicit = true; rest = rest.replace(wx(n[1]), "$1").replace(/\s+/g, " ").trim().replace(/^(?:ma|maj(?:ą|a)|musi|powinn(?:a|o)|powinien)\s+(?:do zrobienia\s+)?/iu, ""); }
-        else if (!isVerb(futInf(rest))) { const g = GEN.find(x => new RegExp(`(?:^|\\s)(?!(?:do|dla|od|u|z|bez|obok|na|w|o)\\s)\\p{L}{3,}\\s+(?:${x[1]})(?=\\s|$)`, "iu").test(rest)); if (g) { who = g[0]; explicit = true; if (!/urodzin|imienin|rocznic|prezent|mam(?:a|y)|tat(?:a|y)|siostr|brat|auto|samoch|(?:^|\s)(?:tabletk|zdj(?:ę|e)c)/iu.test(rest)) rest = rest.replace(wx(g[1]), "$1").replace(/\s+/g, " ").trim(); } }
+        else if (!isVerb(futInf(rest))) { const g = GEN.find(x => new RegExp(`(?:^|\\s)(?!(?:do|dla|od|u|z|bez|obok|na|w|o)\\s)\\p{L}{3,}\\s+(?:${x[1]})(?=\\s|$)`, "iu").test(rest)); if (g) { who = g[0]; explicit = true; if (ownVisit(rest, g[1])) rest = rest.replace(wx(g[1]), "$1").replace(/\s+/g, " ").trim(); } }
       }
       if (/^diego\s+(?:ma|idzie|jedzie)\s/iu.test(rest)) rest = rest.replace(/^diego\s+(?:ma\s+)?/iu, "");
       if (/^diego\s+\p{L}{4}/iu.test(rest) && !isVerb(rest)) { rest = rest.replace(/^diego\s+/iu, ""); if (!explicit) { who = "diego"; explicit = true; } }
@@ -2936,9 +2953,10 @@ function parseSay(text, ctx){
       const noDate = k === "event" && !d;
       let rep = w.rep, t2 = title || "Wydarzenie"; if (k === "event" && ["2week","3month"].includes(rep)) { k = "task"; if (w.time) t2 += ` o ${w.time}`; }
       // Gdy nikt nie jest wymieniony, wybieramy najrozsądniej i pokazujemy, że to przypuszczenie
-      const person = ["natalka","maciek"].includes(base) ? base : "", known = who || (dog && (!one || /weterynarz|weta/iu.test(raw) || /diego|psa|psem/iu.test(raw)) ? "diego" : "") || (we ? "wspolne" : one ? mine : "") || (verb && /^(?:kup|zam(?:ó|o)w|zr(?:ó|o)b|zrobi|wybra|wybierz|znale|znajd|przygotow|przygotuj|spakow|spakuj|zapakow|wyda|zorgan)/iu.test(rest) ? "" : forWho?.[0]) || "";
+      const person = ["natalka","maciek"].includes(base) ? base : "", known = who || (dog && (!one || /weterynarz|weta/iu.test(raw) || /diego|psa|psem/iu.test(raw)) ? "diego" : "") || (we ? "wspolne" : one ? mine : "") || (verb && /^(?:kup|zam(?:ó|o)w|zr(?:ó|o)b|zrobi|wybra|wybierz|znale|znajd|przygotow|przygotuj|spakow|spakuj|zapakow|wyda|zorgan)/iu.test(rest) || GIFT.test(rest) ? "" : forWho?.[0]) || "";
       const guess = k === "task" ? base || mine : (person && person !== mine) || (person && (!SHARED.test(rest) || DUTY.test(rest))) ? person : (HUMAN.test(rest) || WITH.test(rest) ? mine : base === "diego" && !SHARED.test(rest) ? "diego" : verb ? (toMe ? "wspolne" : mine) : "wspolne");
       let dest = known || guess, sureTab = false;
+      if (!known && dest !== mine && forWho?.[0] === other && GIFT.test(rest)) dest = mine;   // niespodzianka zostaje u kupującego
       if (!known && le?.tab) { dest = le.tab; sureTab = true; }
       t2 = t2.replace(/^(\(do [^)]*\))\s+(.+)$/u, (a, x, y) => `${y[0].toUpperCase()}${y.slice(1)} ${x}`);
       if (k === "task" && w.time) t2 += w.dl ? ` (do ${w.time})` : ` o ${w.time}`; else if (k === "event" && w.dlT) { t2 += ` (do ${w.time})`; w.time = ""; }
@@ -2963,16 +2981,20 @@ function openSay(text = "", mic = false){
   if (mic) { micStart(); return; }
   setTimeout(() => { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 260);
 }
-/* Mowę na tekst zamienia telefon (Google w Androidzie, Apple w iPhonie), a sens zdania ustala już nasza aplikacja */
+/* Na Androidzie mowę na tekst zamienia telefon (Google), na iPhonie patrz 20c-nagrywanie.js. Sens zdania ustala już nasza aplikacja */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, recT = 0, micBad = false;
 const micUI = (on, t) => { $("#saySheet").classList.toggle("listening", on); if (t !== undefined) $("#sayHint").textContent = t; $("#sayMic").setAttribute("aria-label", on ? "Zakończ" : "Mów"); };
-function micKeyboard(t){ micUI(false, t || "Dotknij pola, a potem mikrofonu na klawiaturze i mów."); $("#sayIn").focus(); }
-function micOff(){ clearTimeout(recT); const r = rec; rec = null; if (r?.go) speechSynthesis?.cancel?.(); if (r && !r.go && !isIOS) { try { r.stop(); } catch {} } micUI(false, ""); }   // iPhone po przerwaniu przestaje słyszeć, więc tam sesja kończy się sama
+function micKeyboard(t){
+  micUI(false, t || (isIOS ? "Dotknij 🎤 na klawiaturze (na dole) i mów." + (aiKey ? "" : " Czerwony mikrofon zadziała po włączeniu Pomocnika AI w Ustawieniach.") : "Dotknij pola, a potem mikrofonu na klawiaturze i mów."));
+  $("#sayIn").focus({ preventScroll:true });
+}
+function micOff(){ clearTimeout(recT); const r = rec; rec = null; if (r?.cancel) r.cancel(); else if (r && !isIOS) { try { r.stop(); } catch {} } micUI(false, ""); }   // iPhone po przerwaniu przestaje słyszeć, więc tam sesja kończy się sama
 function micStart(){
-  if (rec) { micOff(); return; }
-  if (!SR || micBad) { micKeyboard(); return; }
+  if (rec) { if (rec.done) rec.done(); else micOff(); return; }
   if (playing) stopAudio();
+  if (useTape()) { tapeStart(); return; }
+  if (!SR || micBad || (isIOS && standalone())) { micKeyboard(); return; }
   const f = $("#sayIn"), base = f.value.trim(); let heard = false; f.blur();
   const fail = t => { clearTimeout(recT); rec = null; micKeyboard(t); };
   const go = () => {
@@ -2995,17 +3017,13 @@ function micStart(){
     micUI(true, "Słucham…"); try { r.start(); } catch { fail(); }
   };
   if (navigator.vibrate) navigator.vibrate(15);
-  // iPhone: krótkie „Słucham” przed nagraniem budzi mikrofon, który po odtwarzaniu dźwięku potrafi ogłuchnąć
-  if (isIOS && window.speechSynthesis) {
-    let done = false; const next = () => { if (done || rec !== w) return; done = true; go(); }, w = rec = { go:1 }, u = new SpeechSynthesisUtterance("Słucham"); u.lang = "pl-PL"; u.rate = 1.15; u.onend = u.onerror = next;
-    micUI(true, "Zaraz słucham…"); speechSynthesis.speak(u); setTimeout(next, 2200);
-  } else go();
+  go();   // od razu w chwili dotknięcia: iPhone nie pozwala zacząć później
 }
 $("#sayMic").addEventListener("click", micStart);
 $("#micFab").addEventListener("click", () => openSay("", true));
 const grow = f => { f.style.height = "auto"; f.style.height = Math.min(220, f.scrollHeight + 3) + "px"; };
 const sayDat = t => t === me.toLowerCase() ? "Tobie" : t === "wspolne" ? "Wam obojgu" : t === "natalka" ? "Natalce" : "Maćkowi";
-const remPlan = x => hasPush(x.tab) && (x.date || x.tab !== me.toLowerCase()) ? `Powiadomienie ${x.tab === me.toLowerCase() ? "przyjdzie" : `dostanie ${x.tab === "wspolne" ? "każde z Was" : x.tab === "natalka" ? "Natalka" : "Maciek"}`} ${x.date ? `${dayTxt(x.date).toLowerCase()} o ${x.time || "08:00"}` : "od razu"}` : `Pokaże się ${sayDat(x.tab)} ${x.date ? `${dayTxt(x.date).toLowerCase()}${x.time ? " od " + x.time : ""}` : x.tab === me.toLowerCase() ? "przy następnym otwarciu aplikacji" : x.tab === "wspolne" ? "po otwarciu aplikacji" : "od razu po otwarciu aplikacji"}`;
+const remPlan = x => hasPush(x.tab) && (x.date || x.tab !== me.toLowerCase()) ? `Powiadomienie ${x.tab === me.toLowerCase() ? "przyjdzie" : `dostanie ${x.tab === "wspolne" ? "każde z Was" : x.tab === "natalka" ? "Natalka" : "Maciek"}`} ${x.date ? `${onDay(x.date)} o ${x.time || "08:00"}` : "od razu"}` : `Pokaże się ${sayDat(x.tab)} ${x.date ? `${onDay(x.date)}${x.time ? " od " + x.time : ""}` : x.tab === me.toLowerCase() ? "przy następnym otwarciu aplikacji" : x.tab === "wspolne" ? "po otwarciu aplikacji" : "od razu po otwarciu aplikacji"}`;
 /* Uczciwa podpowiedź zamiast bezsensownego wpisu */
 const sayCant = t => /^(?:usu(?:ń|n)|skasuj|wykre(?:ś|s)l|odhacz|zmie(?:ń|n)|przesu(?:ń|n)|przenie(?:ś|s))\s/iu.test(t) ? "Umiem tylko dopisywać. Żeby zmienić albo usunąć wpis, dotknij go na liście."
   : /\?\s*$|^(?:kto|kiedy|gdzie|ile|o kt(?:ó|o)rej|co (?:mam|mamy|jest|dzi(?:ś|s)|jutro|robimy))\s/iu.test(t) ? "Na pytania nie odpowiadam. Co jest zaplanowane, pokaże przycisk „Plan dnia”." : "";
@@ -3062,7 +3080,13 @@ $("#sayList").addEventListener("click", e => {
   else if (k) { const y = at(k.dataset.sk), nk = k.dataset.sk.split("|")[1]; if (nk !== y.k) fix(y, { k:nk, kSet:true, ...(nk === "rem" ? { day:y.date || "", dtime:y.time || "", date:"", time:"", guess:false } : y.k === "rem" ? { date:y.day || y.date || "", time:y.dtime || "" } : {}) }); }
   else if (t) fix(at(t.dataset.st), { tab:t.dataset.st.split("|")[1], tSet:true, tabSet:sayOpen === at(t.dataset.st).raw });
 });
-$("#sayFull").addEventListener("click", () => { const t = $("#sayIn").value.trim(); closeSheets(); if (tab === "kalendarz") { openEvSheet(null, today()); $("#eTitle").value = t.slice(0, 120); } else { openSheet(null); $("#fTitle").value = t.slice(0, 140); } });
+/* Gdy zdanie to jedna zrozumiana rzecz, formularz dostaje ją już rozpisaną: tytuł, dzień, godzinę i osobę */
+$("#sayFull").addEventListener("click", () => {
+  const t = $("#sayIn").value.trim(), l = t ? readSay() : [], x = l.length === 1 && (l[0].k === "task" || l[0].k === "event") ? l[0] : null;
+  closeSheets();
+  if (x ? x.k === "event" : tab === "kalendarz") openEvSheet(null, today(), x ? { title:x.title, note:x.note, date:x.date, time:x.time, end:x.end, cat:x.tab, repeat:EVREP[x.rep] ? x.rep : "" } : { title:t.slice(0, 120) });
+  else openSheet(null, x ? { title:x.time ? `${x.title} o ${x.time}` : x.title, note:x.note, date:x.date, tab:x.tab, repeat:x.rep, priority:x.prio ? "high" : "normal" } : { title:t.slice(0, 140) });
+});
 $("#sayForm").addEventListener("submit", e => { e.preventDefault(); saySave(); });
 async function saySave(){
   let l = readSay(); if (!l.length || l.some(x => x.noDate) || !(await aiFirst())) return;
@@ -3078,12 +3102,79 @@ async function saySave(){
     else { const old = shop.find(i => i.name.toLowerCase() === x.title.toLowerCase()); if (!old) put("shopping", { name:x.title, done:false, by:me, at:serverTimestamp(), doneAt:null }); else if (old.done) updateDoc(doc(db,"shopping",old.id), { done:false, by:me, at:serverTimestamp(), doneAt:null }).catch(bad); }
   }
   const one = l[0], where = one.k === "rem" ? "Przypomnienie" : one.k === "shop" ? "Zakupy" : one.k === "pkg" ? "Paczki" : one.k === "event" ? "Kalendarz" : SAY_D[one.tab][0];
-  toast(l.length > 1 ? `Dodano: ${l.length} ✓` : one.ask ? `Wysłano prośbę do: ${OTHER()}` : one.k === "rem" ? (one.tab === me.toLowerCase() ? "Przypomnę Ci" : one.tab === "wspolne" ? "Przypomnę Wam obojgu" : `Przypomnę ${sayDat(one.tab)}`) + (one.date ? ` ${dayTxt(one.date).toLowerCase()}` : "") + " ✓" : `Dodano · ${where}`, refs.length ? { label:"Cofnij", fn:() => { refs.forEach(r => deleteDoc(r).catch(() => {})); toast("Cofnięto"); } } : null);
+  toast(l.length > 1 ? `Dodano: ${l.length} ✓` : one.ask ? `Wysłano prośbę do: ${OTHER()}` : one.k === "rem" ? (one.tab === me.toLowerCase() ? "Przypomnę Ci" : one.tab === "wspolne" ? "Przypomnę Wam obojgu" : `Przypomnę ${sayDat(one.tab)}`) + (one.date ? ` ${onDay(one.date)}` : "") + " ✓" : `Dodano · ${where}`, refs.length ? { label:"Cofnij", fn:() => { refs.forEach(r => deleteDoc(r).catch(() => {})); toast("Cofnięto"); } } : null);
 }
 /* Android: „Udostępnij → Nasz Dom” przekazuje tekst (np. SMS od InPostu). Nic nie dodaje się bez dotknięcia „Dodaj”. */
 let shared = "";
 { const q = new URLSearchParams(location.search); if (q.has("text") || q.has("title") || q.has("url")) { shared = [q.get("title"), q.get("text"), q.get("url")].filter(Boolean).join(" ").slice(0, 1500); history.replaceState(null, "", location.pathname + location.hash); } }
 
+/* =================== NAGRYWANIE ===================
+   iPhone: w aplikacji dodanej do ekranu początkowego rozpoznawanie mowy Apple nie działa (WebKit 225298), więc przycisk milczał.
+   Dlatego nagrywamy sami, a na tekst zamienia Groq (Whisper) tym samym darmowym kluczem co Pomocnik AI. Bez klucza zostaje mikrofon na klawiaturze. */
+const STT_URL = "https://api.groq.com/openai/v1/audio/transcriptions", STT = ["whisper-large-v3-turbo", "whisper-large-v3"];
+const useTape = () => !!aiKey && navigator.onLine && !!(window.MediaRecorder && navigator.mediaDevices?.getUserMedia) && (isIOS || !SR || micBad);
+const KB_MIC = "Możesz też dotknąć pola i użyć 🎤 na klawiaturze.";
+/* Z ciszy Whisper potrafi „usłyszeć” napisy z filmów albo samą podpowiedź. Takie coś odrzucamy. */
+const sttClean = s => { const t = String(s || "").replace(/\s+/g, " ").trim(); return /amara\.org|napisy (?:stworzone|wykona)|dzi[ęe]kuj[ęe] za (?:obejrzenie|uwag)|subskryb|^(?:maciek, natalka, diego, paczkomat|dzi[ęe]kuj[ęe])[.!]?$/iu.test(t) ? "" : t.replace(/[.!…]+$/u, "").slice(0, 600); };
+async function transcribe(blob, ext){
+  let last = { status:429 };
+  for (const model of STT) {
+    if ((aiRest[model] || 0) > Date.now()) continue;
+    const d = new FormData(); [["model", model], ["language", "pl"], ["temperature", "0"], ["prompt", "Maciek, Natalka, Diego, paczkomat."]].forEach(([k, v]) => d.append(k, v)); d.append("file", blob, "mowa." + ext);
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try {
+      const r = await fetch(STT_URL, { method:"POST", body:d, signal:c.signal, referrerPolicy:"no-referrer", credentials:"omit", headers:{ Authorization:`Bearer ${aiKey}` } });
+      if (r.ok) return sttClean((await r.json()).text);
+      last = { status:r.status };
+      if (r.status === 429) aiRest[model] = Date.now() + Math.min(Math.max(await aiWait(r), 6e4), 216e5);
+      else if (r.status === 401 || r.status === 403) break;
+    } finally { clearTimeout(t); }
+  }
+  throw last;
+}
+function tapeStart(){
+  // Pierwszy raz mówimy otwarcie, dokąd idzie nagranie, i czekamy na drugie dotknięcie
+  if (!localStorage.getItem("micOk")) { localStorage.setItem("micOk", "1"); micUI(false, "Głos na tekst zamieni tu Groq (ta sama firma co Pomocnik AI), więc nie mów kodów ani haseł. Dotknij mikrofonu jeszcze raz i mów."); return; }
+  const f = $("#sayIn"), base = f.value.trim(), job = rec = {}, parts = [];
+  let stream, mr, ac, timer, dead = false;
+  f.blur(); micUI(true, "Zaraz słucham…");
+  try { const AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); ac.resume().catch(() => {}); } catch {}   // iPhone pozwala na to tylko w chwili dotknięcia
+  const free = () => { clearInterval(timer); stream?.getTracks().forEach(t => t.stop()); ac?.close().catch(() => {}); ac = null; };
+  const stop = (on, t) => { if (rec === job) rec = null; micUI(on, t); };
+  job.cancel = () => { dead = true; try { if (mr?.state === "recording") mr.stop(); } catch {} free(); };
+  const fail = t => { if (rec !== job) return; job.cancel(); stop(false, t); };
+  job.done = () => {
+    if (!mr) { job.cancel(); stop(false, ""); return; }
+    if (mr.state !== "recording") return;   // tekst już się zapisuje
+    micUI(true, "Zapisuję tekst…"); mr.stop(); free();
+  };
+  const send = async () => {
+    if (dead || rec !== job) return;
+    const type = mr.mimeType || parts[0]?.type || "audio/mp4", ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
+    try {
+      if (!parts.length) throw {};
+      const t = await transcribe(new Blob(parts, { type }), ext); if (rec !== job) return;
+      if (!t) return stop(false, "Nic nie usłyszałem. Dotknij mikrofonu i powiedz jeszcze raz.");
+      f.value = (base ? base + " " : "") + t; aiHit = null; grow(f); stop(false, "Sprawdź i dotknij Dodaj. Mikrofonem możesz dopowiedzieć resztę."); drawSay(); aiPlan();
+    } catch (x) {
+      if (rec !== job) return;
+      stop(false, (x?.status === 401 || x?.status === 403 ? "Groq odrzucił klucz. Sprawdź Pomocnika AI w Ustawieniach. " : x?.status === 429 ? "Limit mowy na teraz się wyczerpał. " : "Nie udało się zamienić mowy na tekst. ") + KB_MIC);
+    }
+  };
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(s => {
+    stream = s; if (rec !== job) { free(); return; }
+    mr = new MediaRecorder(s); mr.ondataavailable = e => { if (e.data.size) parts.push(e.data); }; mr.onstop = send; mr.start();
+    micUI(true, "Słucham… Gdy skończysz, chwilę pomilcz albo dotknij mikrofonu.");
+    let an, buf, ticks = 0, quiet = 0, spoke = false;
+    try { an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(s).connect(an); buf = new Uint8Array(an.fftSize); } catch { an = null; }
+    timer = setInterval(() => {   // co 0,1 s: czy jeszcze mówisz
+      ticks++; const live = an && ac?.state === "running";
+      if (live) { an.getByteTimeDomainData(buf); let sum = 0; for (const x of buf) sum += (x - 128) ** 2; if (Math.sqrt(sum / buf.length) / 128 > .025) { spoke = true; quiet = 0; } else quiet++; }
+      if ((spoke && quiet >= 18) || ticks >= 150) job.done();   // najdłużej 15 s; pomiar głośności bywa zawodny, więc ciszę ocenia dopiero Groq
+    }, 100);
+  }).catch(x => fail((x?.name === "NotAllowedError" ? "Brak zgody na mikrofon. Włącz: Ustawienia iPhone’a → Aplikacje → Safari → Mikrofon. " : "Nie mogę włączyć mikrofonu. ") + KB_MIC));
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && rec?.cancel) micOff(); });
 /* =================== PRZYPOMNIENIA: wyskakują wskazanej osobie po otwarciu aplikacji =================== */
 let rems = [], remLater = new Set(), remFresh = new Set(), remNow = [];
 const REM_TO = { natalka:["Natalka"], maciek:["Maciek"], wspolne:["Natalka","Maciek"] };
@@ -3091,11 +3182,16 @@ const nowKey = () => { const n = new Date(); return `${today()} ${pad(n.getHours
 const remWait = r => !!r.from && `${r.from} ${r.ftime || "00:00"}` > nowKey();                       // jeszcze nie pora
 const remPick = () => rems.filter(r => (REM_TO[r.to] || []).includes(me) && !r.seen?.[me] && !remLater.has(r.id) && !remFresh.has(r.id) && !remWait(r)).sort((a, b) => (toDate(a.createdAt) || 0) - (toDate(b.createdAt) || 0));
 const dayTxt = s => { const n = Math.round((parseDs(s) - parseDs(today())) / 864e5); return Math.abs(n) < 2 ? relDay(s) : `${WD[parseDs(s).getDay()]} ${fmtD(s).slice(0,5)}`; };
+/* Ten sam dzień w zdaniu: „w środę 30.12” i „do środy 30.12” (dziś, jutro i wczoraj bez przyimka) */
+const DAY_W = ["w niedzielę","w poniedziałek","we wtorek","w środę","w czwartek","w piątek","w sobotę"], DAY_DO = ["niedzieli","poniedziałku","wtorku","środy","czwartku","piątku","soboty"];
+const dayNear = s => Math.abs(Math.round((parseDs(s) - parseDs(today())) / 864e5)) < 2;
+const onDay = s => dayNear(s) ? relDay(s).toLowerCase() : `${DAY_W[parseDs(s).getDay()]} ${fmtD(s).slice(0,5)}`;
+const tillDay = s => `${DAY_DO[parseDs(s).getDay()]} ${fmtD(s).slice(0,5)}`;
 const remDay = r => r.day ? `${dayTxt(r.day)}${r.dtime ? ", " + r.dtime : ""}` : r.dtime || "";
 const low = s => s ? s[0].toLowerCase() + s.slice(1) : "";
 /* „o paczce” od razu pokazuje tę paczkę, a „o jutrzejszym wyjściu” to, co jutro jest w kalendarzu */
 function remInfo(r){
-  if (PKG.test(r.text)) return openPk().filter(p => !isLate(p)).slice(0, 3).map(p => ["📦", (p.desc || "Paczka") + (p.due ? ` · do odbioru ${p.due <= addDays(today(), 1) ? relDay(p.due).toLowerCase() : "do " + dayTxt(p.due)}${p.dueTime ? " do " + p.dueTime : ""}` : "")]);
+  if (PKG.test(r.text)) return openPk().filter(p => !isLate(p)).slice(0, 3).map(p => ["📦", (p.desc || "Paczka") + (p.due ? ` · do odbioru ${p.due <= addDays(today(), 1) ? relDay(p.due).toLowerCase() : "do " + tillDay(p.due)}${p.dueTime ? " do " + p.dueTime : ""}` : "")]);
   if (!r.day) return [];
   const ws = r.text.toLowerCase().split(/[\s,.()]+/).filter(w => w.length > 3).map(stemOf), all = /wyj(?:ś|s)ci|wizy|spotkan|wydarze|plan/iu.test(r.text), of = REM_TO[r.to] || [];
   return evOn(r.day).filter(e => e.cat === "wspolne" || e.cat === "diego" || of.some(n => n.toLowerCase() === e.cat)).filter(e => all || ws.some(w => e.title.toLowerCase().includes(w))).slice(0, 3).map(e => ["📅", `${e.time ? e.time + " " : ""}${e.title}`]);
@@ -3117,7 +3213,7 @@ $("#reLater").addEventListener("click", () => { remClose(false); toast("Pokażę
 /* Lista na górze zakładki: co czeka i czy ta osoba już widziała */
 function remBar(t){
   const now = Date.now(), l = rems.filter(r => r.to === t && (REM_TO[t] || []).some(n => !r.seen?.[n] || now - r.seen[n] < 864e5)).sort((a, b) => (toDate(b.createdAt) || 0) - (toDate(a.createdAt) || 0)); if (!l.length) return "";
-  const st = r => { if (remWait(r)) return `Pokaże się: ${dayTxt(r.from).toLowerCase()}${r.ftime ? " od " + r.ftime : ""}`;
+  const st = r => { if (remWait(r)) return `Pokaże się: ${onDay(r.from)}${r.ftime ? " od " + r.ftime : ""}`;
     return REM_TO[t].map(n => { const s = r.seen?.[n], d = s && new Date(s); return s ? `✓ ${n} ${n === "Natalka" ? "widziała" : "widział"} (${ds(d) === today() ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : "wczoraj"})` : n === me ? "Zobaczysz przy następnym otwarciu" : `${n} jeszcze nie ${n === "Natalka" ? "widziała" : "widział"}`; }).join(" · "); };
   return `<section class="re-bar"><h4>🔔 Przypomnienia</h4>${l.map(r => { const d = remDay(r); return `<div class="re-r"><span><b>${esc(r.text)}${d ? ` <em>${esc(low(d))}</em>` : ""}</b><small>${st(r)}</small></span><button data-rem="${esc(r.id)}" aria-label="Usuń przypomnienie">✕</button></div>`; }).join("")}</section>`;
 }
@@ -3606,18 +3702,19 @@ $("#avFile").addEventListener("change", async e => {
     const m = Math.min(img.naturalWidth, img.naturalHeight);
     c.getContext("2d").drawImage(img, (img.naturalWidth-m)/2, (img.naturalHeight-m)/2, m, m, 0, 0, S, S);
     URL.revokeObjectURL(url);
-    await setDoc(doc(db,"profiles",me), { avatar: c.toDataURL("image/jpeg", .85), updatedAt: serverTimestamp() }, { merge:true });
+    setDoc(doc(db,"profiles",me), { avatar: c.toDataURL("image/jpeg", .85), updatedAt: serverTimestamp() }, { merge:true }).catch(() => toast("Nie udało się zapisać zdjęcia"));
     toast("Zdjęcie zmienione");
   } catch { toast("Nie udało się wczytać zdjęcia"); }
 });
-$("#avDel").addEventListener("click", async () => {
-  await setDoc(doc(db,"profiles",me), { avatar:"" }, { merge:true }).catch(() => {}); toast("Usunięto zdjęcie");
+$("#avDel").addEventListener("click", () => {
+  setDoc(doc(db,"profiles",me), { avatar:"" }, { merge:true }).catch(() => toast("Nie udało się zapisać")); toast("Usunięto zdjęcie");
 });
 /* --- piosenka --- */
 $("#songPick").addEventListener("click", () => $("#songFile").click());
 $("#songFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > 15 * 1048576) { toast("Plik jest za duży (maks. 15 MB)"); return; }
+  if (!needNet()) return;
   $("#songPick").disabled = true;
   try { await uploadSong(f); toast("Piosenka zapisana na Twoim profilu ♪"); setTimeout(renderSettings, 300); }
   catch (e) { console.error(e); toast("Nie udało się wysłać pliku"); }
@@ -3638,8 +3735,8 @@ $("#songDel").addEventListener("click", async () => {
   if (!await confirmDlg("Usunąć piosenkę?", "Plik zostanie usunięty z tego telefonu.")) return;
   if (playing?.kind === "song") stopAudio();
   const n = profiles[me]?.song?.chunks || 0;
-  for (let i = 0; i < n; i++) await deleteDoc(doc(db,"songs",`${me}_${i}`)).catch(() => {});
-  await setDoc(doc(db,"profiles",me), { song: null }, { merge:true }).catch(() => {});
+  for (let i = 0; i < n; i++) deleteDoc(doc(db,"songs",`${me}_${i}`)).catch(() => {});
+  setDoc(doc(db,"profiles",me), { song: null }, { merge:true }).catch(() => toast("Nie udało się zapisać"));
   await songPut(me, null).catch(() => {}); setTimeout(renderSettings, 300); toast("Usunięto piosenkę");
 });
 
@@ -3650,6 +3747,11 @@ const revive = it => { const { id, ...r } = it;
   ["createdAt","updatedAt","doneAt"].forEach(k => r[k] = typeof r[k] === "number" ? Timestamp.fromMillis(r[k]) : null); return r; };
 
 /* --- Kosz --- */
+function undoDelete(colName, copy){        // „Cofnij”: wpis wraca i znika z Kosza
+  setDoc(doc(db,colName,copy.id), revive(copy)).catch(() => toast("Nie udało się przywrócić"));
+  deleteDoc(doc(db,"trash",`${colName}_${copy.id}`)).catch(() => {});
+  toast("Przywrócono ✓");
+}
 function toTrash(colName, copy){
   setDoc(doc(db,"trash",`${colName}_${copy.id}`), { col: colName, data: JSON.stringify(copy), title: copy.title || "",
          deletedAt: serverTimestamp(), deletedBy: me }).catch(() => {});
@@ -3661,17 +3763,20 @@ async function loadTrash(){
     $("#trLinkSub").textContent = list.length ? `${list.length} ${list.length===1?"pozycja":"pozycji"} do przywrócenia` : "Kosz jest pusty";
     $("#trashList").innerHTML = list.length ? list.map(t => `
       <div class="bk-row"><div style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.title)}</b>
-      <small>${t.col === "events" ? "Kalendarz" : (TABS[JSON.parse(t.data).tab]?.name || "Wpis")} · usunął(a) ${esc(t.deletedBy||"?")}, ${fmtWhen(toDate(t.deletedAt))}</small></div>
+      <small>${t.col === "events" ? "Kalendarz" : (TABS[JSON.parse(t.data).tab]?.name || "Wpis")} · ${byName(t.deletedBy, "usunął", "usunęła")} ${esc(t.deletedBy||"?")}, ${fmtWhen(toDate(t.deletedAt))}</small></div>
       <button data-tr="${esc(t.id)}">Przywróć</button></div>`).join("") : '<p class="desc" style="margin:0">Kosz jest pusty.</p>';
   } catch { $("#trashList").innerHTML = '<p class="desc">Nie udało się wczytać kosza.</p>'; }
 }
 $("#trashList").addEventListener("click", async e => {
-  const b = e.target.closest("[data-tr]"); if (!b) return;
-  const s = await getDoc(doc(db,"trash",b.dataset.tr)); if (!s.exists()) return;
-  const t = s.data(), data = JSON.parse(t.data);
-  await setDoc(doc(db, t.col, data.id), revive(data));
-  await deleteDoc(doc(db,"trash",b.dataset.tr));
-  toast("Przywrócono ✓"); loadTrash();
+  const b = e.target.closest("[data-tr]"); if (!b || b.disabled) return;
+  b.disabled = true;
+  try {
+    const s = await getDoc(doc(db,"trash",b.dataset.tr)); if (!s.exists()) return;
+    const t = s.data(), data = JSON.parse(t.data), w = writeBatch(db);      // jednym zapisem: nic nie zostanie w połowie
+    w.set(doc(db, t.col, data.id), revive(data)); w.delete(doc(db,"trash",b.dataset.tr));
+    w.commit().catch(() => toast("Nie udało się przywrócić"));
+    toast("Przywrócono ✓"); loadTrash();
+  } catch (x) { console.warn(x); b.disabled = false; toast("Nie udało się przywrócić"); }
 });
 
 async function writeBackup(id){
@@ -3762,18 +3867,19 @@ async function previewBackup(id){
   $("#bkBody").innerHTML = h;
 }
 $("#bkBody").addEventListener("click", async e => {
-  const b = e.target.closest("[data-bkr]"); if (!b) return;
+  const b = e.target.closest("[data-bkr]"); if (!b || !needNet()) return;
   closeSheets();
   const s = await getDoc(doc(db,"backups",b.dataset.bkr));
   if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bkr), s.data().events ? JSON.parse(s.data().events) : null, s.data().extra ? JSON.parse(s.data().extra) : null);
 });
 $("#bkList").addEventListener("click", async e => {
   const v = e.target.closest("[data-bkv]"); if (v) { previewBackup(v.dataset.bkv); return; }
-  const b = e.target.closest("[data-bk]"); if (!b) return;
+  const b = e.target.closest("[data-bk]"); if (!b || !needNet()) return;
   const s = await getDoc(doc(db,"backups",b.dataset.bk));
   if (s.exists()) restore(JSON.parse(s.data().data), bkLabel(b.dataset.bk), s.data().events ? JSON.parse(s.data().events) : null, s.data().extra ? JSON.parse(s.data().extra) : null);
 });
 $("#bkNow").addEventListener("click", async () => {
+  if (!needNet()) return;
   const d = new Date();
   try { await writeBackup(`${today()}_${pad(d.getHours())}${pad(d.getMinutes())}`); toast("Kopia zrobiona ✓"); loadBackups(); }
   catch { toast("Nie udało się zrobić kopii"); }
@@ -3890,6 +3996,7 @@ $("#gfUp").addEventListener("click", () => $("#gfFile").click());
 $("#gfFile").addEventListener("change", async e => {
   let f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > 25 * 1048576) { toast("Plik jest za duży (maks. 25 MB)"); return; }
+  if (!needNet()) return;
   $("#gfUp").disabled = true;
   try {
     f = await shrinkImage(f);
@@ -3910,7 +4017,7 @@ $("#gfFile").addEventListener("change", async e => {
 $("#gfDel").addEventListener("click", async () => {
   if (!fileMeta || !await confirmDlg("Usunąć grafik?", "Plik zniknie u was obojga.")) return;
   const n = fileMeta.chunks;
-  await deleteDoc(doc(db,"files","grafik")).catch(() => {});
+  deleteDoc(doc(db,"files","grafik")).catch(() => toast("Nie udało się usunąć"));
   for (let i = 0; i < n; i++) deleteDoc(doc(db,"fileChunks",`grafik_${i}`)).catch(() => {});
   songPut("file:grafik", null).catch(() => {});
   toast("Usunięto grafik");
@@ -3936,9 +4043,9 @@ async function showFile(name, sub, type, load){
   const v = $("#viewer"), body = $("#vBody");
   $("#vName").textContent = name; $("#vSub").textContent = sub;
   body.innerHTML = '<div class="loader" style="border-top-color:#fff;border-color:rgba(255,255,255,.2)"></div>';
-  v.classList.add("show"); history.pushState({ viewer:1 }, "");
+  v.classList.add("show");
   vZoom = 1; setZoom(1);
-  const f = await load();
+  let f = null; try { f = await load(); } catch (x) { console.warn(x); }     // bez internetu pobranie rzuca błędem
   if (!f) { body.innerHTML = '<p class="v-msg">Nie udało się pobrać pliku. Sprawdź internet.</p>'; return; }
   if (vUrl) URL.revokeObjectURL(vUrl); vUrl = URL.createObjectURL(f.blob);
   const t = type || f.blob.type || "";
@@ -3976,11 +4083,7 @@ function setZoom(z){
   $("#vBody").style.setProperty("--z", vZoom);
   $("#vZoomTxt").textContent = Math.round(vZoom * 100) + "%";
 }
-function closeViewer(fromPop){
-  const v = $("#viewer"); if (!v.classList.contains("show")) return;
-  v.classList.remove("show");
-  if (!fromPop && history.state?.viewer) history.back();
-}
+function closeViewer(){ $("#viewer").classList.remove("show"); }
 $("#vClose").addEventListener("click", () => closeViewer());
 $("#vIn").addEventListener("click", () => setZoom(vZoom + .5));
 $("#vOut").addEventListener("click", () => setZoom(vZoom - .5));
@@ -3990,7 +4093,6 @@ $("#vBody").addEventListener("click", e => {
   if (Date.now() - lastTap < 300) setZoom(vZoom > 1 ? 1 : 2.5);
   lastTap = Date.now();
 });
-window.addEventListener("popstate", () => closeViewer(true));
 
 /* =================== PACZKI DO ODBIORU =================== */
 let packages = [], unsubPkg = null, showPicked = false, pkgDraft = null;
@@ -4018,7 +4120,7 @@ function paintPkgBtn(){
   b.setAttribute("aria-label", n ? `Paczki do odbioru: ${n}` : "Paczki — wszystkie odebrane");
 }
 /* --- przypomnienie na środku ekranu: paczki z terminem dziś albo jutro, przy każdym otwarciu aplikacji --- */
-const urgentPk = () => openPk().filter(p => p.due && !isLate(p) && (p.dueTime ? dueAt(p) - Date.now() <= 864e5 : p.due <= ds(new Date(Date.now() + 864e5))));
+const urgentPk = () => openPk().filter(p => p.due && !isLate(p) && (p.dueTime ? dueAt(p) - Date.now() <= 864e5 : p.due <= addDays(today(), 1)));
 let paWait = false, paSince = 0, paTimer = 0, paLeft = 0, paStart = 0, paOne = null, hiddenAt = 0;
 function askUrgent(){ paWait = true; paSince = performance.now(); clearTimeout(paTimer); paTimer = setTimeout(tryUrgent, 700); }
 function tryUrgent(){
@@ -4068,7 +4170,7 @@ $("#pkAlert").addEventListener("click", e => {
     if (p && (p.img || p.file)) viewPkg(p); else { renderPkgList(); openLayer("#pkgSheet"); }
   } else if (e.target.closest("#paGot")) {
     const p = paOne; closeUrgent();
-    if (p) updateDoc(doc(db,"packages",p.id), { picked:true, pickedBy:me, pickedAt:serverTimestamp() }).then(() => toast("Paczka odebrana ✓")).catch(() => toast("Nie udało się zapisać"));
+    if (p) { updateDoc(doc(db,"packages",p.id), { picked:true, pickedBy:me, pickedAt:serverTimestamp() }).catch(() => toast("Nie udało się zapisać")); toast("Paczka odebrana ✓"); }
   } else if (e.target.closest("#paClose") || e.target === e.currentTarget) closeUrgent();
 });
 document.addEventListener("visibilitychange", () => {
@@ -4086,7 +4188,7 @@ function pkgCard(p, done){
   return `<div class="pk ${!done && p.due && isLate(p) ? "late" : ""}">
     <button class="pk-th" data-pkv="${p.id}" aria-label="Pokaż zdjęcie">${th}</button>
     <div class="pk-b"><b>${esc(p.desc || "Paczka")}</b>${done ? "" : dueChip(p)}
-      <small>${done ? `Odebrał(a): ${esc(p.pickedBy||"")}, ${fmtWhen(toDate(p.pickedAt))}` : `Dodał(a): ${esc(p.createdBy||"")}, ${fmtWhen(toDate(p.createdAt))}`}</small></div>
+      <small>${done ? `${byName(p.pickedBy, "Odebrał", "Odebrała")} ${esc(p.pickedBy||"?")} · ${fmtWhen(toDate(p.pickedAt))}` : `${byName(p.createdBy, "Dodał", "Dodała")} ${esc(p.createdBy||"?")} · ${fmtWhen(toDate(p.createdAt))}`}</small></div>
     ${done ? `<div class="pk-acts"><button class="pk-rs" data-pkr="${p.id}">↩ Przywróć paczkę</button><button class="pk-del" data-pkd="${p.id}">Usuń z historii</button></div>`
            : `<div class="pk-acts"><button class="pk-ok" data-pko="${p.id}">✓ Odebrana</button><button class="pk-del" data-pkd="${p.id}">Usuń</button></div>`}
   </div>`;
@@ -4164,7 +4266,7 @@ $("#pkgBody").addEventListener("click", async e => {
     toast("Paczka odebrana ✓"); return; }
   const del = e.target.closest("[data-pkd]");
   if (del) { const p = packages.find(x => x.id === del.dataset.pkd);
-    if (p && await confirmDlg("CZY NA PEWNO CHCESZ USUNĄĆ PACZKĘ?", `„${p.desc || "Paczka"}”`, "TAK", "NIE")) removePkg(p);
+    if (p && await confirmDlg("CZY NA PEWNO CHCESZ USUNĄĆ PACZKĘ?", `„${p.desc || "Paczka"}”`, "TAK", "NIE")) { removePkg(p); toast("Usunięto paczkę"); }
     return; }
   const rs = e.target.closest("[data-pkr]");
   if (rs) { updateDoc(doc(db,"packages",rs.dataset.pkr), { picked:false, pickedBy:null, pickedAt:null }).catch(() => toast("Nie udało się zapisać"));
@@ -4192,9 +4294,11 @@ async function savePkg(){
     if (isLate(d)) { toast("Ten termin już minął"); return; } }
   else d.due = d.dueTime = "";
   if (d.edit) {
-    updateDoc(doc(db,"packages",d.edit), { due:d.due, dueTime:d.dueTime || "" }).then(() => toast("Zapisano termin ✓")).catch(() => toast("Nie udało się zapisać"));
+    updateDoc(doc(db,"packages",d.edit), { due:d.due, dueTime:d.dueTime || "" }).catch(() => toast("Nie udało się zapisać"));
+    toast("Zapisano termin ✓");
     pkgDraft = null; renderPkgList(); return;
   }
+  if (d.file && !d.preview && !needNet()) return;
   const btn = $("#pkgBody [data-pk=save]"); btn.disabled = true; btn.textContent = "Zapisywanie…";
   try {
     const ref = doc(collection(db,"packages"));
@@ -4204,15 +4308,15 @@ async function savePkg(){
       for (let i = 0; i < n; i++) await setDoc(doc(db,"pkgChunks",`${id}_${i}`), { id, i, data: Bytes.fromUint8Array(buf.subarray(i*CHUNK, (i+1)*CHUNK)) });
       file = { name: d.file.name, type: d.file.type || "application/pdf", chunks: n, size: buf.length };
     }
-    await setDoc(ref, { desc: d.desc, img: d.preview || null, file, due: d.due, dueTime: d.dueTime || "", picked:false,
+    const put = setDoc(ref, { desc: d.desc, img: d.preview || null, file, due: d.due, dueTime: d.dueTime || "", picked:false,
                         createdBy: me, createdAt: serverTimestamp() });
+    if (file) await put; else put.catch(() => toast("Nie udało się zapisać paczki"));
     toast("Paczka dodana 📦"); pkgDraft = null; renderPkgList();
   } catch (err) { console.error(err); toast("Nie udało się zapisać paczki"); btn.disabled = false; btn.textContent = "Zapisz paczkę"; }
 }
-async function removePkg(p){
-  await deleteDoc(doc(db,"packages",p.id)).catch(() => {});
+function removePkg(p){        // bez komunikatu: stare odebrane paczki sprzątają się same
+  deleteDoc(doc(db,"packages",p.id)).catch(() => {});
   for (let i = 0; i < (p.file?.chunks || 0); i++) deleteDoc(doc(db,"pkgChunks",`${p.id}_${i}`)).catch(() => {});
-  toast("Usunięto paczkę");
 }
 function viewPkg(p){
   const sub = (p.due ? `Odbiór do ${fmtD(p.due)}${p.dueTime ? ", " + p.dueTime : ""}` : "Termin nieznany") + ` · ${p.createdBy || ""}`;
@@ -4239,7 +4343,7 @@ function startShop(){
 function shopCard(){
   const open = shop.filter(i => !i.done);
   return `<button class="shop-card" data-shop="1"><span class="shop-ico">🛒</span>
-    <span class="gf-txt"><b>LISTA ZAKUPÓW</b><small>${open.length ? open.slice(0,3).map(i => esc(i.name)).join(", ") + (open.length > 3 ? ` i ${open.length-3} więcej` : "") : "Wszystko kupione — dopisz, czego brakuje"}</small></span>
+    <span class="gf-txt"><b>LISTA ZAKUPÓW</b><small>${open.length ? open.slice(0,3).map(i => esc(i.name)).join(", ") + (open.length > 3 ? ` i ${open.length-3} więcej` : "") : "Dopisz, czego brakuje"}</small></span>
     ${open.length ? `<span class="shop-n">${open.length}</span>` : ""}<span class="gf-go" style="background:#fff;color:#0F766E">Otwórz ›</span></button>`;
 }
 function renderShop(){
@@ -4287,7 +4391,7 @@ const EVC = {
   inne:    { n:"Inne",    c:"#0F766E", bg:"#EEF9F7" }
 };
 const EVREP = { "":"Nie", day:"Codziennie", week:"Co tydzień", month:"Co miesiąc", year:"Co rok" };
-let events = [], unsubEv = null, calMonth = new Date(), calSel = null, editingEv = null, evForm = { cat:"wspolne", rep:"", all:true };
+let events = [], unsubEv = null, calMonth = new Date(), calSel = null, calDay = today(), editingEv = null, evForm = { cat:"wspolne", rep:"", all:true };
 calMonth.setDate(1);
 const ds = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseDs = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
@@ -4382,7 +4486,7 @@ function occList(e, from){
   if (n && !e.repeat) return addDays(e.date, n) >= from ? [e.date >= from ? e.date : from] : [];
   if (!e.repeat) return e.date >= from ? [e.date] : [];
   const H = { day:14, week:91, month:365, year:730 }[e.repeat] || 365;   // bez daty końca: pokazujemy najbliższy okres
-  const end = e.until || ds(new Date(parseDs(from).getTime() + H * 864e5)), out = [], a = parseDs(e.date), f = parseDs(from);
+  const end = e.until || addDays(from, H), out = [], a = parseDs(e.date), f = parseDs(from);
   if (n) { const st = startOf(e, from); if (st && st < from) out.push(from); }   // trwające właśnie wydarzenie
   const add = d => { const x = ds(d); if (x > end) return false; if (x >= from && x >= e.date) out.push(x); return out.length < 400; };
   // Skaczemy od razu po terminach, zamiast sprawdzać każdy dzień
@@ -4407,7 +4511,7 @@ function listCard(e, day){
 const fmtD = s => s ? s.split("-").reverse().join(".") : "";
 function repTag(e){ return e.repeat && EVREP[e.repeat] ? `<span class="tag g">↻ ${EVREP[e.repeat].toLowerCase()}${e.until ? " · do " + fmtD(e.until) : ""}</span>` : ""; }
 function dayBlock(day, list, month = false){
-  const d = parseDs(day), t = today(), tm = ds(new Date(Date.now() + 864e5));
+  const d = parseDs(day), t = today(), tm = addDays(t, 1);
   return `<div class="cl-day"><div class="cl-date ${day===t?"today":day===tm?"tom":""}"><b>${d.getDate()}</b><span>${WD3[d.getDay()]}</span>${month ? `<span>${MON3[d.getMonth()]}</span>` : ""}</div>
     <div class="evs">${list.map(e => listCard(e, day)).join("")}</div></div>`;
 }
@@ -4418,7 +4522,7 @@ function renderCalendar(){
   // Każde wystąpienie powtarzającego się wydarzenia osobno — aż do daty „do kiedy”
   const up = evs.flatMap(e => occList(e, t).map(d => ({ e, d })))
                 .sort((a,b) => a.d.localeCompare(b.d) || (a.e.time||"").localeCompare(b.e.time||""));
-  const tm = ds(new Date(Date.now() + 864e5)), wk = ds(new Date(Date.now() + 6 * 864e5));
+  const tm = addDays(today(), 1), wk = addDays(today(), 6);
   const stat = { d: up.filter(x => x.d === t).length, j: up.filter(x => x.d === tm).length, w: up.filter(x => x.d <= wk).length };
   const past = evs.filter(e => !e.repeat && e.date < t).sort((a,b) => b.date.localeCompare(a.date)).slice(0, 30);
   const nEv = new Set(up.map(x => x.e.id)).size;
@@ -4460,6 +4564,10 @@ function renderCalendar(){
 }
 /* KALENDARZYK MIESIĘCZNY (otwierany ikoną w rogu) */
 function renderMonth(){
+  if (calDay !== today()) {                  // minęła północ przy otwartej apce: zaznaczone „dziś” idzie za datą
+    if (calSel === calDay) { calSel = today(); if (ds(calMonth).slice(0,7) === calDay.slice(0,7)) { calMonth = new Date(); calMonth.setDate(1); } }
+    calDay = today();
+  }
   if (!calSel) calSel = today();
   const y = calMonth.getFullYear(), m = calMonth.getMonth(), t = today();
   const first = new Date(y, m, 1), startOff = (first.getDay() + 6) % 7;
@@ -4529,14 +4637,15 @@ $("#monthBody").addEventListener("touchend", e => {
   if (swX === null) return; const dx = e.changedTouches[0].clientX - swX; swX = null;
   if (Math.abs(dx) > 60) { calMonth.setMonth(calMonth.getMonth() + (dx < 0 ? 1 : -1)); renderMonth(); }
 });
-function openEvSheet(ev, day){
+function openEvSheet(ev, day, pre){
   editingEv = ev || null;
+  const v = ev || pre || {};
   $("#evTitle").textContent = ev ? "Edytuj wydarzenie" : "Nowe wydarzenie";
-  $("#eTitle").value = ev?.title || ""; $("#eNote").value = ev?.note || "";
-  $("#eDate").value = ev?.date || day || today(); $("#eTime").value = ev?.time || "";
-  evForm.cat = ev?.cat || (calFilter || "wspolne"); evForm.rep = ev?.repeat || ""; evForm.all = !ev?.time;
-  $("#eUntil").value = ev?.until || ""; untilUI();
-  evForm.range = !!(ev?.end && ev.end > ev.date); $("#eEnd").value = evForm.range ? ev.end : ""; rangeUI();
+  $("#eTitle").value = v.title || ""; $("#eNote").value = v.note || "";
+  $("#eDate").value = v.date || day || today(); $("#eTime").value = v.time || "";
+  evForm.cat = v.cat || (calFilter || "wspolne"); evForm.rep = v.repeat || ""; evForm.all = !v.time;
+  $("#eUntil").value = v.until || ""; untilUI();
+  evForm.range = !!(v.end && v.end > v.date); $("#eEnd").value = evForm.range ? v.end : ""; rangeUI();
   $("#eCat").innerHTML = Object.entries(EVC).map(([k,v]) => `<button type="button" style="--c:${v.c}" class="${k===evForm.cat?"on":""}" data-c="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join("");
   $("#eRep").innerHTML = Object.entries(EVREP).map(([k,v]) => `<button type="button" class="${k===evForm.rep?"on":""}" data-r="${k}">${v}</button>`).join("");
   $("#eAll").classList.toggle("on", evForm.all); $("#eTime").classList.toggle("hidden", evForm.all);
@@ -4614,7 +4723,7 @@ $("#evForm").addEventListener("submit", e => {
   closeSheets();
   calSel = date; const d = parseDs(date); calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
   if (tab !== "kalendarz") setTab("kalendarz");
-  if (editingEv) updateDoc(doc(db,"events",editingEv.id), data).then(() => toast("Zapisano zmiany")).catch(() => toast("Nie udało się zapisać"));
+  if (editingEv) { updateDoc(doc(db,"events",editingEv.id), data).catch(() => toast("Nie udało się zapisać")); toast("Zapisano zmiany"); }
   else { addDoc(collection(db,"events"), { ...data, createdAt: serverTimestamp(), createdBy: me, updatedBy: null }).catch(() => toast("Nie udało się zapisać"));
          toast(`Dodano do listy · ${relDay(date)}`); }
   renderCalendar();
@@ -4651,9 +4760,8 @@ $("#eDelete").addEventListener("click", async () => {
   if (!await confirmDlg("Usunąć wydarzenie?", `„${editingEv.title}” zniknie z kalendarza u was obojga. Przez 30 dni znajdziesz je w Koszu.`)) return;
   const id = editingEv.id, copy = plain(editingEv); closeSheets();
   toTrash("events", copy);
-  deleteDoc(doc(db,"events",id))
-    .then(() => toast("Usunięto", { label:"Cofnij", fn: () => setDoc(doc(db,"events",id), revive(copy)).then(() => toast("Przywrócono")) }))
-    .catch(() => toast("Nie udało się usunąć"));
+  deleteDoc(doc(db,"events",id)).catch(() => toast("Nie udało się usunąć"));
+  toast("Usunięto", { label:"Cofnij", fn: () => undoDelete("events", copy) });
 });
 
 /* =================== POGODA: Warszawa, 5 dni, pasek pod nagłówkiem ===================
@@ -4735,8 +4843,17 @@ window.addEventListener("scroll", () => {
 }, { passive:true });
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "5.11";
+const APP_VERSION = "5.13";
 const CHANGELOG = [
+  { v:"5.13", d:"23.12.2026", t:"Lepiej bez internetu i dopracowane szczegóły", p:[
+    "Bez internetu od razu widać potwierdzenie i „Cofnij”, a paczka zapisuje się bez czekania",
+    "Android: gest „wstecz” zamyka okno zamiast aplikacji. Lista pod oknem już się nie przewija",
+    "Lepsze rozumienie zdań: „paszport Natalki odebrać”, „o północy”, prezenty nie zdradzają niespodzianki",
+    "„Pełny formularz” dostaje rozpisane zdanie: tytuł, dzień, godzinę i osobę",
+    "Drobiazgi: „w piątek 25.12”, „Dodała”, ikonka powiadomienia na Androidzie, odstępy w oknach" ] },
+  { v:"5.12", d:"23.12.2026", t:"Mikrofon na iPhonie", p:[
+    "Czerwony mikrofon działa na iPhonie: nagranie na tekst zamienia Groq (potrzebny włączony Pomocnik AI)",
+    "Bez Pomocnika AI przycisk otwiera klawiaturę i podpowiada jej mikrofon, zamiast nic nie robić" ] },
   { v:"5.11", d:"23.12.2026", t:"Płynne przewijanie", p:[
     "Lista nie skacze przy przewijaniu: nagłówek nie zmienia już rozmiaru",
     "Kalendarz czytelniejszy: godzina nad tytułem, tytuły mają więcej miejsca" ] },
@@ -5135,7 +5252,7 @@ function weddingCard(){
 function weddingSettings(){
   $("#wedDate").value = wedding.date || ""; $("#wedShow").classList.toggle("on", wedding.show !== false);
 }
-$("#wedDate").addEventListener("change", e => setDoc(doc(db,"info","wedding"), { ...wedding, date: e.target.value }).then(() => toast("Zapisano datę ślubu 💍")));
+$("#wedDate").addEventListener("change", e => { setDoc(doc(db,"info","wedding"), { ...wedding, date: e.target.value }).catch(() => toast("Nie udało się zapisać")); toast("Zapisano datę ślubu 💍"); });
 $("#wedRow").addEventListener("click", () => setDoc(doc(db,"info","wedding"), { ...wedding, show: !(wedding.show !== false) }));
 
 /* =================== POWITANIE (na chwilę w podtytule) =================== */
@@ -5244,6 +5361,52 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   $("#sizeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; localStorage.setItem("skala", b.dataset.v); fitScreen(); paint(); }); paint();
 }
 
+/* =================== „WSTECZ” =================== */
+/* Przy otwartym oknie przycisk albo gest „wstecz” zamyka to okno, a nie całą aplikację. iPhone nie ma takiego przycisku.
+   Chrome na Androidzie ma do tego CloseWatcher (na komputerze działa też Esc). Gdzie go brak, na czas okna
+   dokładamy jeden wpis w historii. */
+{
+  const OPEN = ".sheet.show, .dialog.show, .viewer.show, .pk-alert.show, #calView:not(.hidden) .sort-menu";
+  const shown = id => $("#" + id).classList.contains("show");
+  /* Od najwyższej warstwy. Każde okno zamyka się jak swoim „Anuluj” albo „Później”: nic nie zatwierdza się samo. */
+  const closeTop = () => {
+    if (shown("secAlert")) { $("#secAlert").classList.remove("show"); $("#secAlert").setAttribute("aria-hidden","true"); saWhat = null; }   // bez „widziałem”: ostrzeżenie wróci
+    else if (shown("askAlert")) $("#asX").click();
+    else if (shown("dayAlert")) dayClose();
+    else if (shown("remAlert")) $("#reLater").click();
+    else if (shown("sureDlg")) $("#suNo").click();
+    else if (shown("pkAlert")) closeUrgent();
+    else if (shown("viewer")) closeViewer();
+    else if (shown("dlg")) $("#dlgNo").click();
+    else if (shown("pkgSheet") && !$("#pkgBack").classList.contains("hidden")) $("#pkgBack").click();
+    else if (document.querySelector(".sheet.show")) sheetClose();
+    else if (sortOpen) { sortOpen = false; renderCalendar(); }
+  };
+
+  let sync = null;
+  if (window.CloseWatcher) {
+    let watch = null;
+    sync = () => {
+      const open = !!document.querySelector(OPEN);
+      if (open && !watch) { watch = new CloseWatcher(); watch.onclose = () => { watch = null; closeTop(); sync(); }; }
+      else if (!open && watch) { watch.destroy(); watch = null; }
+    };
+  } else {
+    let pushed = false, popping = false, wait = 0;
+    sync = () => {
+      if (popping) return;
+      const open = !!document.querySelector(OPEN);
+      if (open && !pushed) { pushed = true; history.pushState({ okno:1 }, ""); }
+      else if (!open && pushed) { pushed = false; popping = true; history.back(); wait = setTimeout(() => { popping = false; sync(); }, 800); }
+    };
+    addEventListener("popstate", () => {
+      if (popping) { popping = false; clearTimeout(wait); }          // to nasze własne cofnięcie
+      else if (pushed) { pushed = false; closeTop(); }
+      sync();                                                        // coś zostało pod spodem: wpis wraca
+    });
+  }
+  new MutationObserver(sync).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:["class"] });
+}
 /* =================== KONIEC: wszystko wczytane, można startować =================== */
 quickStart();
 </script>
