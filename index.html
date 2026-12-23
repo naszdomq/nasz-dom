@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-58MV2LWv7NQqYFbc70iP6fAgUNF7rMRW8q/t5ZEESxU=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-J3dukrfTqUcv4eE/rLbpZwoV0A2s6msHQj1n39oFalg=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://api.open-meteo.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-58MV2LWv7NQqYFbc70iP6fAgUNF7rMRW8q/t5ZEESxU=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-PIexNUfb5qBjmwEIVTLapQuRghxxbnwqWTwRAgP7fIM=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://api.open-meteo.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Nasz Dom</title>
 <meta name="referrer" content="no-referrer">
@@ -103,12 +103,16 @@ fitScreen();</script>
   .who-btn:active{transform:scale(.97)}
 
   /* ---------- Nagłówek ---------- */
-  header{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(14px + var(--safe-t)) 16px 12px;
+  header{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(14px + var(--safe-t)) 16px 8px;
          transform:translateZ(0);transition:box-shadow .2s}
+  /* Przyklejone zostają tylko radio i tytuł. Wysokość nagłówka nigdy się nie zmienia, więc lista nie skacze. */
+  header.stuck{box-shadow:0 1px 0 var(--line)}
+  .subhead{position:relative;z-index:1;padding:0 16px 10px}
+  .subhead .pbar{margin-top:8px}
   .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(min-content,1fr);align-items:center;gap:10px;padding:0 4px}
   .hrow .head-actions{justify-self:end}
   header h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  header .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .subhead .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* Pasek ONLINE */
   .pbar{display:flex;gap:6px;margin-top:10px;transition:margin .2s}
   .pchip{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:4px 12px 4px 4px;
@@ -122,7 +126,7 @@ fitScreen();</script>
   .pchip b{font-size:13px}
   .pchip small{font-size:11px;color:#5F6472;overflow:hidden;text-overflow:ellipsis;font-weight:600}
   .pchip.on small{color:#15803D;font-weight:800;font-size:10.5px}
-  /* Pogoda: jeden niski pasek, chowa się przy przewijaniu i w Ustawieniach */
+  /* Pogoda: jeden niski pasek, przewija się z listą, nie ma go w Ustawieniach */
   .wx{display:flex;width:100%;margin-top:8px;padding:5px 4px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);color:inherit}
   .wx span{flex:1;min-width:0;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:3px;line-height:1.2;white-space:nowrap}
   .wx small{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--muted)}
@@ -130,12 +134,7 @@ fitScreen();</script>
   .wx b{font-size:13px}
   .wx em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
   .wx.old{opacity:.6}
-  .wx.hidden,header.compact .wx,body[data-tab="ustawienia"] .wx{display:none}
-  header.compact{padding-top:calc(8px + var(--safe-t));padding-bottom:8px;box-shadow:0 1px 0 var(--line)}
-  header.compact h2{font-size:21px}
-  header.compact .sub{display:none}
-  header.compact .pbar{margin-top:8px}
-  header.compact .round-btn,header.compact .me-av .av{width:36px;height:36px}
+  .wx.hidden,body[data-tab="ustawienia"] .wx{display:none}
   header h2{transition:none}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
   .chat{position:fixed;left:0;right:0;bottom:0;z-index:55;max-width:640px;margin:0 auto;height:min(62dvh,560px);background:#ECEEF4;
@@ -151,7 +150,7 @@ fitScreen();</script>
   .quick button{white-space:nowrap;padding:8px 13px;border-radius:999px;background:#F0F1F5;font-size:14px;font-weight:600}
 
   header h2{margin:0;font-size:clamp(22px,7vw,28px);letter-spacing:-.025em;line-height:1.1}
-  header .sub{color:var(--muted);font-size:14px;margin-top:3px}
+  .subhead .sub{color:var(--muted);font-size:14px;margin-top:3px}
   .head-actions{display:flex;align-items:center;gap:8px}
   .sub-row{padding:0 4px;margin-top:2px}
   /* W Kalendarzu kalendarzyk zajmuje miejsce przycisku odświeżania (odświeżysz gestem w dół lub w Ustawieniach) */
@@ -271,6 +270,10 @@ fitScreen();</script>
   .ev::before{content:"";width:5px;align-self:stretch;background:var(--c);border-radius:0 4px 4px 0;flex-shrink:0}
   .ev .tm{width:54px;flex-shrink:0;font-weight:800;font-size:16px;color:var(--c);padding-top:1px}
   .ev .tm small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase}
+  .ev.li .when{font-size:13px;margin-bottom:4px}
+  .ev.li .when em{font-style:normal;font-size:16px;color:var(--c)}
+  .ev.li.fresh .when{padding-right:58px}
+  .ev.li .bd>b{font-size:17px;line-height:1.3}
   .ev .bd{min-width:0;flex:1}
   .ev .bd b{display:block;font-size:16.5px;word-wrap:break-word}
   .ev .bd p{margin:3px 0 0;color:var(--muted);font-size:14px;white-space:pre-wrap}
@@ -292,15 +295,12 @@ fitScreen();</script>
   .cal-btn.show{width:42px;margin-right:0;opacity:1;transform:none;border-width:1.5px;pointer-events:auto;box-shadow:0 3px 10px rgba(13,148,136,.25)}
   .cal-btn .cb-m{background:#0F766E;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;line-height:14px;text-align:center}
   .cal-btn .cb-d{flex:1;display:grid;place-items:center;font-size:19px;font-weight:800;color:#14161F;line-height:1}
-  header.compact .cal-btn{height:36px}
-  header.compact .cal-btn.show{width:36px}
-  header.compact .cal-btn .cb-d{font-size:16px}
   /* Lista kalendarza */
   .cl-month{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:22px 4px 10px;display:flex;align-items:center;gap:10px}
   .cl-month::after{content:"";flex:1;height:1.5px;background:var(--accent-soft)}
   .cl-month:first-child{margin-top:6px}
-  .cl-day{display:flex;gap:12px;margin-bottom:12px}
-  .cl-date{width:58px;flex-shrink:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:center;padding:9px 0 8px;align-self:flex-start}
+  .cl-day{display:flex;gap:10px;margin-bottom:10px}
+  .cl-date{width:52px;flex-shrink:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow);text-align:center;padding:9px 0 8px;align-self:flex-start}
   .cl-date b{display:block;font-size:26px;font-weight:800;line-height:1}
   .cl-date span{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.05em;margin-top:4px}
   .cl-date.today{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.3)}
@@ -331,8 +331,8 @@ fitScreen();</script>
   .until-quick button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   .until-sum{font-size:13.5px;color:var(--accent);font-weight:700;margin-top:10px}
   .cl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
-  .cl-stats div{background:var(--card);border-radius:14px;box-shadow:var(--shadow);text-align:center;padding:9px 4px}
-  .cl-stats b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+  .cl-stats div{display:flex;align-items:baseline;justify-content:center;gap:6px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:8px 4px}
+  .cl-stats b{font-size:19px;font-weight:800;line-height:1.1}
   .cl-stats span{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
   .cl-stats .hot{background:var(--accent);color:#fff}
   .cl-stats .hot span{color:#D1FAF5}
@@ -409,8 +409,6 @@ fitScreen();</script>
   .pkg-btn.has{background:linear-gradient(140deg,#FBBF24,#B45309);color:#fff;box-shadow:0 4px 12px rgba(217,119,6,.35)}
   .pkg-badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--danger);color:#fff;
              font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
-  header.compact .pkg-btn{width:40px;height:40px;border-radius:13px}
-  header.compact .pkg-btn svg{width:21px;height:21px}
   .pkg-btn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px rgba(245,158,11,.5);opacity:0;pointer-events:none}
   .pkg-btn.has::after{animation:pkgRing 2.6s ease-out infinite}
   @keyframes pkgRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
@@ -473,7 +471,7 @@ fitScreen();</script>
   .wed-txt small{display:block;color:#8B80A8;font-size:12.5px;margin-top:4px}
   .wed-txt small::first-letter{text-transform:uppercase}
   .sheet .desc{color:var(--muted);font-size:14px}
-  body[data-tab="ustawienia"] header:not(.compact) h2{font-size:min(25px,6.3vw)}
+  body[data-tab="ustawienia"] header h2{font-size:min(25px,6.3vw)}
   /* Płynne przejście między zakładkami */
   main.fadein{animation:fadeUp .22s ease}
   main.slide-l{animation:slideL .26s cubic-bezier(.2,.8,.2,1)}
@@ -513,8 +511,7 @@ fitScreen();</script>
   /* ---------- 5.0: jedno pole, prośby, plan dnia ---------- */
   .day-btn{margin-left:auto;padding:6px 14px;border-radius:999px;background:var(--card);color:var(--accent);font-size:13px;font-weight:700;box-shadow:var(--shadow);flex-shrink:0;position:relative}
   .day-btn::after{content:"";position:absolute;inset:-8px -6px}
-  header .sub.sub-row{display:flex;align-items:center;overflow:visible;gap:0;min-height:30px}
-  header.compact .sub.sub-row{display:none}
+  .subhead .sub.sub-row{display:flex;align-items:center;overflow:visible;gap:0;min-height:30px}
   .sub-row #hSub{min-width:0;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
   .sub-row .sync-dot{flex-shrink:0}
   #sayIn{min-height:58px;resize:none;font-size:18px;line-height:1.4;overflow-y:auto}
@@ -718,9 +715,9 @@ fitScreen();</script>
   .xmas:not(.inapp) .x-trees{bottom:0}
   .xmas main,.xmas .screen-center{position:relative;z-index:1}
   .xmas header h2,.xmas .screen-center h1{color:#fff}
-  .xmas header .sub,.xmas .screen-center p{color:#C3D3E8}
+  .xmas .subhead .sub,.xmas .screen-center p{color:#C3D3E8}
   .xmas #hSub.greet{color:#FFD88A}
-  .xmas header.compact{box-shadow:0 1px 0 rgba(255,255,255,.1)}
+  .xmas header.stuck{box-shadow:0 1px 0 rgba(255,255,255,.1)}
   .xmas main .section-h,.xmas .done-toggle,.xmas .past-toggle,.xmas .version,.xmas .empty{color:#C3D3E8}
   .xmas .bk-items,.xmas .sheet .section-h,.xmas .sheet .past-toggle{color:var(--muted)}
   .xmas .sheet .bk-items{color:var(--text)}
@@ -780,7 +777,6 @@ fitScreen();</script>
   .radio-toggle{position:relative;width:26px;height:26px;border-radius:50%;background:var(--text);color:#fff;display:grid;place-items:center;flex-shrink:0}
   .radio-toggle::after,.radio-label::after{content:"";position:absolute;inset:-9px 0}.radio-toggle::after{left:-9px}   /* większe pole dotyku */
   .radio-toggle svg{width:12px;height:12px}
-  header.compact .topbar{margin-bottom:6px}
   .radio-pill.on .radio-toggle{background:var(--danger)}
   .radio-label{position:relative;display:flex;align-items:center;gap:6px;padding:0 8px 0 8px;min-width:0;height:26px;font-weight:600;font-size:12.5px}
   .radio-label > svg{width:13px;height:13px}
@@ -988,13 +984,15 @@ fitScreen();</script>
         <button id="meBtn" aria-label="Ustawienia profilu"></button>
       </div>
     </div>
+  </header>
+  <div class="subhead">
     <div class="sub sub-row"><span class="sync-dot" id="syncDot"></span><span id="hSub"></span><button class="day-btn" id="dayBtn">Plan dnia</button></div>
     <div class="pbar">
       <div class="pchip" data-pres="Natalka"></div>
       <div class="pchip" data-pres="Maciek"></div>
     </div>
     <button type="button" class="wx hidden" id="wx"></button>
-  </header>
+  </div>
 
   <main id="tasksView"></main>
 
@@ -4402,16 +4400,15 @@ const passF = e => !calFilter || e.cat === calFilter;
 function listCard(e, day){
   const cat = EVC[e.cat] || EVC.inne;
   const fresh = e.createdBy && e.createdBy !== me && seenAtEnter && (toDate(e.createdAt)?.getTime() || 0) > seenAtEnter;
-  return `<button class="ev ${fresh ? "fresh" : ""}" style="--c:${cat.c};--bg:${cat.bg}" data-ev="${e.id}">${fresh ? `<span class="ev-new">NOWE</span>` : ""}
-    <span class="tm">${e.time ? esc(e.time) : "<small>cały<br>dzień</small>"}</span>
-    <span class="bd"><span class="when">${spanDays(e) && startOf(e, day) && startOf(e, day) < day ? "Trwa teraz" : relDay(day)}</span><b>${esc(e.title)}</b>${e.note ? `<p>${esc(e.note)}</p>` : ""}
+  return `<button class="ev li ${fresh ? "fresh" : ""}" style="--c:${cat.c};--bg:${cat.bg}" data-ev="${e.id}">${fresh ? `<span class="ev-new">NOWE</span>` : ""}
+    <span class="bd"><span class="when">${e.time ? `<em>${esc(e.time)}</em> · ` : ""}${spanDays(e) && startOf(e, day) && startOf(e, day) < day ? "Trwa teraz" : relDay(day)}${e.time ? "" : " · cały dzień"}</span><b>${esc(e.title)}</b>${e.note ? `<p>${esc(e.note)}</p>` : ""}
       <span class="tags">${whoChip(e.cat)}${askChip(e)}${rangeTag(e, day)}${repTag(e)}${byWho(e.createdBy, e.cat)}</span></span></button>`;
 }
 const fmtD = s => s ? s.split("-").reverse().join(".") : "";
 function repTag(e){ return e.repeat && EVREP[e.repeat] ? `<span class="tag g">↻ ${EVREP[e.repeat].toLowerCase()}${e.until ? " · do " + fmtD(e.until) : ""}</span>` : ""; }
-function dayBlock(day, list, cls = ""){
+function dayBlock(day, list, month = false){
   const d = parseDs(day), t = today(), tm = ds(new Date(Date.now() + 864e5));
-  return `<div class="cl-day ${cls}"><div class="cl-date ${day===t?"today":day===tm?"tom":""}"><b>${d.getDate()}</b><span>${WD3[d.getDay()]}</span><span>${MON3[d.getMonth()]}</span></div>
+  return `<div class="cl-day"><div class="cl-date ${day===t?"today":day===tm?"tom":""}"><b>${d.getDate()}</b><span>${WD3[d.getDay()]}</span>${month ? `<span>${MON3[d.getMonth()]}</span>` : ""}</div>
     <div class="evs">${list.map(e => listCard(e, day)).join("")}</div></div>`;
 }
 /* GŁÓWNY WIDOK: lista wydarzeń od najbliższego do najdalszego */
@@ -4456,7 +4453,7 @@ function renderCalendar(){
   if (i < up.length) h += `<button class="btn soft" data-cal="more" style="margin:6px 0 10px">Pokaż dalsze terminy (${up.length - i})</button>`;
   if (past.length) {
     h += `<button class="past-toggle" data-cal="past"><span>Minione (${past.length})</span><span>${showPast ? "Ukryj" : "Pokaż"}</span></button>`;
-    if (showPast) h += `<div class="past">${past.map(e => dayBlock(e.date, [e])).join("")}</div>`;
+    if (showPast) h += `<div class="past">${past.map(e => dayBlock(e.date, [e], true)).join("")}</div>`;
   }
   const cv = $("#calView"); if (cv._h !== h) { cv.innerHTML = h; cv._h = h; }
   if ($("#monthSheet").classList.contains("show")) renderMonth();
@@ -4731,22 +4728,18 @@ document.addEventListener("touchend", () => {
   else { p.style.transition = "all .25s"; p.style.transform = "translateY(-70px)"; p.style.opacity = 0; setTimeout(() => p.style.transition = "", 260); }
 });
 
-/* Kompaktowy nagłówek po przewinięciu — więcej miejsca na listę */
-/* Kompaktowy nagłówek z „histerezą” — nie miga przy lekkim przewijaniu; zmiana raz na klatkę */
-let compactOn = false, scrollTick = false;
+/* Cień pod nagłówkiem po przewinięciu. Tylko cień: nic nie zmienia rozmiaru, więc treść nie skacze. */
+let stuck = false;
 window.addEventListener("scroll", () => {
-  if (scrollTick) return; scrollTick = true;
-  requestAnimationFrame(() => {
-    const y = window.scrollY, want = compactOn ? y > 8 : y > 48;
-    if (want !== compactOn) { compactOn = want; $("header")?.classList.toggle("compact", want); }
-    scrollTick = false;
-  });
+  const s = window.scrollY > 2; if (s !== stuck) { stuck = s; $("header")?.classList.toggle("stuck", s); }
 }, { passive:true });
-
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "5.10";
+const APP_VERSION = "5.11";
 const CHANGELOG = [
+  { v:"5.11", d:"23.12.2026", t:"Płynne przewijanie", p:[
+    "Lista nie skacze przy przewijaniu: nagłówek nie zmienia już rozmiaru",
+    "Kalendarz czytelniejszy: godzina nad tytułem, tytuły mają więcej miejsca" ] },
   { v:"5.10", d:"23.12.2026", t:"Pogoda i dokładniejsze AI", p:[
     "Pogoda dla Warszawy na 5 dni pod nagłówkiem (dane: Open-Meteo.com). Znika przy przewijaniu",
     "Gdy dotkniesz „Dodaj”, zanim AI odpowie, aplikacja chwilę na nie zaczeka",
