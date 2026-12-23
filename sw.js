@@ -1,5 +1,5 @@
 // Nasz Dom: aplikacja otwiera się od razu z pamięci telefonu, a świeżą wersję dociąga w tle.
-const CACHE = "naszdom-v18", SDK = "naszdom-sdk-10.12.2", SDK_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
+const CACHE = "naszdom-v19", SDK = "naszdom-sdk-10.12.2", SDK_URL = "https://www.gstatic.com/firebasejs/10.12.2/";
 const SHELL = ["index.html", "manifest.webmanifest", "config.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache:"reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
