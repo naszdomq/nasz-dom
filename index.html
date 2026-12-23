@@ -2,23 +2,21 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-YdXIYBz5OyGasAsHln52E2LxwpEL9DB0xl3QQCzBYxw=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-ZEicCWiFA1WCsY/kHJ7q0rJDZYzYYBT50v+DWwcmQ8s=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-58MV2LWv7NQqYFbc70iP6fAgUNF7rMRW8q/t5ZEESxU=' 'sha256-M6k7ZZyv/9vaRbTsAWw7TaMpA6Cwz2NRLE+s2c6TWj4=' 'sha256-ldOsP0EVYyOANGE1P48rMgLi/n06R9rCgohnlu1mZVw=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://*.workers.dev https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Nasz Dom</title>
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="only light">
 <script>if (self !== top) { document.documentElement.remove(); throw new Error("ramka"); }
-/* Jednakowa wielkość na każdym telefonie: strona ma zawsze tyle samo punktów szerokości, a telefon dopasowuje skalę.
-   z = o ile sam telefon powiększa strony (ustawienie Chrome), wtedy to odejmujemy */
-window.fitScreen = (z = 1) => {
-  const q = screen, land = /^land/.test(q.orientation?.type || ""), w = (land ? Math.max : Math.min)(q.width, q.height), phone = w < 500 && matchMedia("(pointer:coarse)").matches; let k = 1;
-  try { k = { s:1.12, l:.9 }[localStorage.getItem("size")] || 1; } catch {}
-  const want = Math.round(Math.max(430, w) * k), width = Math.round(want * z), s = Math.ceil(w / width * 1e4) / 1e4, vp = document.querySelector("meta[name=viewport]"), end = ", viewport-fit=cover, interactive-widget=resizes-content";
-  vp.content = phone ? `width=${width}, initial-scale=${s}, minimum-scale=${s}, maximum-scale=${s}${end}` : `width=device-width, initial-scale=1, maximum-scale=1${end}`;
+/* Zwykła wielkość to naturalna skala telefonu, taka jak zawsze. Inną wybiera się w Ustawieniach, osobno na każdym telefonie */
+window.fitScreen = () => {
+  const q = screen, land = /^land/.test(q.orientation?.type || ""), w = (land ? Math.max : Math.min)(q.width, q.height); let k = 0;
+  try { k = { s:1.08, l:.92 }[localStorage.getItem("skala")] || 0; } catch {}
+  const other = k && w < 500 && matchMedia("(pointer:coarse)").matches, width = Math.max(320, Math.round(w * k)), s = Math.ceil(w / width * 1e4) / 1e4, end = ", interactive-widget=resizes-content";
+  document.querySelector("meta[name=viewport]").content = other ? `width=${width}, initial-scale=${s}, minimum-scale=${s}, maximum-scale=${s}, viewport-fit=cover${end}` : `width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1${end}`;
   // iPhone przybliża stronę, gdy litery w polu mają na ekranie mniej niż 16 punktów
-  if (phone && window.CSS?.supports("-webkit-touch-callout", "none")) document.documentElement.style.setProperty("--in", Math.max(16, Math.ceil(160 / s) / 10) + "px");
-  return phone ? want : 0;
+  document.documentElement.style.setProperty("--in", (other && s < 1 && window.CSS?.supports("-webkit-touch-callout", "none") ? Math.ceil(160 / s) / 10 : 16) + "px");
 };
 fitScreen();</script>
 <meta name="theme-color" content="#F4F5F9">
@@ -43,9 +41,7 @@ fitScreen();</script>
   body[data-tab="wspolne"]{--accent:#7C3AED;--accent-soft:#F1EBFE}
   body[data-tab="ustawienia"]{--accent:#334155;--accent-soft:#EEF1F5}
   body[data-tab="kalendarz"]{--accent:#0F766E;--accent-soft:#E0F5F2}
-  /* telefon z większą czcionką systemową nie powiększa samych napisów, bo rozjeżdżał się układ */
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:only light}
-  :where(body *){max-height:99999px}
+  html{color-scheme:only light}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
@@ -125,7 +121,7 @@ fitScreen();</script>
   .pchip .txt{min-width:0;display:flex;flex-direction:column;line-height:1.15;white-space:nowrap;overflow:hidden}
   .pchip b{font-size:13px}
   .pchip small{font-size:11px;color:#5F6472;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-  .pchip.on small{color:#15803D;font-weight:800;font-size:11px}
+  .pchip.on small{color:#15803D;font-weight:800;font-size:10.5px}
   header.compact{padding-top:calc(8px + var(--safe-t));padding-bottom:8px;box-shadow:0 1px 0 var(--line)}
   header.compact h2{font-size:21px}
   header.compact .sub{display:none}
@@ -328,7 +324,7 @@ fitScreen();</script>
   .cl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
   .cl-stats div{background:var(--card);border-radius:14px;box-shadow:var(--shadow);text-align:center;padding:9px 4px}
   .cl-stats b{display:block;font-size:22px;font-weight:800;line-height:1.1}
-  .cl-stats span{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .cl-stats span{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
   .cl-stats .hot{background:var(--accent);color:#fff}
   .cl-stats .hot span{color:#D1FAF5}
   .past-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 6px;color:var(--muted);font-weight:700;font-size:14px;margin-top:10px}
@@ -375,7 +371,7 @@ fitScreen();</script>
   .bk-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .bk-sum div{background:#F4F5F9;border-radius:12px;text-align:center;padding:8px 2px}
   .bk-sum b{display:block;font-size:19px}
-  .bk-sum span{font-size:11px;font-weight:700;color:var(--muted)}
+  .bk-sum span{font-size:10.5px;font-weight:700;color:var(--muted)}
   .bk-items{background:#F7F8FB;border-radius:14px;padding:4px 12px}
   .bk-items div{display:flex;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
   .bk-items div:last-child{border-bottom:0}
@@ -802,7 +798,7 @@ fitScreen();</script>
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;transform:translateZ(0);
       border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + var(--safe-b))}
   nav button{flex:1;min-width:0;height:calc(var(--nav-h) - 12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-             font-size:11px;letter-spacing:-.02em;font-weight:600;color:#5F6472;border-radius:14px;position:relative;white-space:nowrap}
+             font-size:10.5px;letter-spacing:-.01em;font-weight:600;color:#5F6472;border-radius:14px;position:relative;white-space:nowrap}
   nav button.active{color:var(--accent)}
   nav button .pill{padding:4px 12px;border-radius:999px;transition:background .2s}
   nav .badge.cal{background:var(--danger)}
@@ -874,7 +870,6 @@ fitScreen();</script>
     nav button .pill{padding:4px 10px}
     .pk{flex-wrap:wrap}.pk-b{flex-basis:120px}
     .pk-acts{flex-direction:row;width:100%}.pk-acts button{flex:1;height:40px}
-    #hTitle{font-size:22px}
   }
   @media (max-width:340px){.hrow{gap:6px;padding:0}#hTitle{font-size:18px}}
 </style>
@@ -4627,11 +4622,11 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "5.7";
+const APP_VERSION = "5.8";
 const CHANGELOG = [
-  { v:"5.7", d:"23.12.2026", t:"Ta sama wielkość na Androidzie i iPhonie", p:[
-    "Napisy i przyciski są mniejsze i mają tę samą skalę na każdym telefonie",
-    "W Ustawieniach wybierzesz: mniejsze, normalne albo większe napisy",
+  { v:"5.8", d:"23.12.2026", t:"Napisy jak wcześniej", p:[
+    "Wróciła poprzednia wielkość napisów i przycisków",
+    "W Ustawieniach możesz wybrać: mniejsze, normalne albo większe napisy",
     "Klawiatura nie zasłania już pola ani przycisku „Dodaj”",
     "Pola daty i godziny na iPhonie wyglądają jak pozostałe" ] },
   { v:"5.6", d:"23.12.2026", t:"Szybciej, mądrzej i powiadomienia", p:[
@@ -5119,11 +5114,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     root.style.setProperty("--kb", open ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + "px" : "0px"); open ? root.style.setProperty("--vh", h + "px") : root.style.removeProperty("--vh");
   };
   if (vv) { look(); vv.addEventListener("resize", look); vv.addEventListener("scroll", look); document.addEventListener("focusout", () => setTimeout(look, 120)); }
-  // Chrome potrafi dodatkowo powiększać strony. Sprawdzamy to raz i odejmujemy, a gdy się nie uda, wracamy do zwykłej skali
-  let zoom = 1; const real = () => root.clientWidth, check = () => { const want = fitScreen(zoom), a = real(); if (!want || a >= want * .96) return; const z = want / a; fitScreen(z); setTimeout(() => { if (Math.abs(real() - want) < Math.abs(a - want) * .5) zoom = z; else fitScreen(); }, 250); };
-  setTimeout(check, 400); window.addEventListener("orientationchange", () => setTimeout(() => fitScreen(zoom), 60));
-  const paint = () => { const v = localStorage.getItem("size") || "n"; document.querySelectorAll("#sizeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); };
-  $("#sizeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; localStorage.setItem("size", b.dataset.v); fitScreen(zoom); paint(); }); paint();
+  window.addEventListener("orientationchange", () => setTimeout(fitScreen, 60)); localStorage.removeItem("size");
+  const paint = () => { const v = localStorage.getItem("skala") || "n"; document.querySelectorAll("#sizeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.v === v); b.setAttribute("aria-pressed", b.dataset.v === v); }); };
+  $("#sizeSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; localStorage.setItem("skala", b.dataset.v); fitScreen(); paint(); }); paint();
 }
 
 /* =================== KONIEC: wszystko wczytane, można startować =================== */
