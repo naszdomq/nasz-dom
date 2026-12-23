@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-5o7QZTpWDEIwkV0LISvmQtDvqKTtHhbGcJTLvXBPb1c=' 'sha256-xGYFX//OS33klNWz6trA1BvMONV59Riu4xAMimH2kkQ=' 'sha256-u8un6XtPCgqg8MfjvaYwbQRxH3oco34kqVXGpbR6PmE=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-5o7QZTpWDEIwkV0LISvmQtDvqKTtHhbGcJTLvXBPb1c=' 'sha256-xGYFX//OS33klNWz6trA1BvMONV59Riu4xAMimH2kkQ=' 'sha256-FrI1pSCl82HhSNmc723WPVTmZJs/fXGtltM9j71FZzI=' https://www.gstatic.com/firebasejs/ https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; connect-src 'self' data: blob: https://*.googleapis.com https://*.api.radio-browser.info https://get.geojs.io https://ipapi.co https://api.groq.com https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <title>Nasz Dom</title>
 <meta name="referrer" content="no-referrer">
@@ -617,6 +617,35 @@
   .say-m small .who{margin:2px 7px 0 0;vertical-align:middle}.say-m small .who b{display:inline;font-size:13px}
   .say-op.who{display:block;background:none;padding:2px 0 10px 8px;border-radius:0}
   .say-op.who>span{font-size:13px;color:#565C6B;font-weight:600}
+  /* ---------- 5.4: przypomnienia, wybór dnia, pomocnik AI ---------- */
+  .re-i{padding:12px 14px;border-radius:14px;background:var(--t);margin-bottom:8px}
+  .re-i b{display:block;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+  .re-i em{display:block;font-style:normal;font-weight:700;color:var(--c);font-size:15px;margin-top:2px}
+  .re-i small{display:block;font-size:14px;color:#3A3F4E;margin-top:6px;overflow-wrap:anywhere}
+  #reBody{max-height:52vh;overflow-y:auto;overscroll-behavior:contain}
+  #reOk{background:var(--c)}
+  .re-bar{background:#EAECFE;border-radius:20px;padding:12px 8px 8px 16px;margin-bottom:14px;color:#14161F}
+  .re-bar h4{margin:0 0 4px;font-size:14px;color:#3730A3}
+  .re-r{display:flex;align-items:center;gap:8px;padding:4px 0}
+  .re-r span{flex:1;min-width:0}
+  .re-r b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+  .re-r em{font-style:normal;color:#3730A3}
+  .re-r small{display:block;font-size:13px;color:#4B5060;margin-top:1px}
+  .re-r button{width:44px;height:44px;color:#565C6B;flex-shrink:0;text-align:center}
+  .say-q{font-size:13px;color:#3A3F4E;font-weight:600}
+  .say-op .seg{flex-wrap:wrap}
+  .say-op .seg label{position:relative;padding:8px 11px;font-size:13px;font-weight:600;background:#fff;border-radius:999px;border:1.5px solid #E3E5EC;overflow:hidden}
+  .say-op .seg label.on{background:var(--c);border-color:var(--c);color:#fff}
+  .say-op .seg label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  .say-op .seg label input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+  .say-ai{margin:2px 4px 0;font-size:13px;color:#565C6B}.say-ai:empty{display:none}
+  .say-ai button{font-size:13px;font-weight:700;color:var(--accent);padding:10px 8px}
+  .ai-steps{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5}.ai-steps li{margin-bottom:8px}
+  .ai-steps a{color:var(--accent);font-weight:700}
+  .ai-msg{margin:8px 4px;font-size:14px;color:#92400E}.ai-msg:empty{display:none}
+  #aiGo{margin-top:12px}
+  .ai-note{margin-top:16px}
+  #aiState{word-break:normal;line-height:1.45}
   .sec-map{display:block;width:fit-content;margin:6px 0 4px;padding:9px 13px;border-radius:12px;background:#E8F0FE;color:#1A56C4;font-weight:600;text-decoration:none}
   .sec-det{margin-top:4px;font-size:13px;color:#4B5060;line-height:1.45;overflow-wrap:anywhere}
   .gate-link{margin-top:22px;padding:10px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
@@ -1037,6 +1066,11 @@
       <span class="sl-txt"><b>Bezpieczeństwo</b><small id="secSub">Kod, klucz i próby logowania</small></span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
     </button>
+    <button class="card set-link" id="aiOpen">
+      <span class="sl-ico">✨</span>
+      <span class="sl-txt"><b>Pomocnik AI</b><small id="aiSub">Wyłączony. Aplikacja rozumie zdania sama</small></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <button class="card set-link" id="bkOpen">
       <span class="sl-ico">💾</span>
       <span class="sl-txt"><b>Kopie zapasowe</b><small id="bkLinkSub">Automatyczne i ręczne kopie całej bazy</small></span>
@@ -1106,6 +1140,7 @@
       <button type="button" class="say-mic" id="sayMic" aria-label="Mów"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
     <p class="say-hint" id="sayHint" role="status"></p>
     <div id="sayList" aria-live="polite"></div>
+    <p class="say-ai" id="sayAi" role="status"></p>
     <div class="sheet-actions" style="margin-top:14px"><button class="btn accent" type="submit" id="sayGo">Dodaj</button>
     <button class="say-full" type="button" id="sayFull">Pełny formularz</button></div>
   </form>
@@ -1343,6 +1378,25 @@
   <form class="pa-card" id="suForm"><h3 id="suTitle" style="margin:4px 0 4px;font-size:20px"></h3><p class="desc" style="margin:0 0 14px">Wpisz wasz 4-cyfrowy kod.</p>
     <input class="field code-in" id="suPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Kod"><div class="error" id="suErr"></div>
     <button class="btn soft" type="button" id="suNo" style="margin-top:10px">Anuluj</button></form>
+</div>
+<!-- ========== PRZYPOMNIENIE OD DRUGIEJ OSOBY ========== -->
+<div class="pk-alert" id="remAlert" role="alertdialog" aria-labelledby="reTitle" aria-hidden="true">
+  <div class="pa-card" style="--c:#4338CA;--t:#EAECFE"><div class="pa-top"><div class="pa-ico as-ico">🔔</div><h3 id="reTitle"></h3></div>
+    <div class="as-body" id="reBody"></div><div class="pa-acts"><button class="btn soft" id="reLater">Później</button><button class="btn" id="reOk">OK, wiem</button></div></div>
+</div>
+<!-- ========== ARKUSZ: POMOCNIK AI ========== -->
+<div class="sheet" id="aiSheet" role="dialog" aria-modal="true" aria-label="Pomocnik AI">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>Pomocnik AI</h3><button class="sh-x" data-close aria-label="Zamknij"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="desc">Aplikacja sama rozumie zwykłe zdania. Pomocnik sprawdza zdanie drugi raz i proponuje poprawkę, gdy zrozumie je inaczej. Jest darmowy i dobrowolny.</p>
+  <div id="aiSet">
+    <ol class="ai-steps"><li>Otwórz <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> i zaloguj się kontem Google. Karta nie jest potrzebna.</li><li>Dotknij „Create API Key”, wpisz nazwę „Nasz Dom” i skopiuj klucz.</li><li>Wklej go tutaj:</li></ol>
+    <input class="field" id="aiKeyIn" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Klucz Groq">
+    <p class="ai-msg" id="aiMsg" role="status"></p>
+    <button class="btn accent" id="aiGo">Sprawdź i włącz</button>
+  </div>
+  <div id="aiOn" class="hidden"><div class="file-pill" id="aiState" style="margin-bottom:12px"></div><button class="btn danger" id="aiDel">Wyłącz i usuń klucz</button></div>
+  <p class="desc ai-note"><b>Co wychodzi z telefonu:</b> treść wpisywanego zdania, wasze imiona i dzisiejsza data, do firmy Groq w USA. Paczki i kody odbioru nigdy. Groq podaje, że domyślnie nie przechowuje zapytań, a wyjątkiem są awarie i nadużycia (do 30 dni). Klucz leży w waszej prywatnej bazie, nie na GitHubie.</p>
 </div>
 <!-- ========== PLAN DNIA ========== -->
 <div class="pk-alert" id="dayAlert" role="dialog" aria-labelledby="dyHi" aria-hidden="true">
@@ -1757,7 +1811,7 @@ async function selfTest(){
   const out = [];
   try { await T(getDocFromServer(doc(db,"info","wedding"))); out.push({ s:"ok", t:"Wasze telefony mają dostęp do danych" }); }
   catch (x) { out.push(x.code === "permission-denied" ? { s:"bad", t:"Baza jeszcze was nie wpuszcza: nowe reguły nie działają" } : { s:"q", t:"Nie udało się połączyć z bazą" }); }
-  const all = ["items","events","packages","shopping","profiles","backups","info"];
+  const all = ["items","events","packages","shopping","profiles","backups","info","reminders"];
   const rs = await Promise.all(all.map(c => denied("", c, read(c)))), bad = rs.filter(r => r.s === "bad"), q = rs.some(r => r.s === "q");
   out.push(bad.length ? { s:"bad", t:"Obcy może czytać wasze dane! Opublikuj nowe reguły" } : { s: q ? "q" : "ok", t: q ? "Odczyt przez obcego: nie udało się sprawdzić" : "Obcy nie odczyta zadań, kalendarza, paczek ani kopii" });
   out.push(await denied("Obcy niczego nie zmieni ani nie skasuje", "Obcy może zmieniać wasze dane! Opublikuj nowe reguły", () => deleteDoc(doc(strangerDb,"items","kontrola-zabezpieczen"))));
@@ -2042,7 +2096,7 @@ function guardAsk(auto){
 }
 const guardPinForm = focus => { if (!getKey()) return; $("#gForm").classList.remove("hidden"); $("#gUsePin").classList.add("hidden"); if (focus) $("#gPin").focus(); };
 function showGuard(){
-  guardOpen = false; closeSheets(); closeUrgent(); ["#secAlert","#dayAlert","#askAlert","#sureDlg"].forEach(s => $(s).classList.remove("show")); askNow = null; closeViewer();
+  guardOpen = false; closeSheets(); closeUrgent(); ["#secAlert","#dayAlert","#askAlert","#remAlert","#sureDlg"].forEach(s => $(s).classList.remove("show")); askNow = null; closeViewer();
   if (playing?.kind === "song") stopAudio();
   $("#gHello").textContent = `Cześć, ${me}`; $("#gPin").value = ""; $("#gErr").textContent = ""; $("#gForm").classList.add("hidden"); $("#gUsePin").classList.toggle("hidden", !getKey());
   show("scrGuard"); setTimeout(() => { if (!document.hidden) guardAsk(true); }, 350);
@@ -2148,7 +2202,7 @@ function stopSync(){
   if (unsubPkg){ unsubPkg(); unsubPkg = null; } packages = []; paintPkgBtn();
   if (unsubShop){ unsubShop(); unsubShop = null; }
   if (unsubLog){ unsubLog(); unsubLog = null; } if (unsubDev){ unsubDev(); unsubDev = null; }
-  if (unsubEv){ unsubEv(); unsubEv = null; } events = [];
+  if (unsubEv){ unsubEv(); unsubEv = null; } events = []; unsubRem.forEach(f => f()); unsubRem = []; rems = []; learnMap = {}; aiKey = ""; aiMem.clear(); remLater.clear(); remFresh.clear();
   clearInterval(hbTimer);
   items = []; backupChecked = false; loaded = {};
 }
@@ -2230,7 +2284,7 @@ function render(){
     const n = bt === tab ? 0 : src.filter(i => i.createdBy && i.createdBy !== me && (toDate(i.createdAt)?.getTime() || 0) > seen).length;
     badge.textContent = n > 99 ? "99+" : n; badge.classList.toggle("hidden", !n);
   });
-  if (tab === "ustawienia") { setSub("Profil, muzyka, kopie zapasowe"); return; }
+  if (tab === "ustawienia") { setSub("Profil, muzyka, kopie zapasowe"); drawAi(); return; }
   if (tab === "kalendarz") { renderCalendar(); return; }
 
   const mine = items.filter(i => i.tab === tab);
@@ -2242,7 +2296,7 @@ function render(){
 
   setSub(open.length ? `${open.length} do zrobienia` : "Wszystko zrobione");
 
-  let h = tab === "maciek" ? grafikBar() : tab === "wspolne" ? xmasCard() + weddingCard() + shopCard() : "";
+  let h = remBar(tab) + (tab === "maciek" ? grafikBar() : tab === "wspolne" ? xmasCard() + weddingCard() + shopCard() : "");
   h += `<section class="pinned">
       <div class="pinned-h"><span>${ICON.starOn.replace('width="24" height="24"','width="18" height="18"')} NAJWAŻNIEJSZE</span>${pinned.length ? `<b>${pinned.length}</b>` : ""}</div>
       ${pinned.length ? `<div class="list">${pinned.map(card).join("")}</div>`
@@ -2344,7 +2398,7 @@ function openSheet(it){
   if (!it) setTimeout(() => $("#fTitle").focus(), 280);
 }
 function openLayer(sel){ const el = $(sel); el.scrollTop = 0; el.style.transform = ""; $("#overlay").style.opacity = ""; $("#overlay").classList.add("show"); el.classList.add("show"); }
-function closeSheets(){ ["#overlay","#saySheet","#sheet","#codeSheet","#secSheet","#giftSheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); if (rec) micOff(); document.activeElement?.blur(); }
+function closeSheets(){ ["#overlay","#aiSheet","#saySheet","#sheet","#codeSheet","#secSheet","#giftSheet","#backupSheet","#trashSheet","#shopSheet","#radioSheet","#evSheet","#monthSheet","#updSheet","#pkgSheet","#bkSheet","#newsSheet"].forEach(s => $(s).classList.remove("show")); if (rec) micOff(); document.activeElement?.blur(); }
 $("#fab").addEventListener("click", () => openSay());
 $("#overlay").addEventListener("click", () => { pkgDraft = null; closeSheets(); });
 $("#fCat").addEventListener("click", e => {
@@ -2414,7 +2468,7 @@ function takeWhen(s, now){
   else if (cut(wx("w po(?:ł|l)udnie"))) r.time = "12:00";
   if (!r.time && (m = cut(wx(`za (?:(p(?:ó|o)(?:ł|l)|\\d{1,3}|${Object.keys(NUMS).join("|")}) )?(godzin(?:ę|e|y)?|minut(?:ę|e|y)?)`)))) { const mi = /^p/i.test(m[2] || "") ? 30 : num(m[2]) * (/^g/i.test(m[3]) ? 60 : 1), x = new Date(now.getTime() + mi * 6e4); r.time = `${pad(x.getHours())}:${pad(x.getMinutes())}`; day = new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
   // dzień
-  const P = "(?:(do|na|w|we|od|przed) )?", dlOf = x => { if (/^(do|przed)$/i.test(x || "")) r.dl = true; };
+  const P = "(?:(do|na|w|we|od|przed) )?", dlOf = x => { r.pre = (x || "").toLowerCase(); if (/^(do|przed)$/i.test(x || "")) r.dl = true; };
   const mon = x => MONS.findIndex(p => new RegExp(`^(?:${p})$`, "iu").test(x)), MA = MONS.join("|");
   const ymd = (d, mo, y) => { let x = new Date(y || t0.getFullYear(), mo, d); if (x.getDate() !== d) return null; if (!y && x < t0) x = new Date(t0.getFullYear() + 1, mo, d); return x; };
   if (!day && (m = s.match(wx(`(?:od )?(\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(\\d{1,2}) (${MA})(?: (20\\d\\d))?`)))) { const a = ymd(+m[2], mon(m[4]), +m[5] || 0), b = ymd(+m[3], mon(m[4]), +m[5] || 0); if (a && b && b > a) { cut(wx(`(?:od )?(?:\\d{1,2})(?:\\.? ?(?:-|–|do) ?)(?:\\d{1,2}) (?:${MA})(?: (?:20\\d\\d))?`)); day = a; r.end = ds(b); } }
@@ -2429,8 +2483,13 @@ function takeWhen(s, now){
   if (!day && (m = s.match(wx(`od (${DAYS.join("|")}) do (${DAYS.join("|")})`)))) { const di = x => DAYS.findIndex(q => new RegExp(`^${q}$`, "iu").test(x)), a = di(m[2]), b = di(m[3]); if (a >= 0 && b >= 0 && a !== b) { cut(wx(`od (?:${DAYS.join("|")}) do (?:${DAYS.join("|")})`)); day = plusDays(t0, (a - t0.getDay() + 7) % 7 || 7); r.end = ds(plusDays(day, (b - a + 7) % 7)); } }
   for (let i = 0; i < 7 && !day; i++) if (m = cut(wx(P + `(?:(przysz(?:ł|l)(?:y|ą|a|ego|ej)|nast(?:ę|e)pn(?:y|ą|a|ego|ej)|najbli(?:ż|z)sz(?:y|ą|a|ego|ej)|ten|t(?:ę|e)) )?${DAYS[i]}`))) {
     let n = (i - t0.getDay() + 7) % 7 || 7; if (/^(przy|nast)/i.test(m[3] || "") && n < (8 - (t0.getDay() || 7))) n += 7; day = plusDays(t0, n); dlOf(m[2]); }
+  if (!day && (m = cut(wx("(?:do|z|pod) (?:ko(?:ń|n)ca|koniec) (tygodnia|miesi(?:ą|a)ca|roku)")))) { r.dl = true; day = /^t/i.test(m[2]) ? plusDays(t0, (7 - t0.getDay()) % 7) : /^m/i.test(m[2]) ? new Date(t0.getFullYear(), t0.getMonth() + 1, 0) : new Date(t0.getFullYear(), 11, 31); }
   if (!day && (m = cut(wx("(?:na|w) (?:przysz(?:ł|l)(?:y|ym)|nast(?:ę|e)pn(?:y|ym)) (?:tydzie(?:ń|n)|tygodniu)")))) day = plusDays(t0, (8 - t0.getDay()) % 7 || 7);
   if (!day && (m = cut(wx(P + "weekend")))) { day = plusDays(t0, (6 - t0.getDay() + 7) % 7); }
+  if (!day && (m = /(^|\s)(?:(w|we|na|do|przed)\s+)?(wigili\p{L}*|sylwest\p{L}*|walentyn\p{L}*|miko(?:ł|l)ajk\p{L}*|nowy rok|nowego roku|(?:ś|s)wi(?:ę|e)ta)(?=\s|$)/iu.exec(s)) && !(/^(?:ś|s)w/iu.test(m[3]) && !m[2])) {
+    const [mo2, d2] = /^wig/iu.test(m[3]) ? [11, 24] : /^syl/iu.test(m[3]) ? [11, 31] : /^wal/iu.test(m[3]) ? [1, 14] : /^mik/iu.test(m[3]) ? [11, 6] : /^now/iu.test(m[3]) ? [0, 1] : [11, 25];
+    day = new Date(t0.getFullYear(), mo2, d2); if (day < t0) day = new Date(t0.getFullYear() + 1, mo2, d2); if (/^(?:do|przed)$/i.test(m[2] || "")) r.dl = true; if (/^(?:w|we|do)$/i.test(m[2] || "")) s = s.replace(m[0], m[1] + " "); }
+  if (!day && !r.time && !r.rep && (m = /(?:^|\s)(rano|wieczorem|po po(?:ł|l)udniu|w nocy)(?=\s|$)/iu.exec(s))) day = plusDays(t0, /ran/i.test(m[1]) && now.getHours() >= 10 ? 1 : 0);
   if (!day && r.time) { r.auto = true; const [h, mi] = r.time.split(":"); day = new Date(t0); if (h * 60 + +mi <= now.getHours() * 60 + now.getMinutes()) day = plusDays(t0, 1); }
   if (!day && r.rep) day = t0;
   if (r.dlT) r.dl = true;
@@ -2462,6 +2521,7 @@ function spoken(t){
   w(`(?:o )?(?:za kwadrans|za pi(?:ę|e)tna(?:ś|s)cie) (${H}|\\d{1,2})`, h => pm((/^\d/.test(h) ? +h : hr(h)) - 1, 45));
   w(`(?:o )?kwadrans po (${H}|\\d{1,2})`, h => pm(/^\d/.test(h) ? +h : hr(h), 15));
   w(`(o|do|od|przed|ko(?:ł|l)o|oko(?:ł|l)o|na|(?:o )?godzin(?:a|ie|(?:ę|e))) (${H})(?: (${M}))?`, (p, h, m) => { const n = hr(h); if (n < 0 || (/^na$/i.test(p) && n < 7 && !m)) return `${p} ${h}${m ? " " + m : ""}`; const mm = m ? CARD[m.toLowerCase()] : null; return `${/^do|przed$/i.test(p) ? p : "o"} ${mm === null && !/^do|przed$/i.test(p) ? n : `${n}:${pad(mm || 0)}`}`; });
+  w(`mi(?:ę|e)dzy (${ORD.map(o => o + "(?:(?:ą|a)|i(?:ą|a))").join("|")}) a (${ORD.map(o => o + "(?:(?:ą|a)|i(?:ą|a))").join("|")})`, (a, b) => hr(a) > 0 && hr(b) > 0 ? `między ${hr(a)} a ${hr(b)}` : `między ${a} a ${b}`);
   w(`(o \\d{1,2}) (${M})(?= |$)`, (h, m) => `${h}:${pad(CARD[m.toLowerCase()])}`);
   // „trzynasta trzydzieści”, „w piątek szesnasta” (bez „o”)
   const HN = `(?:dwudziesta (?:pierwsza|druga|trzecia)|(?:${ORD.join("|")})(?:a|ia))`;
@@ -2484,11 +2544,11 @@ function cutSpeech(p){
   const marks = new Set(), dre = new RegExp(`(?:^| )${DATE_P()}(?= |$)| o \\d{1,2}(?::\\d{2})?(?= |$)`, "giu");
   const names = WHO.slice(0, 3).map(w => w[1]).join("|"), ws = [...p.matchAll(/\S+/gu)]; let has = false, start = 0;
   // „wizyta w piątek o 10 zabrać zdjęcia”: czasownik po terminie i nazwie to już osobna rzecz
-  const dated = (i, to) => { const q = p.slice(ws[i].index, to), z = q.replace(dre, " "); return z.length < q.length && z.replace(new RegExp(`(?:^|\\s)(?:${names}|o|w|na|do)(?=\\s|$)`, "giu"), " ").trim().length > 2; };
+  const dated = (i, to) => { const q = p.slice(ws[i].index, to), z = q.replace(dre, " "); return z.length < q.length && z.replace(new RegExp(`(?:^|\\s)(?:${names}|przypomnij|przypomnienie|powiedz|przeka(?:ż|z)|napisz|popro(?:ś|s)|nie zapomnij|pami(?:ę|e)taj|dodaj|mi|nam|mnie|o|w|na|do)(?=\\s|$)`, "giu"), " ").trim().length > 2; };
   ws.forEach((m, i) => {
     const w = m[0], prev = i ? ws[i - 1][0] : "", rest = p.slice(m.index), cmd = new RegExp(`^(?:${CMD})(?= |$)`, "iu").test(rest), imp = new RegExp(`^(?:${IMP})(?= |$)`, "iu").test(rest), inf = isInf(w), who = new RegExp(`^(?:${names}),? (?:niech |ma |musi )?(?:${IMP}|\\p{L}{3,}ć)(?= |$)`, "iu").test(rest) || new RegExp(`^(?:${names}) (?:ma|musi|idzie|jedzie|leci|pracuje|wraca|wyje(?:ż|z)d(?:ż|z)a|zaczyna|ko(?:ń|n)czy|${Object.keys(FUT).filter(x => /[ey]$|i$/u.test(x)).join("|")})(?= |$)`, "iu").test(rest)
       || (/^(?:natalka|natalia|maciek|maciej)$/iu.test(w) && new RegExp(`(?:^| )(?:${/^n/i.test(w) ? "maciek|maciej" : "natalka|natalia"}|mam)(?= |$)`, "iu").test(p.slice(ws[start].index, m.index)));
-    const left = p.slice(ws[start].index, m.index).replace(dre, " ").replace(/(?:^|\s)(?:co tydzie(?:ń|n)|codziennie|co miesi(?:ą|a)c|co roku?|co \d+ \S+|o|w|na|do|(?:ż|z)e|(?:ż|z)eby|aby|dla|kalendarz(?:a|u)|zadanie|wydarzenie|wpis|przypomnienie|mi|nam|dodaj|wpisz|zapisz|zanotuj|ustaw)(?=\s|$)/giu, " ").trim();
+    const left = p.slice(ws[start].index, m.index).replace(dre, " ").replace(/(?:^|\s)(?:co tydzie(?:ń|n)|codziennie|co miesi(?:ą|a)c|co roku?|co \d+ \S+|o|w|na|do|(?:ż|z)e|(?:ż|z)eby|aby|dla|kalendarz(?:a|u)|zadanie|wydarzenie|wpis|przypomnienie|mi|nam|dodaj|wpisz|zapisz|zanotuj|ustaw|mam|mamy|ma|musi|musz(?:ę|e)|musimy|trzeba|chc(?:ę|e)|chce|natalka|natalce|natalki|maciek|ma(?:ć|c)kowi|ma(?:ć|c)ka)(?=\s|$)/giu, " ").trim();
     if (i > start && left && !MODAL.test(prev) && !new RegExp(`^(?:${names}),?$`, "iu").test(prev) && (cmd || who || imp || (inf && (has || dated(start, m.index))))) { marks.add(m.index); has = false; start = i; }
     if (imp || inf) has = true; });
   return [...marks].length ? cutAt(p, marks).flatMap(cutDates) : cutDates(p);
@@ -2510,27 +2570,105 @@ function cutAt(p, marks){
 const NOM = [["natalka","natalka|natalia"],["maciek","maciek|maciej"]], GEN = [["natalka","natalki|natalii"],["maciek","ma(?:ć|c)ka|macieja"],["diego","diego|psa"]];
 const ONE = wx("ja|mam|musz(?:ę|e)|chc(?:ę|e)|b(?:ę|e)d(?:ę|e)|jestem|id(?:ę|e)|p(?:ó|o)jd(?:ę|e)|jad(?:ę|e)|pojad(?:ę|e)|lec(?:ę|e)|pracuj(?:ę|e)|wracam|wyje(?:ż|z)d(?:ż|z)am|zaczynam|ko(?:ń|n)cz(?:ę|e)|spotykam|gram|zadzwoni(?:ę|e)|zrobi(?:ę|e)|odbior(?:ę|e)|zap(?:ł|l)ac(?:ę|e)|umyj(?:ę|e)|zawioz(?:ę|e)|m(?:ó|o)j|moj(?:a|e|ą|ego|ej)");
 const WE = wx("my|musimy|idziemy|p(?:ó|o)jdziemy|jedziemy|pojedziemy|lecimy|jeste(?:ś|s)my|b(?:ę|e)dziemy|robimy|wracamy|wyje(?:ż|z)d(?:ż|z)amy|spotykamy|gramy|nasz|nasz(?:a|e|ą|ego|ej)|razem|wsp(?:ó|o)lnie|oboje|ze mn(?:ą|a)|z natalk(?:ą|a)|z ma(?:ć|c)kiem");
-const HUMAN = /lekarz|dentyst|ginekolog|ortoped|okulist|kardiolog|neurolog|dermatolog|fryzjer|kosmetycz|paznokc|si(?:ł|l)own|trening|jog(?:a|ę)|basen|s(?:ł|l)u(?:ż|z)b|prac(?:a|ę|y)(?=\s|$)|zmian|dy(?:ż|z)ur|szko(?:ł|l)|szkole|kurs|egzamin|badani|krwi|rehabilit|fizjoter|masa(?:ż|z)|wizyt|mechanik|warsztat|urz(?:ą|a)d|rozmow/iu;
+const HUMAN = /lekarz|dentyst|ginekolog|ortoped|okulist|kardiolog|neurolog|dermatolog|fryzjer|kosmetycz|paznokc|si(?:ł|l)own|trening|jog(?:a|ę)|basen|s(?:ł|l)u(?:ż|z)b|prac(?:a|ę|y)(?=\s|$)|zmian|dy(?:ż|z)ur|szko(?:ł|l)|szkole|kurs|egzamin|badani|krwi|rehabilit|fizjoter|masa(?:ż|z)|wizyt|mechanik|warsztat|urz(?:ą|a)d|rozmow|przymiark|barber|tatua(?:ż|z)|psycholog/iu;
 const SHARED = /fotograf|kamerzyst|degustac|orkiestr|przyj(?:ę|e)cie|kolacj|obiad|(?:ś|s)niadan|wigili|sylwest|(?:ś|s)wi(?:ę|e)t|kino|teatr|koncert|imprez|wesel|(?:ś|s)lub|urodzin|imienin|rocznic|te(?:ś|s)ci|rodzic|znajom|go(?:ś|s)cie|wyjazd|wakacj|urlop|hotel|restaurac|ksi(?:ą|a)dz|ksi(?:ę|e)dz|rezerwac|sprz(?:ą|a)tanie/iu;
 const DOGW = /(?:^|\s)(?:diego|psa|psem|psu|pies|weterynarz\p{L}*|weta|karm(?:a|ę|y)|obro(?:ż|z)\p{L}*|smycz\p{L}*|kleszcz\p{L}*|odrobacz\p{L}*|szczepieni\p{L}*|groomer\p{L}*)(?=$|[\s,.])/iu;
 /* „odbierze”, „zadzwonię” → bezokolicznik */
 const FUT = {}; "odbierze odbiorę odebrać|zadzwoni zadzwonię zadzwonić|kupi kupię kupić|zrobi zrobię zrobić|umyje umyję umyć|weźmie wezmę wziąć|zapłaci zapłacę zapłacić|posprząta posprzątam posprzątać|wyrzuci wyrzucę wyrzucić|zamówi zamówię zamówić|wyniesie wyniosę wynieść|przywiezie przywiozę przywieźć|zawiezie zawiozę zawieźć|ugotuje ugotuję ugotować|sprawdzi sprawdzę sprawdzić|wyprowadzi wyprowadzę wyprowadzić|umówi umówię umówić|napisze napiszę napisać|nakarmi nakarmię nakarmić|odda oddam oddać|wymieni wymienię wymienić|naprawi naprawię naprawić|przyniesie przyniosę przynieść|wyśle wyślę wysłać|załatwi załatwię załatwić|upiecze upiekę upiec|zrobi zrobię zrobić|odkurzy odkurzę odkurzyć|zatankuje zatankuję zatankować|zarezerwuje zarezerwuję zarezerwować|zabierze zabiorę zabrać|podleje podleję podlać|spakuje spakuję spakować|przygotuje przygotuję przygotować|zaniesie zaniosę zanieść|wypierze wypiorę wyprać".split("|").forEach(x => { const [a, b, c] = x.split(" "); FUT[a] = FUT[b] = c; });
-const futInf = s => s.replace(/^(\p{L}+)/u, w => FUT[w.toLowerCase()] || w);
+const futInf = s => s.replace(/^(\p{L}+)/u, w => FUT[w.toLowerCase()] || PRES[w.toLowerCase()] || w);
 /* „idę do lekarza” → „Lekarz”, „jedzie do Krakowa” → „Wyjazd do Krakowa” */
-const PLACES = { lekarza:"Lekarz", lekarki:"Lekarka", dentysty:"Dentysta", fryzjera:"Fryzjer", weterynarza:"Weterynarz", weta:"Weterynarz", ortopedy:"Ortopeda", okulisty:"Okulista", ginekologa:"Ginekolog", kardiologa:"Kardiolog", dermatologa:"Dermatolog", kosmetyczki:"Kosmetyczka", mechanika:"Mechanik", notariusza:"Notariusz", kina:"Kino", teatru:"Teatr", pracy:"Praca", "szkoły":"Szkoła", banku:"Bank", "urzędu":"Urząd", szpitala:"Szpital", "kościoła":"Kościół", restauracji:"Restauracja", "siłownię":"Siłownia", silownie:"Siłownia", basen:"Basen", trening:"Trening", mecz:"Mecz", koncert:"Koncert", "kolację":"Kolacja", obiad:"Obiad", "śniadanie":"Śniadanie", "imprezę":"Impreza", spacer:"Spacer", "służbę":"Służba", "jogę":"Joga", wesele:"Wesele", "ślub":"Ślub", urodziny:"Urodziny", badania:"Badania", badanie:"Badanie", spotkanie:"Spotkanie", szkolenie:"Szkolenie", "masaż":"Masaż", "rehabilitację":"Rehabilitacja", egzamin:"Egzamin", "wizytę":"Wizyta", wakacje:"Wakacje", narty:"Narty" };
+const PLACES = { lekarza:"Lekarz", lekarki:"Lekarka", dentysty:"Dentysta", fryzjera:"Fryzjer", weterynarza:"Weterynarz", weta:"Weterynarz", ortopedy:"Ortopeda", okulisty:"Okulista", ginekologa:"Ginekolog", kardiologa:"Kardiolog", dermatologa:"Dermatolog", kosmetyczki:"Kosmetyczka", mechanika:"Mechanik", notariusza:"Notariusz", kina:"Kino", teatru:"Teatr", pracy:"Praca", "szkoły":"Szkoła", banku:"Bank", "urzędu":"Urząd", szpitala:"Szpital", "kościoła":"Kościół", restauracji:"Restauracja", "siłownię":"Siłownia", silownie:"Siłownia", basen:"Basen", trening:"Trening", mecz:"Mecz", koncert:"Koncert", "kolację":"Kolacja", obiad:"Obiad", "śniadanie":"Śniadanie", "imprezę":"Impreza", spacer:"Spacer", "służbę":"Służba", "jogę":"Joga", wesele:"Wesele", "ślub":"Ślub", urodziny:"Urodziny", badania:"Badania", badanie:"Badanie", spotkanie:"Spotkanie", szkolenie:"Szkolenie", "masaż":"Masaż", "rehabilitację":"Rehabilitacja", egzamin:"Egzamin", "wizytę":"Wizyta", wakacje:"Wakacje", narty:"Narty", paznokcie:"Paznokcie", groomera:"Groomer", "tatuaż":"Tatuaż", rozprawa:"Rozprawa", "rozprawę":"Rozprawa", apteki:"Apteka", barbera:"Barber", fizjoterapeuty:"Fizjoterapeuta", psychologa:"Psycholog", fotografa:"Fotograf", tortu:"Tort", "degustację":"Degustacja", "przymiarkę":"Przymiarka", "próbę":"Próba", basenu:"Basen" };
 function goTitle(s){
-  const g = /^(id(?:ę|e|zie|ziemy|(?:ą|a))|p(?:ó|o)jd(?:ę|e|zie|ziemy)|wybiera(?:m|my)? si(?:ę|e)|jad(?:ę|e|(?:ą|a))|jedzie(?:my)?|pojad(?:ę|e)|pojedzie(?:my)?|wyje(?:ż|z)d(?:ż|z)a(?:m|my)?|lec(?:ę|e|i|imy))\s+(?=\S)/iu.exec(s), r = g ? s.slice(g[0].length).trim() : s;
+  const g = /^(id(?:ę|e|zie|ziemy|(?:ą|a))|i(?:ś|s)(?:ć|c)|p(?:ó|o)j(?:ś|s)(?:ć|c)|wyj(?:ś|s)(?:ć|c)|(?:po)?jecha(?:ć|c)|polecie(?:ć|c)|p(?:ó|o)jd(?:ę|e|zie|ziemy)|wybiera(?:m|my)? si(?:ę|e)|jad(?:ę|e|(?:ą|a))|jedzie(?:my)?|pojad(?:ę|e)|pojedzie(?:my)?|wyje(?:ż|z)d(?:ż|z)a(?:m|my)?|lec(?:ę|e|i|imy))\s+(?=\S)/iu.exec(s), r = g ? s.slice(g[0].length).trim() : s;
+  if (/^wraca(?:m|my)?(?=\s|$)/iu.test(s)) return s.replace(/^\S+/u, "Powrót");
   if (/^pracuj(?:ę|e|emy)(?=\s|$)/iu.test(s)) return s.replace(/^\S+/u, "Praca");
   const m = /(^|\s)(?:do|na|u)\s+(\p{L}+)(?=\s|$)/iu.exec(r), pl = m && PLACES[m[2].toLowerCase()];
   if (pl && (g || m.index === 0 || /^z /iu.test(r))) return `${pl} ${r.slice(0, m.index)} ${r.slice(m.index + m[0].length)}`.replace(/\s+/g, " ").trim();
-  return g ? `${/^(?:id|p|w[iy]b)/iu.test(g[1]) ? "Wyjście" : /^lec/iu.test(g[1]) ? "Lot" : "Wyjazd"} ${r}` : s;
+  return g ? `${/^(?:id|i(?:ś|s)|p(?:ó|o)j|wyj(?:ś|s)|wyb)/iu.test(g[1]) ? "Wyjście" : /^(?:lec|polec)/iu.test(g[1]) ? "Lot" : "Wyjazd"} ${r}` : s;
 }
 /* „ja i Natalka”, „Maciek z Natalką” = oboje */
 const people = (t, me) => t.replace(/(przypomnij|powiedz|przeka(?:ż|z)|wpisz|dodaj)\s+(jej|mu|jemu)(?=\s)/giu, (a, v, w) => `${v} ${/^jej/i.test(w) ? (me === "Maciek" ? "Natalce" : w) : me === "Natalka" ? "Maćkowi" : w}`).replace(/(^|\s)(?:moja|moj(?:ą|a)|m(?:ó|o)j|nasz|nasza)\s+(?=(?:natalk|natali|ma(?:ć|c)|diego))/giu, "$1").replace(me === "Maciek" ? /(^|\s)ona\s+(?=ma |musi |idzie |jedzie |jutro |dzi(?:ś|s) |w )/giu : /(^|\s)on\s+(?=ma |musi |idzie |jedzie |jutro |dzi(?:ś|s) |w )/giu, me === "Maciek" ? "$1Natalka " : "$1Maciek ").replace(wx("(?:ja|natalka|maciek|maciej) (?:i|oraz|z) (?:ja|natalka|natalk(?:ą|a)|maciek|maciej|ma(?:ć|c)kiem|mn(?:ą|a))", "giu"), "$1my").replace(wx("diego (?:i|oraz) (?:ja|natalka|maciek)|(?:ja|natalka|maciek) (?:i|oraz) diego", "giu"), "$1diego");
 
+/* ---------- CO to jest ----------
+   Kalendarz: coś zaplanowanego, z dniem (wyjście, wizyta, spotkanie). Zakładka osoby: coś do zrobienia. Przypomnienie: wyskakuje tej osobie po otwarciu aplikacji. */
+const DUTY = /^(?:rachun|przelew|op(?:ł|l)at|czynsz|rat[ay](?=\s|$)|podat|sk(?:ł|l)adk|prani|prasowan|(?:ś|s)miec|faktur|abonament|tankowan|myci|odkurzan|zmywan|podlewan|porz(?:ą|a)dk|sprz(?:ą|a)tan|gotowan|wynosz|wyniesien|zakup|tabletk|lek(?:i|arstw)|kropl)/iu;
+const OUTING = /^(?:i(?:ś|s)(?:ć|c)|p(?:ó|o)j(?:ś|s)(?:ć|c)|wyj(?:ś|s)(?:ć|c)|jecha(?:ć|c)|pojecha(?:ć|c)|polecie(?:ć|c)|odwiedzi(?:ć|c)|spotka(?:ć|c) si(?:ę|e))(?=\s|$)/iu;
+const BIG = /^(?:paliw|benzyn|rop(?:ę|e)|gaz(?=\s|$)|bilet|prezent|upomin|opon|mebl|ubezpiecz|aut|samoch|telefon|laptop|komputer|lod(?:ó|o)wk|pralk|zmywark|telewizor|sukni|garnitur|obr(?:ą|a)czk)/iu;
+const REM = /^(?:przypomnij|przypomnie(?:ć|c)|przypomnienie|daj zna(?:ć|c)|przeka(?:ż|z)|powiedz|napisz|(?:zostaw )?wiadomo(?:ś|s)(?:ć|c)|pami(?:ę|e)taj|nie zapomnij|musz(?:ę|e) pami(?:ę|e)ta(?:ć|c)|(?:ż|z)ebym nie zapomnia(?:ł|l)a?)(?=\s|:|,|$)[\s:,]*/iu;
+const WHEN_ADJ = [["jutrzejsz\\p{L}+", 1], ["dzisiejsz\\p{L}+", 0], ["pojutrzejsz\\p{L}+", 2], ...["niedzieln","poniedzia(?:ł|l)kow","wtorkow","(?:ś|s)rodow","czwartkow","pi(?:ą|a)tkow","sobotni"].map((x, i) => [`${x}\\p{L}*`, `d${i}`])];
+/* „przypomnij Natalce o paczce”, „przypomnij mi jutro, żeby…”, „powiedz Maćkowi, że…” */
+function parseRem(p, ctx, now, prev){
+  if (/^(?:przypomnij|przypomnienie)$/iu.test(p)) return null;
+  const t = REM.exec(p) || new RegExp(`^niech\\s+(?=(?:${WHO[0][1]}|${WHO[1][1]})\\s+(?:pami(?:ę|e)ta|nie zapomni))`, "iu").exec(p); if (!t) return null;
+  if (prev?.k === "event" && /^(?:pami|nie zapom)/iu.test(p) && /zabra|wzi(?:ą|a)(?:ć|c)|dokument/iu.test(p)) return null;
+  const mine = ctx.me === "Maciek" ? "maciek" : "natalka", word = t[0].toLowerCase(), msg = /^(?:powiedz|napisz|przeka|daj zna|wiadomo|zostaw)/.test(word); let r = p.slice(t[0].length).replace(/^ekstra\s+/iu, ""), to = "", all = false;
+  const find = () => { r = r.replace(/^(?:prosz(?:ę|e)|jeszcze|te(?:ż|z)|koniecznie)\s+/iu, ""); const h = /^(?:mi|mnie|sobie)(?=\s|,|$)[\s,]*/iu.exec(r), n = /^(?:nam|wszystkim|obojgu)(?=\s|,|$)[\s,]*/iu.exec(r); if (h) { to = mine; r = r.slice(h[0].length); return; } if (n) { to = "wspolne"; r = r.slice(n[0].length); return; }
+    for (const [id, w] of WHO.slice(0, 2)) { const m = new RegExp(`^(?:dla )?(?:${w})(?=\\s|,|:|$)[\\s,:]*`, "iu").exec(r); if (m) { to = id; r = r.slice(m[0].length); const b = /^i (?:mi|mnie)(?=\s|,|$)[\s,]*/iu.exec(r); if (b) { to = "wspolne"; r = r.slice(b[0].length); } return; } } };
+  find(); r = r.replace(/^(?:pami(?:ę|e)ta|nie zapomni)\s+/iu, "");
+  // Termin przed „o…/żeby…” mówi, KIEDY przypomnieć. Termin po nim mówi, kiedy jest sama rzecz.
+  const cutAtBody = /(?:^|\s)(?:o\s+(?=\p{L}{3})|(?:ż|z)eby(?:m|ś|śmy)?\s|(?:ż|z)e\s|aby\s)/iu.exec(r); let head = cutAtBody ? r.slice(0, cutAtBody.index) : "", body = cutAtBody ? r.slice(cutAtBody.index).trim() : r;
+  const part = x => { const m = /(?:^|\s)(z samego rana|rano|w po(?:ł|l)udnie|po po(?:ł|l)udniu|popo(?:ł|l)udniu|po pracy|wieczorem)(?=\s|$)/iu.exec(x); if (!m || /\d/.test(x)) return x; const h = /ran/i.test(m[1]) ? "7:00" : /^w /i.test(m[1]) ? "12:00" : /wiecz/i.test(m[1]) ? "18:00" : /pracy/i.test(m[1]) ? "16:00" : "15:00"; return x.replace(m[1], `o ${h}`); };
+  if (head) head = part(head); else if (/^(?:jutro|dzi(?:ś|s)|pojutrze|rano|wieczorem|po )/iu.test(body)) body = part(body);
+  if (head && takeWhen(head, now).rest.trim().split(/\s+/).filter(Boolean).length > 1 && !to) { body = r; head = ""; }
+  let from = "", ftime = ""; if (head) { const h = takeWhen(head, now); from = h.date; ftime = h.time; const keep = r; r = h.rest.trim(); if (!to) find(); r = keep; }
+  else if (!cutAtBody) { const h = takeWhen(body, now), lead = new RegExp(`^${DATE_P()}|^o \\d`, "iu").test(body); if (lead && h.date) { from = h.date; ftime = h.time; body = h.rest.trim(); } }
+  if (!to && !head) { r = body; find(); body = r; }
+  // rzeczy o paczce z kodem albo terminem odbioru nadal trafiają do Paczek, chyba że wskazano osobę
+  if ((!to || to === mine) && !msg && PKG.test(body) && /kod\s|do odbioru|odebrania|paczkoma|\sdo\s/iu.test(body)) return null;
+  // „powiedz Maćkowi, żeby wyniósł śmieci” to prośba z odpowiedzią, a nie wiadomość
+  if (msg && to && to !== mine && /^(?:ż|z)eby|^aby/iu.test(body)) return null;
+  if (msg && (!to || to === mine)) return null;
+  let day = "", dtime = ""; const about = /^o\s+/iu.test(body);
+  for (const [w, n] of WHEN_ADJ) { const re = new RegExp(`(^|\\s)${w}(?=\\s|$)`, "iu"); if (re.test(body)) { const k = typeof n === "number" ? n : ((+n[1] - now.getDay() + 7) % 7 || 7); day = ds(plusDays(now, k)); body = body.replace(re, "$1").replace(/\s+/g, " ").trim(); break; } }
+  const w = takeWhen(body, now); if (w.date && !w.auto) { day = day || w.date; dtime = w.time; body = w.rest; } else if (w.time) { dtime = w.time; day = day || w.date; body = w.rest; }
+  let text = body.replace(/\s+/g, " ").trim(); const z = /^(?:(?:ż|z)eby(?:m|ś|śmy)?|aby)\s+/iu.exec(text); if (z) text = toInf(text.slice(z[0].length).trim()); text = futInf(text.replace(/^(?:ż|z)e\s+/iu, "").replace(/^(?:ma|musi|mam|musz(?:ę|e))\s+(?=\p{L}+ć(?:\s|$))/iu, ""));
+  text = about ? text.replace(/^o\s+/iu, "o ").trim() : tidy(text); if (!text.replace(/^o$/, "")) return null;
+  if (from && from <= ds(now) && !ftime) from = "";
+  // „przypomnij mi, żebym jutro zadzwonił”: ma wyskoczyć jutro, nie teraz
+  if (!from && day > ds(now) && (!to || to === mine) && !about) from = day;
+  text = text[0].toUpperCase() + text.slice(1);
+  return { k:"rem", title:text.slice(0, 200), tab:to || mine, guess:!to, date:from, time:ftime, day, dtime, msg };
+}
+/* Różne sposoby powiedzenia tego samego sprowadzamy do jednego, zanim zdanie zostanie podzielone */
+const NAMES = "natalce|natalki|natalk(?:ę|e|a)|natalii|natalia|ma(?:ć|c)kowi|ma(?:ć|c)ka|maciek|maciejowi|diegowi|diego";
+const PRES = {}; "odkurza odkurzam odkurzyć|sprząta sprzątam posprzątać|gotuje gotuję ugotować|myje myję umyć|prasuje prasuję wyprasować|zmywa zmywam pozmywać|odbiera odbieram odebrać|kupuje kupuję kupić|płaci płacę zapłacić|wynosi wynoszę wynieść|wyprowadza wyprowadzam wyprowadzić|załatwia załatwiam załatwić|naprawia naprawiam naprawić|zawozi zawożę zawieźć|przywozi przywożę przywieźć|zamawia zamawiam zamówić|pierze piorę wyprać|tankuje tankuję zatankować|podlewa podlewam podlać|dzwoni dzwonię zadzwonić|wyrzuca wyrzucam wyrzucić|karmi karmię nakarmić|oddaje oddaję oddać|zanosi zanoszę zanieść|wysyła wysyłam wysłać|pakuje pakuję spakować|umawia umawiam umówić".split("|").forEach(x => { const [a, b, c] = x.split(" "); PRES[a] = PRES[b] = c; });
+function prep(t){
+  if (/\p{L}{3}/u.test(t) && t === t.toUpperCase()) t = t.toLowerCase();
+  const S = (re, to) => { t = t.replace(re, to); };
+  S(/(^|[\s,.])(?:dopisz|zle(?:ć|c)|przydziel|wyznacz|zaplanuj|zaznacz|wrzu(?:ć|c))(?=\s)/giu, "$1dodaj");
+  S(new RegExp(`(^|[\\s,.])(?:dodaj|daj) (?:dla )?(${NAMES}) (?:do (?:obowi(?:ą|a)zk(?:ó|o)w|zada(?:ń|n))|zadanie)\\s*[,:]?\\s*(?:(?:ż|z)eby )?`, "giu"), (a, l, n) => `${l}dodaj ${/^n/i.test(n) ? "Natalce" : /^m/i.test(n) ? "Maćkowi" : "Diegowi"} zadanie ${/(?:ż|z)eby\s*$/iu.test(a) ? "żeby " : ""}`);
+  S(new RegExp(`\\s+(?:i|oraz|a)\\s+dla (${NAMES})\\s+(?=\\p{L}{2,}ć(?:\\s|$))`, "giu"), ", dla $1 ");
+  // „do obowiązków Natalki dodaj…”, „do zakładki Natalka…” → „dodaj do obowiązków Natalki …”
+  S(new RegExp(`(^|[\\s,.])(?:dodaj |wpisz |zapisz )?(?:do|w|na) (?:zak(?:ł|l)ad(?:ki|ce|k(?:ę|e))|list(?:y|ę|e) (?:zada(?:ń|n)|obowi(?:ą|a)zk(?:ó|o)w)|obowi(?:ą|a)zk(?:(?:ó|o)w|ach)|zada(?:ń|n)) (?:dla )?(${NAMES})\\s*[,:]?\\s*(?:dodaj |wpisz |zapisz |dopisz |(?:ż|z)eby |(?:ż|z)e ma )?`, "giu"), (a, l, n) => `${l}dodaj ${/^n/i.test(n) ? "Natalce" : /^m/i.test(n) ? "Maćkowi" : "Diegowi"} zadanie `);
+  S(new RegExp(`(^|[\\s,.])(?:zostaw|wy(?:ś|s)lij|napisz|dodaj|daj) (?:dla )?(${NAMES}) (?:wiadomo(?:ś|s)(?:ć|c)|informacj(?:ę|e)|notatk(?:ę|e)|zna(?:ć|c))\\s*[,:]?\\s*((?:ż|z)e(?:by)?\\s|o\\s)?`, "giu"), (a, l, n, z) => `${l}powiedz ${n} ${z || "że "}`);
+  S(new RegExp(`(^|[\\s,.])(?:przeka(?:ż|z)|napisz(?: do)?|daj zna(?:ć|c)|(?:zostaw |wy(?:ś|s)lij )?wiadomo(?:ś|s)(?:ć|c)(?: do)?|poinformuj|powiadom|powiedz)(?: dla)? (${NAMES})\\s*[,:]?\\s*(?=(?:ż|z)e|o\\s)`, "giu"), "$1powiedz $2 ");
+  S(new RegExp(`(^|[\\s,.])(?:przypomnij|przypomnienie)((?: dla)? (?:${NAMES}|mi|nam|wszystkim|obojgu))\\s*[,:]\\s*`, "giu"), "$1przypomnij$2 ");
+  S(new RegExp(`(^|[\\s,.])(?:zr(?:ó|o)b|dodaj|ustaw|zapisz|wy(?:ś|s)lij) (?:(?:dla )?(${NAMES}|mi|nam) )?(?:przypomnienie|przypominajk(?:ę|e))(?: dla (${NAMES}))?\\s*[,:]?\\s*`, "giu"), (a, l, n, m) => `${l}przypomnij ${n || m ? (n || m) + " " : ""}`);
+  S(/(przypomnij[^,.;]{0,24}?|powiedz \p{L}+) o tym,?\s+(?=(?:ż|z)e)/giu, "$1 ");
+  S(new RegExp(`(^|[\\s,.])(?:(?:trzeba|musz(?:ę|e)|musimy|nale(?:ż|z)y)\\s+)?(?:(${NAMES}) )?(?:(?:trzeba|musz(?:ę|e)|musimy|nale(?:ż|z)y)\\s+)?przypomnie(?:ć|c)(?: (${NAMES}))?\\s+(?=(?:ż|z)e|o\\s)`, "giu"), (a, l, n, n2) => { const x = n || n2; return `${l}przypomnij ${x ? x + " " : ""}`; });
+  // „przypomnij mi kupić mleko”, „Natalka niech pamięta o…”, „…i Maćkowi, żeby…”
+  S(new RegExp(`(^|[\\s,.])(?:(?:ż|z)eby |niech )?(${NAMES}) (?:niech |ma |musi )?(?:nie zapomni(?:a(?:ł|l)a?)?|pami(?:ę|e)ta(?:(?:ł|l)a?|(?:ć|c))?)\\s+(?=(?:ż|z)e|o\\s|\\p{L}{3,}ć(?:\\s|$))`, "giu"), (a, l, n) => `${l}przypomnij ${/^n/i.test(n) ? "Natalce" : /^m/i.test(n) ? "Maćkowi" : "Diegowi"} `);
+  S(new RegExp(`(przypomnij[^.;]*?)\\s*,?\\s+(?:i|oraz|a)\\s+(${NAMES}|mi)\\s*,?\\s*(?=(?:ż|z)e|o\\s)`, "iu"), "$1, przypomnij $2 ");
+  S(new RegExp(`(^|[\\s,.])przypomnij((?: ${NAMES.split("|").join("| ")}| mi| nam)?) (?=(?:nie )?\\p{L}{3,}ć(?:\\s|$))`, "giu"), "$1przypomnij$2 żeby ");
+  S(new RegExp(`(^|[\\s,.])(?:obowi(?:ą|a)z(?:ek|ki)|zadanie) (?:dla )?(${NAMES}) (?:to|jest|:)\\s+`, "giu"), (a, l, n) => `${l}dodaj ${/^n/i.test(n) ? "Natalce" : /^m/i.test(n) ? "Maćkowi" : "Diegowi"} zadanie `);
+  S(/(^|\s)obowi(?:ą|a)z(?:ek|ki)(?=[\s:])/giu, "$1zadanie");
+  // „od 7 do 19”, „między 10 a 12”: początek to godzina, koniec zostaje w tytule
+  const mo = new RegExp(`^(?:-go|[./]\\d|\\s+(?:${MONS.join("|")})(?=\\s|$))`, "iu"), hm = (h, m) => `${h}:${m || "00"}`;
+  t = t.replace(/(^|\s)(?:od|o|mi(?:ę|e)dzy)\s+(\d{1,2})(?::(\d\d))?(?:\s*(?:-|–)\s*|\s+(?:do|a)\s+)(\d{1,2})(?::(\d\d))?(?![\d:])/giu, (a, l, h, m, h2, m2, i, all) => +h > 23 || +h2 > 24 || mo.test(all.slice(i + a.length)) ? a : `${l}o ${hm(h, m)} (do ${hm(h2, m2).replace(":", "∶")})`);
+  // „Maćkowi trzeba kupić skarpetki” → kupić skarpetki dla Maćka
+  S(/(^|[\s,.])(natalce|ma(?:ć|c)kowi|diegowi|diego) (?:trzeba|musz(?:ę|e)|musimy|mam) (kupi(?:ć|c)|zam(?:ó|o)wi(?:ć|c)) ([^,.;]+)/giu, (a, l, n, v, x) => `${l}${v} ${x} dla ${/^n/i.test(n) ? "Natalki" : /^m/i.test(n) ? "Maćka" : "Diego"}`);
+  S(/(^|\s)(?:musz(?:ę|e) |trzeba |mam )?(?:i(?:ś|s)(?:ć|c)|p(?:ó|o)j(?:ś|s)(?:ć|c)|pojecha(?:ć|c)|jecha(?:ć|c)|id(?:ę|e)|jad(?:ę|e))\s+(?=\p{L}{3,}ć(?:\s|$))/giu, "$1muszę ");
+  S(/\s+a\s+(?=(?:(?:w|we)\s+(?:niedz|poniedz|wtor|(?:ś|s)rod|czwart|pi(?:ą|a)t|sobot)|jutro|pojutrze|dzi(?:ś|s))\p{L}*\s)/giu, ", ");
+  return t;
+}
+/* Czego nauczyły program wasze poprawki: rdzeń słowa → rodzaj i osoba */
+const stemOf = w => { w = w.toLowerCase(); return w.slice(0, Math.max(4, w.length - 2)); };
+const keyWord = t => String(t).split(/[\s,.()]+/).find(w => w.length > 3 && !isVerb(w) && !isInf(w.toLowerCase()) && !/^(?:przy|przed|oraz|dla)$/iu.test(w)) || "";
+
+const ws2 = t => t.split(/[\s,]+/).some(x => isVerb(x) || isInf(x.toLowerCase()));
 function parseSay(text, ctx){
   const now = ctx.now || new Date(), out = [], other = ctx.me === "Maciek" ? "natalka" : "maciek", mine = ctx.me === "Maciek" ? "maciek" : "natalka", base = ["diego","natalka","maciek","wspolne"].includes(ctx.tab) ? ctx.tab : "";
-  const T = String(text || "").replace(/\u00a0/g, " ").split("\n").map(x => people(spoken(x), ctx.me)).join("\n").trim(); if (!T) return out;
+  const T = String(text || "").replace(/\u00a0/g, " ").split("\n").map(x => people(prep(spoken(x)), ctx.me)).join("\n").trim(); if (!T) return out;
   const pkgOf = raw => {
     const w = takeWhen(raw, now); let rest = w.rest, time = w.time, date = w.date;
     if (!time) { const m = rest.match(wx("do (\\d{1,2})(?:\\.00)?")); if (m && +m[2] <= 23) { rest = rest.replace(wx("do \\d{1,2}(?:\\.00)?"), "$1 "); time = `${pad(+m[2])}:00`; date = date || ds(now); } }
@@ -2550,14 +2688,16 @@ function parseSay(text, ctx){
     for (let p of bits) {
       p = p.trim(); const cont = p[0] === "\u0001"; if (cont) p = p.slice(1).trim(); if (!p) continue; const raw = p; let prio = false, explicit = false, ask = false, given = false;
       p = p.replace(/^(?:(?:no|dobra|hej|ok|okej|s(?:ł|l)uchaj|prosz(?:ę|e)|e{2,}|y{2,}|m{2,}|jeszcze|te(?:ż|z)|aha|a|i|oraz|to|potem)(?:\s+|$))+/iu, "").trim(); if (!p) continue;
+      { const r0 = p.replace(/^(?:dodaj|ustaw|zapisz|wpisz|utw(?:ó|o)rz)\s+(?:mi\s+)?(?=przypomnienie)/iu, ""), rm = parseRem(r0, ctx, now, prev); if (rm) { prev = { ...rm, raw, note:"" }; who = ""; whoAsk = false; out.push(prev); continue; } }
       // „dodaj do kalendarza…”, „… na listę zakupów”: miejsce podane wprost wygrywa ze zgadywaniem
       let force = ""; const place = (k, re) => { const m = p.match(re); if (m) { force = k; p = p.replace(re, " ").replace(/\s+/g, " ").trim(); } };
-      place("event", wx("(?:do|w) kalendarz(?:a|u)")); place("shop", wx("(?:do|na) (?:list(?:y|ę|e) )?zakup(?:(?:ó|o)w|y)(?=\\s|$)")); if (!force) place("task", wx("do (?:listy )?zada(?:ń|n)"));
+      place("event", wx("(?:do|w) kalendarz(?:a|u)")); place("shop", wx("(?:do|na) (?:list(?:y|ę|e) )?zakup(?:(?:ó|o)w|y)(?=\\s|$)")); if (!force) place("task", wx("(?:do|w|na) (?:(?:listy|list(?:ę|e)|li(?:ś|s)cie) )?(?:zada(?:ń|n)|obowi(?:ą|a)zk(?:(?:ó|o)w|ach)|rzeczy do zrobienia)"));
+      { const zk = p.match(wx(`(?:do|w|na) zak(?:ł|l)ad(?:ki|ce|k(?:ę|e)) (${WHO.map(x => x[1]).join("|")})`)); if (zk) { force = force || "task"; p = p.replace(zk[0], " ").replace(/\s+/g, " ").trim(); const c0 = p.match(new RegExp(`^(?:${CMD})\\s*`, "iu")); if (c0) p = `${c0[0].trim()} ${zk[2]} ${p.slice(c0[0].length)}`; else p = `dla ${zk[2]} ${p}`; } }
       let told = false; const cm = p.match(new RegExp(`^(?:${CMD})(?=\\s|$)\\s*(?:mi |nam |ekstra )*`, "iu"));
-      if (cm && !/^popro/iu.test(p)) { told = /^(?:przypomnij|powiedz)/iu.test(p); p = p.slice(cm[0].length).replace(/^(?:nowe |now(?:ą|a) |nowy |ekstra )/iu, ""); }
+      if (cm && !/^popro/iu.test(p)) { told = /^(?:przypomnij|powiedz)/iu.test(p); p = p.slice(cm[0].length).replace(/^(?:nowe |now(?:ą|a) |nowy |ekstra )/iu, "").replace(/^do (?=(?:natalki|ma(?:ć|c)ka|diego)\s)/iu, "dla "); }
       if (!(solo || (cont && !ONE.test(raw)) || (who && prev?.k === "task" && isVerb(p)))) { who = ""; whoAsk = false; } solo = false;
-      const kd = p.match(/^(?:(\S+)\s+)?(wydarzenie|zadanie|wpis|przypomnienie|spotkanie)(?=[\s:,]|$)\s*(?:ekstra\s*)?[:,]?\s*(?:(?:ż|z)e(?:by)?\s+|o\s+(?=\p{L}{4}))?/iu);
-      if (kd && (cm || (!kd[1] && /^\S+\s*(?:dla |(?:ż|z)e|:)/iu.test(p))) && !/spotkanie/i.test(kd[2]) && (!kd[1] || new RegExp(`^(?:${WHO.map(w => w[1]).join("|")})$`, "iu").test(kd[1]))) { if (!force) force = /wydarz/i.test(kd[2]) ? "event" : /zadanie|wpis/i.test(kd[2]) ? "task" : ""; p = (kd[1] ? kd[1] + " " : "") + p.slice(kd[0].length); given = !told; }
+      const kd = p.match(/^(?:(\S+)\s+)?(wydarzenie|zadanie|wpis|przypomnienie|spotkanie|obowi(?:ą|a)z(?:ek|ki)|spraw(?:ę|e|a)|polecenie|notatk(?:ę|e|a)|robot(?:ę|e))(?=[\s:,]|$)\s*(?:ekstra\s*)?[:,]?\s*(?:(?:ż|z)e(?:by)?\s+|o\s+(?=\p{L}{4}))?/iu);
+      if (kd && (cm || (!kd[1] && /^\S+\s*(?:dla |(?:ż|z)e|:)/iu.test(p))) && !/spotkanie/i.test(kd[2]) && (!kd[1] || new RegExp(`^(?:${WHO.map(w => w[1]).join("|")})$`, "iu").test(kd[1]))) { if (!force) force = /wydarz/i.test(kd[2]) ? "event" : /przypom|spotk/i.test(kd[2]) ? "" : "task"; p = (kd[1] ? kd[1] + " " : "") + (/(?:ż|z)eby\s*$/iu.test(kd[0]) ? toInf(p.slice(kd[0].length)) : p.slice(kd[0].length)); given = !told; }
       if (!p) continue;
       const lack = p.match(/^(?:sko(?:ń|n)czy(?:ł|l)(?:o|a|y)? si(?:ę|e)|nie ma(?: ju(?:ż|z))?|brakuje|brak|zabrak(?:ł|l)o)(?: nam)?\s+/iu);
       if (lack && FOOD.test(p.slice(lack[0].length))) { force = "shop"; p = p.slice(lack[0].length).replace(/^(\p{L}+)/u, x => ({ chleba:"chleb", mleka:"mleko", "masła":"masło", sera:"ser", cukru:"cukier", kawy:"kawa", wody:"woda", herbaty:"herbata", karmy:"karma", papieru:"papier", oleju:"olej", soku:"sok", "ryżu":"ryż", soli:"sól" })[x.toLowerCase()] || x); }
@@ -2570,11 +2710,13 @@ function parseSay(text, ctx){
         if (h) { who = id; explicit = true; p = p.slice(h[0].length); const zb = p.match(/^(?:(?:ż|z)eby(?:\s+(?:ona|on))?|aby|(?:ż|z)e)\s+/iu); if (zb) { p = p.slice(zb[0].length); if (!/^(?:ż|z)e\s/i.test(zb[0])) p = toInf(p); if (told || /(?:ż|z)eby|aby/i.test(zb[0])) told = true; }
           const th = p.match(/^(ma|masz|maj(?:ą|a)|mamy|musi|musimy|powinna|powinien|niech)\s+(?:do zrobienia\s*[:,]?\s*)?/iu); if (th) p = /^ma(?:sz)?\s/i.test(th[0]) ? nomin(p.slice(th[0].length)) : p.slice(th[0].length); whoAsk = !th || /^(musi|niech|powin)/i.test(th[1]); if ((cm || given) && !told) whoAsk = false; break; } }
       if (m) p = toInf(p); p = p.replace(/^(?:trzeba|nale(?:ż|z)y)\s+(?=\S)/iu, "").replace(/^(?:(?:ż|z)eby|aby|(?:ż|z)e)\s+(?!\p{L}+ła?(?=\s|$))/iu, "").replace(/^o\s+(?=\p{L}{4})/iu, "");
+      { const ob = p.match(/^(?:za |jako )?(?:obowi(?:ą|a)zek|zadanie|do zrobienia)\s*[:,]?\s+(?=\S)/iu); if (ob) { force = force || "task"; whoAsk = false; p = p.slice(ob[0].length); } }
       if (!p) { solo = explicit; continue; }                                // samo „Natalka,” = dotyczy reszty zdania
       const plainBit = !explicit && !starts(p) && !m;
       const forWho = WHO.slice(0,3).find(w => new RegExp(`(?:^|\\s)dla (?:${w[1]})(?=$|[\\s,.])`, "iu").test(p));
       if (PKG.test(p) && /przyjdzie|przyjedzie|dotrze|dojdzie|dor(?:ę|e)cz/iu.test(p)) force = force || "event";
-      if (!force && PKG.test(p) && !/nada(?:ć|c|j)|wy(?:ś|s)(?:ł|l)|zwr(?:ó|o)|odda|odnie/iu.test(p)) { prev = pkgOf(p); prev.raw = raw; if (!prev.date && date) prev.date = date; out.push(prev); continue; }
+      if ((!force || (force === "task" && /do odbioru|kod\s/iu.test(p))) && PKG.test(p) && !/nada(?:ć|c|j)|wy(?:ś|s)(?:ł|l)|zwr(?:ó|o)|odda|odnie/iu.test(p)) { prev = pkgOf(p); prev.raw = raw; if (!prev.date && date) prev.date = date; out.push(prev); continue; }
+      for (const [ad, n] of WHEN_ADJ) { const re = new RegExp(`(^|\\s)${ad}(?=\\s\\p{L}{3})`, "iu"); if (re.test(p) && !takeWhen(p, now).date) { p = `${p.replace(re, "$1").trim()} ${typeof n === "number" ? ["dzisiaj","jutro","pojutrze"][n] : "w " + ["niedzielę","poniedziałek","wtorek","środę","czwartek","piątek","sobotę"][+n[1]]}`; break; } }
       const w = takeWhen(p, now); let rest = w.rest.trim().replace(/^(?:(?:ż|z)eby|aby|(?:ż|z)e)\s+(?!\p{L}+ła?(?=\s|$))/iu, "").replace(/^(?:mam|mamy|jest|b(?:ę|e)dzie|notatka:?)\s+(?=\S)/iu, "");
       // Podmiot w środku albo na końcu zdania: „jutro o 10 Natalka lekarz”, „lekarz Natalki jutro”
       if (!explicit) {
@@ -2588,15 +2730,18 @@ function parseSay(text, ctx){
       if (forWho && !/^(?:kup|dokup)|prezent|kwiat|upomin|niespodz/iu.test(rest)) rest = rest.replace(new RegExp(`(^|\\s)dla (?:${forWho[1]})(?=\\s|$)`, "iu"), " ").replace(/\s+/g, " ").trim();
       rest = rest.replace(new RegExp(`^(kup|kupi(?:ć|c)|dokup|zam(?:ó|o)w|zam(?:ó|o)wi(?:ć|c))\\s+(natalce|ma(?:ć|c)kowi|diegowi|mi|nam)\\s+(.+)$`, "iu"), (a, v, o, x) => `${v} ${x}${{ n:" dla Natalki", m:" dla Maćka", d:" dla Diego" }[/^(?:mi|nam)$/i.test(o) ? "" : o[0].toLowerCase()] || ""}`);
       const sh = rest.match(new RegExp(`^(?:${SHOP})\\s*:?\\s+(?=\\S)`, "iu"));
+      const item = sh ? rest.slice(sh[0].length) : "", canShop = sh && force !== "task" && !BIG.test(item) && !(["natalka","maciek"].includes(who) && who !== mine) && !(ONE.test(raw) && !FOOD.test(item) && /(?:^|\s)(?:musz|mam )/iu.test(raw));
       if (prev?.shopCat && plainBit && !w.date) { prev.title = `${prev.title}, ${rest}`.slice(0, 140); prev.raw += "|" + raw; continue; }
+      // „mleko chleb jajka” bez czasownika to zakupy
+      if (!force && !sh && !explicit && !w.date && !w.rep && !prev?.shopCat && prev?.k !== "event" && FOOD.test(rest) && !/^(?:tabletk|ryb|(?:ś|s)wiec|bateri|papier)/iu.test(rest) && rest.split(/\s+/).length < 9 && !/(?:^|\s)(?:u|z|do|w|na|o)\s/iu.test(rest) && !ws2(rest)) force = "shop";
       if (force === "shop") { buy(sh ? rest.slice(sh[0].length) : rest).forEach(n => out.push(prev = { k:"shop", raw:raw + "|" + n, title:n.slice(0, 80) })); continue; }
-      if ((sh && !w.date && !(whoAsk && who === other)) || (prev?.k === "shop" && plainBit && !w.date)) {
+      if ((canShop && !w.date) || (prev?.k === "shop" && plainBit && !w.date)) {
         const pcs = buy(sh ? rest.slice(sh[0].length) : rest);
         pcs.forEach(n => out.push(prev = { k:"shop", raw:raw + "|" + n, title:n.slice(0, 80) })); continue; }
       if (prev?.k === "event" && !w.date && !explicit && (plainBit || /^(?:zabra|zabierz|we(?:ź|z)|wzi(?:ą|a)|nie zapom)/iu.test(p))) { prev.note = (prev.note ? prev.note + ", " : "") + p; prev.raw += "|" + raw; continue; }
       if (explicit) rest = rest.replace(/^ma\s+(?=\S)/iu, ""); rest = rest.replace(/^(rachunku|go(?:ś|s)ci|urodzinach|wizycie|spotkaniu|lekach|tabletkach|badaniach)(?=\s|$)/iu, x => ({ "gości":"goście", gosci:"goście", rachunku:"rachunek", urodzinach:"urodziny", wizycie:"wizyta", spotkaniu:"spotkanie", lekach:"leki", tabletkach:"tabletki", badaniach:"badania" })[x.toLowerCase()]);
       if (/ o \p{L}/u.test(" " + raw)) rest = rest.replace(/^(\p{L}{3,}[tp])ach(?=\s|$)/u, "$1y").replace(/^(\p{L}{2,}cz)ach(?=\s|$)/u, "$1e");
-      const verb = isVerb(rest); if (!verb) rest = nominEv(goTitle(rest.trim())).replace(WHOM, "$1"); let d = w.date || (date && !w.time ? date : ""); const title = tidy(rest);
+      const verb = isVerb(rest) && !(OUTING.test(rest) && (w.date || w.time)); if (OUTING.test(rest) && (w.date || w.time)) rest = goTitle(rest); if (!verb) rest = nominEv(goTitle(rest.trim())).replace(WHOM, "$1"); let d = w.date || (date && !w.time ? date : ""); const title = tidy(rest);
       if (!title) {   // sam termin: „we wtorek i w czwartek siłownia”, „służba w sobotę i w niedzielę”
         if (!w.date || w.auto) continue;
         if (prev && ["event","task"].includes(prev.k)) { out.push({ ...prev, raw:prev.raw + "|" + raw, date:w.date, time:w.time || prev.time }); continue; }
@@ -2605,22 +2750,28 @@ function parseSay(text, ctx){
       if (wait.length && (!w.date || w.auto)) d = w.date = wait.pop(); else if (w.auto && date) d = w.date = date;   // „jutro lekarz o 10 i fryzjer o 15”: oba jutro
       if (w.date) date = w.date;                                           // „jutro zapłacić rachunek, zadzwonić do mamy”: oba na jutro
       const dog = DOGW.test(rest) || DOGW.test(p), one = ONE.test(raw), we = WE.test(raw) || new RegExp(`(?:^|(?:dzi(?:ś|s)|jutro|pojutrze|rano|wieczorem|\\d|my|${DAYS.join("|")})\\s+)mamy\\s`, "iu").test(raw), toMe = new RegExp(`(?:^|\\s)(?:${ctx.me === "Maciek" ? "ma(?:ć|c)ka" : "natalk(?:ę|e)"})(?=\\s|$)`, "iu").test(rest);
-      let k = w.time || w.end || (d && !w.dl && !verb && !sh) ? "event" : "task";
-      if (ctx.tab === "kalendarz" && !verb && !w.dl && !sh) k = "event";
-      if (force === "event" || force === "task") k = force; else if (cm && /^przypomnij/iu.test(raw) && !w.time && !w.end) k = "task";
+      // Bez terminu nic nie trafia do kalendarza. Z terminem: czynność to zadanie, chyba że ma godzinę albo jest wyjściem
+      const outing = OUTING.test(w.rest.trim().replace(/^(?:mam|musz(?:ę|e)|trzeba|chc(?:ę|e))\s+/iu, "")), sure = !!d && !w.auto;
+      let k = !d && !w.time ? "task" : w.end ? "event" : outing ? (w.dl && !sure ? "task" : "event") : verb || sh ? (w.time && !w.dl ? "event" : "task") : w.dl && !(w.dlT && sure) ? "task" : DUTY.test(rest) && !w.time ? "task" : "event";
+      const kw = keyWord(title), le = kw && ctx.learn?.[stemOf(kw)];
+      if (force === "event" || force === "task") k = force; else if (le?.k && (le.k === "task" || (le.k === "event" && d))) k = le.k;
+      const noDate = k === "event" && !d;
       let rep = w.rep, t2 = title || "Wydarzenie"; if (k === "event" && ["2week","3month"].includes(rep)) { k = "task"; if (w.time) t2 += ` o ${w.time}`; }
       // Gdy nikt nie jest wymieniony, wybieramy najrozsądniej i pokazujemy, że to przypuszczenie
       const person = ["natalka","maciek"].includes(base) ? base : "", known = who || (dog && (!one || /weterynarz|weta/iu.test(raw) || /diego|psa|psem/iu.test(raw)) ? "diego" : "") || (we ? "wspolne" : one ? mine : "") || forWho?.[0] || "";
-      const guess = k === "task" ? base || mine : (person && person !== mine) || (person && !SHARED.test(rest)) ? person : (HUMAN.test(rest) ? mine : base === "diego" && !SHARED.test(rest) ? "diego" : verb ? (toMe ? "wspolne" : mine) : "wspolne"), dest = known || guess;
+      const guess = k === "task" ? base || mine : (person && person !== mine) || (person && !SHARED.test(rest)) ? person : (HUMAN.test(rest) ? mine : base === "diego" && !SHARED.test(rest) ? "diego" : verb ? (toMe ? "wspolne" : mine) : "wspolne");
+      let dest = known || guess, sureTab = false;
+      if (!known && le?.tab) { dest = le.tab; sureTab = true; }
+      if (k === "task" && w.time) t2 += w.dl ? ` (do ${w.time})` : ` o ${w.time}`; else if (k === "event" && w.dlT) { t2 += ` (do ${w.time})`; w.time = ""; }
       ask = whoAsk && dest === other && (verb || !!m || /^(niech|musi)/i.test(raw));
-      prev = { k, raw, title:t2.slice(0, 140), tab:dest, guess:!known && k === "event", date:k === "event" ? (d || ds(now)) : d, time:k === "event" ? w.time : "", end:k === "event" ? w.end : "", rep, prio, ask, shopCat:!!sh, note:"" };
+      prev = { k, raw, title:t2.slice(0, 140), tab:dest, guess:!known && !sureTab && k === "event", noDate, hintDay:ctx.tab === "kalendarz" && k === "task" && !d && !force && !verb && !sh && !DUTY.test(rest) && !BIG.test(rest), date:k === "event" ? (d || ds(now)) : d, time:k === "event" ? w.time : "", end:k === "event" ? w.end : "", rep, prio, ask, shopCat:!!sh, note:"" };
       wait.splice(0).forEach(x => out.push({ ...prev, raw:prev.raw + "|" + x, date:x })); out.push(prev);
     }
   }
-  return out.slice(0, 20);
+  return out.slice(0, 20).map(x => ({ ...x, title:x.title.replace(/∶/g, ":"), note:(x.note || "").replace(/∶/g, ":") }));
 }
 const SAY_D = { diego:["Diego","🐶"], natalka:["Natalka","💗"], maciek:["Maciek","💙"], wspolne:["N+M","💜"] };
-const SAY_K = { task:["Zadanie","☑️"], event:["Kalendarz","📅"], shop:["Zakupy","🛒"], pkg:["Paczka","📦"] };
+const SAY_K = { task:["Zadanie","☑️"], event:["Kalendarz","📅"], shop:["Zakupy","🛒"], pkg:["Paczka","📦"], rem:["Przypomnienie","🔔"] };
 let sayFix = {}, sayOpen = "", sayNow = [];
 const otherTab = () => me === "Maciek" ? "natalka" : "maciek";
 const inst = n => n === "Natalka" ? "Natalkę" : "Maćka";
@@ -2629,7 +2780,7 @@ const TAB_WHO = { natalka:["Natalka"], maciek:["Maciek"], wspolne:["Natalka","Ma
 const whoChip = t => `<span class="who">${t === "diego" ? '<span class="dog">🐶</span>' : (TAB_WHO[t] || []).map(n => avatarHTML(n, "av-xs")).join("")}<b>${t === "wspolne" ? "N+M" : esc((EVC[t] || EVC.inne).n)}</b></span>`;
 const byWho = (n, t) => !n || (TAB_WHO[t]?.length === 1 && TAB_WHO[t][0] === n) ? "" : `<span class="by">${n === "Natalka" ? "dodała" : "dodał"} ${esc(n)}</span>`;
 function openSay(text = "", mic = false){
-  sayFix = {}; sayOpen = ""; const f = $("#sayIn"); f.value = text; $("#sayHint").textContent = ""; drawSay(); openLayer("#saySheet"); grow(f);
+  sayFix = {}; sayOpen = ""; aiHit = null; clearTimeout(aiT); aiSeq++; $("#sayAi").textContent = ""; const f = $("#sayIn"); f.value = text; $("#sayHint").textContent = ""; drawSay(); openLayer("#saySheet"); grow(f);
   if (mic) { micStart(); return; }
   setTimeout(() => { f.focus(); f.setSelectionRange(f.value.length, f.value.length); }, 260);
 }
@@ -2650,7 +2801,7 @@ function micStart(){
     r.onresult = e => {
       if (rec !== r) return; heard = true; clearTimeout(recT);
       let t = ""; for (const x of e.results) { const p = x[0].transcript.trim(); t = !t || p.toLowerCase().startsWith(t.toLowerCase()) ? p : `${t} ${p}`; }   // Android potrafi powtórzyć początek zdania
-      f.value = (base ? base + " " : "") + t; grow(f); drawSay(); f.scrollTop = f.scrollHeight;
+      f.value = (base ? base + " " : "") + t; aiHit = null; grow(f); drawSay(); f.scrollTop = f.scrollHeight; aiPlan();
       if (isIOS) recT = setTimeout(() => { if (rec === r) { rec = null; micUI(false, "Sprawdź i dotknij Dodaj."); } }, 4000);
     };
     r.onerror = e => {
@@ -2674,10 +2825,15 @@ function micStart(){
 $("#sayMic").addEventListener("click", micStart);
 $("#micFab").addEventListener("click", () => openSay("", true));
 const grow = f => { f.style.height = "auto"; f.style.height = Math.min(220, f.scrollHeight + 3) + "px"; };
+const sayDat = t => t === me.toLowerCase() ? "Tobie" : t === "wspolne" ? "Wam obojgu" : t === "natalka" ? "Natalce" : "Maćkowi";
+const remPlan = x => `Pokaże się ${sayDat(x.tab)} ${x.date ? `${dayTxt(x.date).toLowerCase()}${x.time ? " od " + x.time : ""}` : x.tab === me.toLowerCase() ? "przy następnym otwarciu aplikacji" : x.tab === "wspolne" ? "po otwarciu aplikacji" : "od razu po otwarciu aplikacji"}`;
 function readSay(){
-  sayNow = parseSay($("#sayIn").value, { tab, me }).map(x => {
+  sayNow = (aiHit || parseSay($("#sayIn").value, { tab, me, learn:learned() })).map(x => {
     const o = sayFix[x.raw] || {}; let r = { ...x, ...o };
-    if (r.k === "event" && !r.date) r.date = today();
+    // Wydarzenie bez dnia nie trafia po cichu na dziś: pytamy, kiedy
+    if (r.k === "event") { if (r.noDate && !o.date) r.date = ""; r.noDate = !r.date; } else r.noDate = false;
+    if (r.k !== "task" || r.date) r.hintDay = false;
+    if (r.k === "rem" && !REM_TO[r.tab]) r.tab = me.toLowerCase();
     if (r.k === "task" && !r.tab) r.tab = SAY_D[tab] ? tab : me.toLowerCase();
     if (r.k === "event" && !r.tab) r.tab = "wspolne";
     if (!["task","event"].includes(r.k) || r.tab !== otherTab()) r.ask = false;
@@ -2685,52 +2841,172 @@ function readSay(){
   return sayNow;
 }
 function sayWhen(x){
+  if (x.k === "rem") x = { ...x, date:x.day, time:x.dtime };
   const sh = s => `${WD3[parseDs(s).getDay()].toLowerCase()} ${fmtD(s).slice(0,5)}${s.slice(0,4) !== today().slice(0,4) && s > addDays(today(), 300) ? s.slice(0,4) : ""}`;
   const near = x.date && x.date <= addDays(today(), 1) ? relDay(x.date).toLowerCase() : x.date ? sh(x.date) : "", d = near + (x.end ? ` – ${sh(x.end)}` : "");
   return [d, x.time, x.rep ? "↻ " + REPEAT[x.rep].toLowerCase() : "", x.prio ? "★ ważne" : ""].filter(Boolean).join(" · ");
 }
 function drawSay(){
   const l = readSay(), empty = !$("#sayIn").value.trim();
-  $("#sayList").innerHTML = empty ? `<div class="say-ex"><span>Na przykład</span>${["jutro o 17 weterynarz Diego", "kup mleko, chleb i jajka", "paczka z InPostu do odbioru do piątku", `${me === "Maciek" ? "Natalka" : "Maciek"}, odbierz pranie w piątek`, "zapłacić czynsz do 10 stycznia"].map(t => `<button type="button" data-ex="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : l.map((x, i) => {
-    const w = sayWhen(x), op = sayOpen === x.raw, hasTab = x.k === "task" || x.k === "event";
-    return `<div class="say-c" style="--c:${x.k === "shop" ? "#0F766E" : x.k === "pkg" ? "#B45309" : EVC[x.tab].c}"><button type="button" class="say-m" data-sm="${i}"><i>${SAY_K[x.k][1]}</i><span><b>${esc(x.title)}</b><small>${hasTab ? whoChip(x.tab) : ""}${SAY_K[x.k][0]}${w ? ` · <em>${esc(w)}</em>` : ""}</small>${x.note ? `<small>${esc(x.note)}</small>` : ""}</span></button>
+  $("#sayList").innerHTML = empty ? `<div class="say-ex"><span>Na przykład</span>${["jutro o 17 weterynarz Diego", "kup mleko, chleb i jajka", `dodaj ${me === "Maciek" ? "Natalce" : "Maćkowi"} obowiązek kupić paliwo`, `przypomnij ${me === "Maciek" ? "Natalce" : "Maćkowi"} o jutrzejszym wyjściu`, "paczka z InPostu do odbioru do piątku"].map(t => `<button type="button" data-ex="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : l.map((x, i) => {
+    const w = sayWhen(x), op = sayOpen === x.raw, hasTab = x.k === "task" || x.k === "event" || x.k === "rem", needWho = x.guess && !op && !x.tabSet, day = x.noDate || x.hintDay;
+    return `<div class="say-c" style="--c:${x.k === "shop" ? "#0F766E" : x.k === "pkg" ? "#B45309" : EVC[x.tab].c}"><button type="button" class="say-m" data-sm="${i}"><i>${SAY_K[x.k][1]}</i><span><b>${esc(x.title)}</b><small>${hasTab ? whoChip(x.tab) : ""}${SAY_K[x.k][0]}${w ? ` · <em>${esc(w)}</em>` : ""}</small>${x.note ? `<small>${esc(x.note)}</small>` : ""}${x.k === "rem" ? `<small>${esc(remPlan(x))}</small>` : ""}</span></button>
       <button type="button" class="say-x" data-sx="${i}" aria-label="Pomiń">✕</button>
-      ${hasTab && x.tab === otherTab() ? `<button type="button" class="say-ask ${x.ask ? "on" : ""}" data-sa="${i}">${x.ask ? "✓ " : ""}Poproś ${inst(OTHER())} o odpowiedź</button>` : ""}
-      ${x.guess && !op && !x.tabSet ? `<div class="say-op who"><span>Kogo to dotyczy?</span><div class="seg">${["maciek","natalka","wspolne","diego"].map(k => `<button type="button" class="${x.tab === k ? "on" : ""}" data-st="${i}|${k}">${SAY_D[k][0]}</button>`).join("")}</div></div>` : ""}
-      ${op ? `<div class="say-op"><div class="seg">${Object.entries(SAY_K).map(([k,v]) => `<button type="button" class="${x.k === k ? "on" : ""}" data-sk="${i}|${k}">${v[0]}</button>`).join("")}</div>${hasTab ? `<div class="seg">${Object.entries(SAY_D).map(([k,v]) => `<button type="button" class="${x.tab === k ? "on" : ""}" data-st="${i}|${k}">${v[0]}</button>`).join("")}</div>` : ""}</div>` : ""}</div>`; }).join("");
-  const n = l.length, b = $("#sayGo"); b.disabled = !n; b.textContent = n > 1 ? `Dodaj ${n} rzeczy` : "Dodaj";
+      ${(x.k === "task" || x.k === "event") && x.tab === otherTab() ? `<button type="button" class="say-ask ${x.ask ? "on" : ""}" data-sa="${i}">${x.ask ? "✓ " : ""}Poproś ${inst(OTHER())} o odpowiedź</button>` : ""}
+      ${day && !op ? `<div class="say-op"><span class="say-q">${x.noDate ? "Którego dnia?" : "Ma konkretny dzień? Wtedy trafi do kalendarza"}</span>${dayRow(x, i)}</div>` : ""}
+      ${needWho ? `<div class="say-op who"><span>${x.k === "rem" ? "Komu przypomnieć?" : "Kogo to dotyczy?"}</span><div class="seg">${["maciek","natalka","wspolne", ...(x.k === "rem" ? [] : ["diego"])].map(k => `<button type="button" class="${x.tab === k ? "on" : ""}" data-st="${i}|${k}">${SAY_D[k][0]}</button>`).join("")}</div></div>` : ""}
+      ${op ? `<div class="say-op"><div class="seg">${Object.entries(SAY_K).map(([k,v]) => `<button type="button" class="${x.k === k ? "on" : ""}" data-sk="${i}|${k}">${v[0]}</button>`).join("")}</div>${hasTab ? `<div class="seg">${Object.entries(SAY_D).filter(([k]) => x.k !== "rem" || k !== "diego").map(([k,v]) => `<button type="button" class="${x.tab === k ? "on" : ""}" data-st="${i}|${k}">${v[0]}</button>`).join("")}</div>${x.k === "rem" ? '<span class="say-q" style="display:block;margin-top:10px">Kiedy pokazać?</span>' : ""}${dayRow(x, i)}` : ""}</div>` : ""}</div>`; }).join("");
+  const n = l.length, b = $("#sayGo"), wait = l.some(x => x.noDate); b.disabled = !n || wait; b.textContent = wait ? "Wybierz dzień" : n > 1 ? `Dodaj ${n} rzeczy` : "Dodaj";
+  if (aiHit && !empty) $("#sayAi").innerHTML = '✨ Tak zrozumiało to AI <button type="button" data-aiback>Przywróć poprzednie</button>';
 }
-$("#sayIn").addEventListener("input", e => { if (rec) micOff(); grow(e.target); drawSay(); });
+/* Dziś / jutro / inny dzień: jedno dotknięcie zamiast całego formularza */
+function dayRow(x, i){
+  const t = today(), tm = addDays(t, 1), other = x.date && x.date !== t && x.date !== tm, B = (d, n, on) => `<button type="button" class="${on ? "on" : ""}" data-sd="${i}|${d}">${n}</button>`;
+  return `<div class="seg">${x.k === "event" ? "" : B("", x.k === "rem" ? "Od razu" : "Bez dnia", !x.date)}${B(t, "Dziś", x.date === t)}${B(tm, "Jutro", x.date === tm)}<label class="${other ? "on" : ""}">${other ? dayTxt(x.date) : "Inny dzień"}<input type="date" data-sdi="${i}" value="${x.date || ""}" min="${t}" aria-label="Inny dzień"></label></div>`;
+}
+$("#sayList").addEventListener("change", e => { const f = e.target.closest("[data-sdi]"); if (f && f.value) sayDay(sayNow[+f.dataset.sdi], f.value); });
+$("#sayList").addEventListener("click", e => { const f = e.target.closest("[data-sdi]"); if (f) { try { f.showPicker?.(); } catch {} return; } const b = e.target.closest("[data-sd]"); if (b) { const [i, d] = b.dataset.sd.split("|"); sayDay(sayNow[+i], d); } });
+function sayDay(x, d){ sayFix[x.raw] = { ...sayFix[x.raw], date:d, ...(x.k === "event" && x.end && x.end <= d ? { end:"" } : {}), ...(x.k === "rem" && !d ? { time:"" } : {}), ...(x.hintDay && d ? { k:"event" } : {}) }; drawSay(); }
+$("#sayIn").addEventListener("input", e => { if (rec) micOff(); aiHit = null; grow(e.target); drawSay(); aiPlan(); });
 $("#sayIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && sayNow.length === 1 && !e.target.value.includes("\n")) { e.preventDefault(); saySave(); } });
 $("#sayList").addEventListener("click", e => {
-  const ex = e.target.closest("[data-ex]"); if (ex) { $("#sayIn").value = ex.dataset.ex; grow($("#sayIn")); $("#sayIn").focus(); drawSay(); return; }
+  const ex = e.target.closest("[data-ex]"); if (ex) { $("#sayIn").value = ex.dataset.ex; aiHit = null; grow($("#sayIn")); $("#sayIn").focus(); drawSay(); return; }
   const at = s => sayNow[+String(s).split("|")[0]], fix = (x, o) => { sayFix[x.raw] = { ...sayFix[x.raw], ...o }; drawSay(); };
   const m = e.target.closest("[data-sm]"), x = e.target.closest("[data-sx]"), a = e.target.closest("[data-sa]"), k = e.target.closest("[data-sk]"), t = e.target.closest("[data-st]");
   if (m) { const y = at(m.dataset.sm); sayOpen = sayOpen === y.raw ? "" : y.raw; drawSay(); }
   else if (x) fix(at(x.dataset.sx), { off:true });
   else if (a) { const y = at(a.dataset.sa); fix(y, { ask:!y.ask }); }
-  else if (k) fix(at(k.dataset.sk), { k:k.dataset.sk.split("|")[1] });
-  else if (t) fix(at(t.dataset.st), { tab:t.dataset.st.split("|")[1], tabSet:sayOpen === at(t.dataset.st).raw });
+  else if (k) { const y = at(k.dataset.sk), nk = k.dataset.sk.split("|")[1]; if (nk !== y.k) fix(y, { k:nk, kSet:true, ...(nk === "rem" ? { day:y.date || "", dtime:y.time || "", date:"", time:"", guess:false } : y.k === "rem" ? { date:y.day || y.date || "", time:y.dtime || "" } : {}) }); }
+  else if (t) fix(at(t.dataset.st), { tab:t.dataset.st.split("|")[1], tSet:true, tabSet:sayOpen === at(t.dataset.st).raw });
 });
 $("#sayFull").addEventListener("click", () => { const t = $("#sayIn").value.trim(); closeSheets(); if (tab === "kalendarz") { openEvSheet(null, today()); $("#eTitle").value = t.slice(0, 120); } else { openSheet(null); $("#fTitle").value = t.slice(0, 140); } });
 $("#sayForm").addEventListener("submit", e => { e.preventDefault(); saySave(); });
 function saySave(){
-  const l = readSay(); if (!l.length) return; closeSheets(); if (navigator.vibrate) navigator.vibrate(12);
-  const refs = [], bad = () => toast("Nie udało się zapisać"), put = (c, d) => { const r = doc(collection(db,c)); refs.push(r); setDoc(r, d).catch(bad); };
+  const l = readSay(); if (!l.length || l.some(x => x.noDate)) return; learn(l); closeSheets(); if (navigator.vibrate) navigator.vibrate(12);
+  const refs = [], bad = () => toast("Nie udało się zapisać"), put = (c, d) => { const r = doc(collection(db,c)); refs.push(r); setDoc(r, d).catch(bad); return r; };
   const base = { createdAt:serverTimestamp(), createdBy:me, updatedAt:serverTimestamp(), updatedBy:null };
   for (const x of l) {
     const ask = x.ask ? { ask:{ to:OTHER(), by:me, s:"wait" } } : {};
-    if (x.k === "task") put("items", { ...base, ...ask, tab:x.tab, title:x.title, note:x.note || "", date:x.date || "", category:x.shopCat && TABS[x.tab].cats.includes("Zakupy") ? "Zakupy" : TABS[x.tab].cats[0], priority:x.prio ? "high" : "normal", repeat:x.rep || "", done:false, doneAt:null, doneBy:null });
+    if (x.k === "task") put("items", { ...base, ...ask, tab:x.tab, title:(x.time ? `${x.title} o ${x.time}` : x.title).slice(0, 140), note:x.note || "", date:x.date || "", category:x.shopCat && TABS[x.tab].cats.includes("Zakupy") ? "Zakupy" : TABS[x.tab].cats[0], priority:x.prio ? "high" : "normal", repeat:x.rep || "", done:false, doneAt:null, doneBy:null });
     else if (x.k === "event") put("events", { ...base, ...ask, title:x.title, date:x.date, time:x.time || "", cat:x.tab, repeat:EVREP[x.rep] ? x.rep : "", until:"", end:x.end || "", note:x.note || "" });
+    else if (x.k === "rem") { const r = put("reminders", { to:x.tab, by:me, text:x.title.slice(0, 200), day:x.day || "", dtime:x.dtime || "", from:x.date || "", ftime:x.date ? x.time || "" : "", msg:!!x.msg, seen:{}, createdAt:serverTimestamp() }); if (!x.date && REM_TO[x.tab].includes(me)) remFresh.add(r.id); }
     else if (x.k === "pkg") put("packages", { desc:x.title, img:null, file:null, due:x.date || "", dueTime:x.date ? x.time || "" : "", picked:false, createdBy:me, createdAt:serverTimestamp() });
     else { const old = shop.find(i => i.name.toLowerCase() === x.title.toLowerCase()); if (!old) put("shopping", { name:x.title, done:false, by:me, at:serverTimestamp(), doneAt:null }); else if (old.done) updateDoc(doc(db,"shopping",old.id), { done:false, by:me, at:serverTimestamp(), doneAt:null }).catch(bad); }
   }
-  const one = l[0], where = one.k === "shop" ? "Zakupy" : one.k === "pkg" ? "Paczki" : one.k === "event" ? "Kalendarz" : SAY_D[one.tab][0];
-  toast(l.length > 1 ? `Dodano: ${l.length} ✓` : one.ask ? `Wysłano prośbę do: ${OTHER()}` : `Dodano · ${where}`, refs.length ? { label:"Cofnij", fn:() => { refs.forEach(r => deleteDoc(r).catch(() => {})); toast("Cofnięto"); } } : null);
+  const one = l[0], where = one.k === "rem" ? "Przypomnienie" : one.k === "shop" ? "Zakupy" : one.k === "pkg" ? "Paczki" : one.k === "event" ? "Kalendarz" : SAY_D[one.tab][0];
+  toast(l.length > 1 ? `Dodano: ${l.length} ✓` : one.ask ? `Wysłano prośbę do: ${OTHER()}` : one.k === "rem" ? (one.tab === me.toLowerCase() ? "Przypomnę Ci" : one.tab === "wspolne" ? "Przypomnę Wam obojgu" : `Przypomnę ${sayDat(one.tab)}`) + (one.date ? ` ${dayTxt(one.date).toLowerCase()}` : "") + " ✓" : `Dodano · ${where}`, refs.length ? { label:"Cofnij", fn:() => { refs.forEach(r => deleteDoc(r).catch(() => {})); toast("Cofnięto"); } } : null);
 }
 /* Android: „Udostępnij → Nasz Dom” przekazuje tekst (np. SMS od InPostu). Nic nie dodaje się bez dotknięcia „Dodaj”. */
 let shared = "";
 { const q = new URLSearchParams(location.search); if (q.has("text") || q.has("title") || q.has("url")) { shared = [q.get("title"), q.get("text"), q.get("url")].filter(Boolean).join(" ").slice(0, 1500); history.replaceState(null, "", location.pathname + location.hash); } }
+
+/* =================== PRZYPOMNIENIA: wyskakują wskazanej osobie po otwarciu aplikacji =================== */
+let rems = [], remLater = new Set(), remFresh = new Set(), remNow = [];
+const REM_TO = { natalka:["Natalka"], maciek:["Maciek"], wspolne:["Natalka","Maciek"] };
+const nowKey = () => { const n = new Date(); return `${today()} ${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+const remWait = r => !!r.from && `${r.from} ${r.ftime || "00:00"}` > nowKey();                       // jeszcze nie pora
+const remPick = () => rems.filter(r => (REM_TO[r.to] || []).includes(me) && !r.seen?.[me] && !remLater.has(r.id) && !remFresh.has(r.id) && !remWait(r)).sort((a, b) => (toDate(a.createdAt) || 0) - (toDate(b.createdAt) || 0));
+const dayTxt = s => { const n = Math.round((parseDs(s) - parseDs(today())) / 864e5); return Math.abs(n) < 2 ? relDay(s) : `${WD[parseDs(s).getDay()]} ${fmtD(s).slice(0,5)}`; };
+const remDay = r => r.day ? `${dayTxt(r.day)}${r.dtime ? ", " + r.dtime : ""}` : r.dtime || "";
+const low = s => s ? s[0].toLowerCase() + s.slice(1) : "";
+/* „o paczce” od razu pokazuje tę paczkę, a „o jutrzejszym wyjściu” to, co jutro jest w kalendarzu */
+function remInfo(r){
+  if (PKG.test(r.text)) return openPk().filter(p => !isLate(p)).slice(0, 3).map(p => ["📦", (p.desc || "Paczka") + (p.due ? ` · do odbioru ${p.due <= addDays(today(), 1) ? relDay(p.due).toLowerCase() : "do " + dayTxt(p.due)}${p.dueTime ? " do " + p.dueTime : ""}` : "")]);
+  if (!r.day) return [];
+  const ws = r.text.toLowerCase().split(/[\s,.()]+/).filter(w => w.length > 3).map(stemOf), all = /wyj(?:ś|s)ci|wizy|spotkan|wydarze|plan/iu.test(r.text), of = REM_TO[r.to] || [];
+  return evOn(r.day).filter(e => e.cat === "wspolne" || e.cat === "diego" || of.some(n => n.toLowerCase() === e.cat)).filter(e => all || ws.some(w => e.title.toLowerCase().includes(w))).slice(0, 3).map(e => ["📅", `${e.time ? e.time + " " : ""}${e.title}`]);
+}
+function remShow(){
+  const l = remPick(); if (!l.length || $("#remAlert").classList.contains("show")) return false; remNow = l;
+  const by = [...new Set(l.map(r => r.by))], other = by.length === 1 && by[0] !== me, msg = l.every(r => r.msg);
+  $("#reTitle").textContent = other ? (msg ? `Wiadomość od: ${by[0]}` : `${by[0]} przypomina`) : l.length > 1 ? "Przypomnienia" : "Przypomnienie";
+  $("#reBody").innerHTML = l.slice(0, 6).map(r => { const d = remDay(r);
+    return `<div class="re-i"><b>${esc(r.text)}</b>${d ? `<em>${esc(d)}</em>` : ""}${remInfo(r).map(([i, t]) => `<small>${i} ${esc(t)}</small>`).join("")}${!other && r.by !== me ? `<small>${esc(r.by)}</small>` : ""}</div>`; }).join("") + (l.length > 6 ? `<div class="re-i"><small>i jeszcze ${l.length - 6}</small></div>` : "");
+  $("#remAlert").classList.add("show"); $("#remAlert").setAttribute("aria-hidden","false"); if (navigator.vibrate) navigator.vibrate([20,40,20]); return true;
+}
+function remClose(seen){
+  remNow.forEach(r => { remLater.add(r.id); if (seen) updateDoc(doc(db,"reminders",r.id), { seen:{ ...(r.seen || {}), [me]:Date.now() } }).catch(() => toast("Nie udało się zapisać")); });
+  remNow = []; $("#remAlert").classList.remove("show"); $("#remAlert").setAttribute("aria-hidden","true"); if (paWait) tryUrgent(); else askWarn(500);
+}
+$("#reOk").addEventListener("click", () => remClose(true));
+$("#reLater").addEventListener("click", () => { remClose(false); toast("Pokażę ponownie przy następnym otwarciu"); });
+/* Lista na górze zakładki: co czeka i czy ta osoba już widziała */
+function remBar(t){
+  const now = Date.now(), l = rems.filter(r => r.to === t && (REM_TO[t] || []).some(n => !r.seen?.[n] || now - r.seen[n] < 864e5)).sort((a, b) => (toDate(b.createdAt) || 0) - (toDate(a.createdAt) || 0)); if (!l.length) return "";
+  const st = r => { if (remWait(r)) return `Pokaże się: ${dayTxt(r.from).toLowerCase()}${r.ftime ? " od " + r.ftime : ""}`;
+    return REM_TO[t].map(n => { const s = r.seen?.[n], d = s && new Date(s); return s ? `✓ ${n} ${n === "Natalka" ? "widziała" : "widział"} (${ds(d) === today() ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : "wczoraj"})` : n === me ? "Zobaczysz przy następnym otwarciu" : `${n} jeszcze nie ${n === "Natalka" ? "widziała" : "widział"}`; }).join(" · "); };
+  return `<section class="re-bar"><h4>🔔 Przypomnienia</h4>${l.map(r => { const d = remDay(r); return `<div class="re-r"><span><b>${esc(r.text)}${d ? ` <em>${esc(low(d))}</em>` : ""}</b><small>${st(r)}</small></span><button data-rem="${esc(r.id)}" aria-label="Usuń przypomnienie">✕</button></div>`; }).join("")}</section>`;
+}
+$("#tasksView").addEventListener("click", e => { const b = e.target.closest("[data-rem]"); if (!b) return; e.stopPropagation(); const r = rems.find(x => x.id === b.dataset.rem); if (!r) return; const { id, ...d } = r; deleteDoc(doc(db,"reminders",id)).catch(() => toast("Nie udało się usunąć")); toast("Usunięto przypomnienie", { label:"Cofnij", fn:() => setDoc(doc(db,"reminders",id), d).catch(() => {}) }); });
+
+/* =================== NAUKA: poprawka w podglądzie zostaje zapamiętana dla obojga =================== */
+let learnMap = {};
+function learn(l){
+  const w = {}; for (const x of l) { const o = sayFix[x.raw]; if (!o || !(o.kSet || o.tSet) || !["task","event","shop"].includes(x.k)) continue; const k = keyWord(x.title); if (!k) continue; const key = stemOf(k).replace(/[^\p{L}\d]/gu, ""); if (!key) continue;
+    w[key] = { ...(learnMap[key] || {}), ...(o.kSet ? { k:x.k } : {}), ...(o.tSet && x.k !== "shop" ? { tab:x.tab === me.toLowerCase() ? "me" : x.tab } : {}) }; }
+  if (Object.keys(w).length) setDoc(doc(db,"info","learn"), { w:{ ...learnMap, ...w } }, { merge:true }).catch(() => {});
+}
+const learned = () => Object.fromEntries(Object.entries(learnMap).map(([k, v]) => [k, { ...v, ...(v.tab === "me" ? { tab:me.toLowerCase() } : {}) }]));
+
+/* =================== POMOCNIK AI (dobrowolny): drugie spojrzenie na trudniejsze zdanie ===================
+   Najpierw zawsze działa nasz własny program. AI dostaje samo zdanie, nigdy paczki ani kody. Wynik jest tylko propozycją w podglądzie. */
+const AI_URL = "https://api.groq.com/openai/v1/chat/completions", AI_K = { zadanie:"task", wydarzenie:"event", zakupy:"shop", przypomnienie:"rem" }, AI_W = { natalka:"natalka", maciek:"maciek", oboje:"wspolne", diego:"diego" };
+let aiKey = "", aiT = 0, aiSeq = 0, aiHit = null, aiOff = 0; const aiMem = new Map();
+const aiUses = () => { try { const x = JSON.parse(localStorage.getItem("aiUses") || "{}"); return x.d === today() ? x.n : 0; } catch { return 0; } };
+async function askAI(text, key = aiKey, ms = 7000){
+  const n = new Date(), S = { type:"string" }, P = { rodzaj:{ type:"string", enum:Object.keys(AI_K) }, osoba:{ type:"string", enum:Object.keys(AI_W) }, tytul:S, data:S, godzina:S, data_do:S, powtarzanie:{ type:"string", enum:["","day","week","2week","month","3month","year"] }, pokaz_od_data:S, pokaz_od_godzina:S };
+  const sys = `Zamieniasz polską wypowiedź na wpisy domowej aplikacji pary: Maciek i Natalka, pies Diego. Teraz jest ${WD[n.getDay()]}, ${nowKey()}. Mówi ${me}. Otwarta zakładka: ${TABS[tab]?.name || tab}.
+Rodzaje:
+- zadanie: coś do zrobienia, także obowiązek. Data tylko wtedy, gdy ją podano.
+- wydarzenie: coś zaplanowanego na konkretny dzień: wizyta, spotkanie, wyjście, wyjazd. Bez podanego dnia to nigdy nie jest wydarzenie, tylko zadanie.
+- zakupy: drobny produkt na wspólną listę, każdy produkt osobno. Gdy ma to kupić wskazana osoba albo to paliwo, bilety, prezent lub sprzęt, to zadanie.
+- przypomnienie: „przypomnij komuś o…”, „powiedz komuś, że…”. Osoba to ta, której trzeba przypomnieć. pokaz_od_data i pokaz_od_godzina tylko wtedy, gdy powiedziano, kiedy przypomnieć.
+Osoba: kogo wpis dotyczy, a nie kto mówi. „Ja”, „mam”, „muszę” to ${me}. „My” to oboje. Sprawy psa to diego. Bez wskazówki: ${me}, a wspólne wyjścia i goście: oboje.
+Tytuł: krótki, bez imienia tej osoby, bez daty i godziny, bez słów „dodaj”, „obowiązek”, „przypomnij”. Czynność w bezokoliczniku („Kupić paliwo”), wizyta rzeczownikiem („Lekarz”).
+Daty RRRR-MM-DD, godziny GG:MM, puste pole to "". Niczego nie dopisuj od siebie.`;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(AI_URL, { method:"POST", signal:c.signal, referrerPolicy:"no-referrer", credentials:"omit", headers:{ "Content-Type":"application/json", Authorization:`Bearer ${key}` },
+      body:JSON.stringify({ model:"openai/gpt-oss-120b", temperature:0, reasoning_effort:"low", max_completion_tokens:1500, messages:[{ role:"system", content:sys }, { role:"user", content:text }],
+        response_format:{ type:"json_schema", json_schema:{ name:"wpisy", strict:true, schema:{ type:"object", additionalProperties:false, required:["wpisy"], properties:{ wpisy:{ type:"array", items:{ type:"object", additionalProperties:false, required:Object.keys(P), properties:P } } } } } } }) });
+    if (!r.ok) throw { status:r.status };
+    localStorage.setItem("aiUses", JSON.stringify({ d:today(), n:aiUses() + 1 }));
+    return aiRead(JSON.parse((await r.json()).choices[0].message.content));
+  } finally { clearTimeout(t); }
+}
+/* Odpowiedzi nie ufamy na słowo: przepuszczamy tylko znane rodzaje, osoby oraz poprawne daty */
+function aiRead(j){
+  const D = s => /^20\d\d-\d\d-\d\d$/.test(s || "") && ds(parseDs(s)) === s ? s : "", H = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s || "") ? s : "";
+  return (Array.isArray(j?.wpisy) ? j.wpisy : []).slice(0, 20).map((w, i) => {
+    let k = AI_K[w.rodzaj], t = AI_W[w.osoba]; const title = String(w.tytul || "").replace(/\s+/g, " ").trim().slice(0, 140), d = D(w.data), h = H(w.godzina); if (!k || !t || !title) return null;
+    if (k === "event" && !d) k = "task"; if (k === "rem" && t === "diego") t = me.toLowerCase();
+    const b = { raw:`ai:${i}`, k, title:title[0].toUpperCase() + title.slice(1), tab:k === "shop" ? "" : t, note:"", prio:false, ask:false, rep:EVREP[w.powtarzanie] || REPEAT[w.powtarzanie] ? w.powtarzanie : "", end:"", ai:true };
+    if (k === "rem") return { ...b, rep:"", date:D(w.pokaz_od_data), time:H(w.pokaz_od_godzina), day:d, dtime:h };
+    const e = D(w.data_do); return { ...b, date:d, time:h, end:k === "event" && e > d ? e : "" };
+  }).filter(Boolean);
+}
+const aiSame = (a, b) => a.length === b.length && a.every((x, i) => x.k === b[i].k && (x.k === "shop" || x.tab === b[i].tab) && x.title.toLowerCase() === b[i].title.toLowerCase() && (x.date || "") === (b[i].date || "") && (x.time || "") === (b[i].time || "") && (x.day || "") === (b[i].day || ""));
+function aiPlan(){
+  clearTimeout(aiT); const q = ++aiSeq, t = $("#sayIn").value.trim(); aiHit = null; $("#sayAi").textContent = "";
+  if (!aiKey || !navigator.onLine || Date.now() < aiOff || t.split(/\s+/).length < 3 || t.length > 600 || PKG.test(t) || /\d{4,}/.test(t.replace(/\b20\d\d\b/g, ""))) return;
+  const mem = aiMem.get(tab + t), put = l => { if (q !== aiSeq || !$("#saySheet").classList.contains("show")) return; $("#sayAi").textContent = ""; if (!l?.length || Object.keys(sayFix).length || sayOpen) return; if (aiSame(l, sayNow)) { $("#sayAi").textContent = "✨ AI rozumie tak samo"; return; } aiHit = l; drawSay(); };
+  if (mem) { put(mem); return; }
+  aiT = setTimeout(async () => { $("#sayAi").textContent = "✨ AI sprawdza…"; try { const l = await askAI(t); aiMem.set(tab + t, l); put(l); } catch (x) { if (x?.status === 429) aiOff = Date.now() + 6e5; if (x?.status === 401) aiOff = Date.now() + 36e5; if (q === aiSeq) $("#sayAi").textContent = ""; } }, 900);
+}
+$("#sayAi").addEventListener("click", e => { if (e.target.closest("[data-aiback]")) { aiHit = null; sayFix = {}; sayOpen = ""; drawSay(); $("#sayAi").textContent = ""; } });
+function drawAi(){
+  $("#aiSub").textContent = aiKey ? "Włączony" : "Wyłączony. Aplikacja rozumie zdania sama"; $("#aiOn").classList.toggle("hidden", !aiKey); $("#aiSet").classList.toggle("hidden", !!aiKey);
+  $("#aiState").textContent = aiKey ? `Włączony na obu telefonach. Dziś z tego telefonu: ${aiUses()} (limit to 100 na dobę).` : "";
+}
+$("#aiOpen").addEventListener("click", () => { $("#aiKeyIn").value = ""; $("#aiMsg").textContent = ""; drawAi(); openLayer("#aiSheet"); });
+$("#aiGo").addEventListener("click", async () => {
+  const k = $("#aiKeyIn").value.trim(), b = $("#aiGo"), msg = t => $("#aiMsg").textContent = t; if (!/^gsk_[A-Za-z0-9_-]{20,}$/.test(k)) { msg("To nie wygląda na klucz Groq. Zaczyna się od liter gsk_"); return; }
+  b.disabled = true; msg("Sprawdzam na przykładowym zdaniu…");
+  try { const l = await askAI("Dodaj Natalce obowiązek kupić paliwo", k, 15000); if (!l.length) throw {}; await setDoc(doc(db,"info","ai"), { key:k, by:me, at:serverTimestamp() }); aiKey = k; $("#aiKeyIn").value = ""; msg(""); drawAi(); toast("Pomocnik AI działa ✓"); }
+  catch (x) { msg(x?.status === 401 ? "Groq odrzucił ten klucz. Skopiuj go jeszcze raz." : x?.status === 429 ? "Limit Groq na dziś jest wyczerpany. Spróbuj jutro." : x?.status ? `Groq odpowiedział błędem ${x.status}. Nic nie włączyłem, aplikacja działa jak dotąd.` : "Nie udało się połączyć z Groq. Nic nie włączyłem, aplikacja działa jak dotąd."); }
+  b.disabled = false;
+});
+$("#aiDel").addEventListener("click", async () => { try { await deleteDoc(doc(db,"info","ai")); aiKey = ""; aiMem.clear(); drawAi(); toast("Pomocnik AI wyłączony"); } catch { toast("Nie udało się wyłączyć"); } });
 
 /* =================== PROŚBY: „Maciek prosi” → „Biorę to” albo „Nie dam rady” =================== */
 let askNow = null, askT = 0, askLater = new Set();
@@ -2743,6 +3019,7 @@ function askChip(x){
 function askWarn(ms = 900){ clearTimeout(askT); askT = setTimeout(() => {
   if (!me || document.hidden || $("#scrApp").classList.contains("hidden") || askNow) return;
   if (paWait || document.querySelector(".sheet.show,.dialog.show,.viewer.show,.pk-alert.show")) { askWarn(600); return; }
+  if (remShow()) return;
   const p = askPick(); if (!p) return; askNow = p; const { x, c } = p, a = x.ask, wait = a.s === "wait", yes = a.s === "yes";
   const when = x.date ? `<div class="pa-left">${c === "events" ? relDay(x.date) : "Do: " + relDay(x.date).toLowerCase()}${x.time ? ", " + esc(x.time) : ""}</div>` : "";
   $("#asTitle").textContent = wait ? `${a.by} prosi` : yes ? `${a.to} bierze to` : `${a.to} nie da rady`;
@@ -3079,6 +3356,7 @@ async function autoBackup(){
     for (const old of all.slice(30)) await deleteDoc(doc(db,"backups",old));
     const tr = await getDocs(collection(db,"trash"));
     tr.forEach(d => { if (Date.now() - (toDate(d.data().deletedAt)?.getTime() || Date.now()) > 30 * 864e5) deleteDoc(d.ref).catch(() => {}); });
+    rems.filter(r => (REM_TO[r.to] || []).every(n => r.seen?.[n] && Date.now() - r.seen[n] > 7 * 864e5)).forEach(r => deleteDoc(doc(db,"reminders",r.id)).catch(() => {}));
     packages.filter(p => p.picked && Date.now() - (toDate(p.pickedAt)?.getTime() || Date.now()) > 30 * 864e5).forEach(removePkg);
   } catch (e) { console.warn("Kopia:", e); }
 }
@@ -3410,8 +3688,9 @@ function tryUrgent(){
   const again = () => { clearTimeout(paTimer); paTimer = setTimeout(tryUrgent, 400); };
   // Czekamy na świeże dane (offline: po 3 s wystarczą zapisane) i aż zamkniesz inne okienko
   if (!me || document.hidden || $("#scrApp").classList.contains("hidden")) { paWait = false; return; }
-  if (!(loaded.packages && loaded.items && loaded.events) && performance.now() - paSince < 3000) return again();
-  if (document.querySelector(".sheet.show,.dialog.show,.viewer.show,#secAlert.show,#askAlert.show,#dayAlert.show")) return again();
+  if (!(loaded.packages && loaded.items && loaded.events && loaded.rems) && performance.now() - paSince < 3000) return again();
+  if (document.querySelector(".sheet.show,.dialog.show,.viewer.show,#secAlert.show,#askAlert.show,#dayAlert.show,#remAlert.show")) return again();
+  if (remShow()) return;                                    // po zamknięciu kolejka rusza dalej
   paWait = false; if (dayDue()) { showDay(); return; } askWarn(1200);
   const l = urgentPk(); if (l.length) showUrgent(l);
 }
@@ -3456,7 +3735,7 @@ $("#pkAlert").addEventListener("click", e => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); closeUrgent(); }
-  else if (hiddenAt && Date.now() - hiddenAt > 60000 && unsub) { askLater.clear(); askUrgent(); }   // powrót po ponad minucie = nowe otwarcie
+  else if (hiddenAt && Date.now() - hiddenAt > 60000 && unsub) { askLater.clear(); remLater.clear(); remFresh.clear(); askUrgent(); }   // powrót po ponad minucie = nowe otwarcie
 });
 function dueChip(p){
   const pen = ' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-1px"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>';
@@ -3679,8 +3958,12 @@ const MON3 = ["STY","LUT","MAR","KWI","MAJ","CZE","LIP","SIE","WRZ","PAŹ","LIS"
 const WD = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
 const WD3 = ["ND","PN","WT","ŚR","CZ","PT","SB"];
 
+let unsubRem = [];
 function startEvents(){
   if (unsubEv) return;
+  unsubRem = [onSnapshot(collection(db,"reminders"), { includeMetadataChanges:true }, s => { if (!s.metadata.fromCache) loaded.rems = true; rems = s.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) })); render(); askWarn(); }, err => { loaded.rems = true; console.warn("Przypomnienia:", err); }),
+    onSnapshot(doc(db,"info","learn"), s => { learnMap = s.exists() ? s.data().w || {} : {}; }, () => {}),
+    onSnapshot(doc(db,"info","ai"), s => { aiKey = s.exists() ? s.data().key || "" : ""; if (tab === "ustawienia") drawAi(); }, () => {})];
   unsubEv = onSnapshot(collection(db,"events"), { includeMetadataChanges:true }, snap => {
     if (!snap.metadata.fromCache) { loaded.events = true; queueMicrotask(maybeBackup); }
     events = snap.docs.map(d => ({ id:d.id, ...d.data({ serverTimestamps:"estimate" }) }));
@@ -4094,8 +4377,15 @@ window.addEventListener("scroll", () => {
 
 /* =================== HISTORIA AKTUALIZACJI =================== */
 /* Przy każdej nowej wersji dopisujemy nowy wpis NA GÓRZE tej listy. */
-const APP_VERSION = "5.3";
+const APP_VERSION = "5.4";
 const CHANGELOG = [
+  { v:"5.4", d:"23.12.2026", t:"Logiczne zadania i przypomnienia", p:[
+    "Obowiązki trafiają do zakładki osoby, a do kalendarza tylko rzeczy z konkretnym dniem: wizyty, wyjścia, spotkania",
+    "„Przypomnij Natalce o paczce” wyskoczy jej po otwarciu aplikacji. Działa też „przypomnij o jutrzejszym wyjściu” i „powiedz Natalce, że…”",
+    "Na górze zakładki widać, czy druga osoba już przeczytała przypomnienie",
+    "Gdy brakuje dnia, aplikacja o niego pyta, zamiast wpisywać dziś",
+    "Aplikacja uczy się z poprawek: jeśli zmienisz rodzaj albo osobę, zapamięta to na przyszłość",
+    "Dobrowolny Pomocnik AI w Ustawieniach" ] },
   { v:"5.3", d:"23.12.2026", t:"Właściwa osoba i mądrzejsze rozumienie", p:[
     "Karta w kalendarzu pokazuje, kogo dotyczy wydarzenie. Kto je dodał, widać tylko małym drukiem",
     "Imię działa w każdym miejscu zdania: „jutro o dziesiątej Natalka lekarz”, „lekarz Natalki w piątek”",
@@ -4567,7 +4857,7 @@ document.addEventListener("visibilitychange", () => {
     if (me && unsub) beat(true);
   }
 });
-setInterval(() => { applyXmas(); render(); paintPkgBtn(); if ($("#pkgSheet").classList.contains("show") && !pkgDraft) renderPkgList(); }, 60000);
+setInterval(() => { applyXmas(); render(); if (me) askWarn(); paintPkgBtn(); if ($("#pkgSheet").classList.contains("show") && !pkgDraft) renderPkgList(); }, 60000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
